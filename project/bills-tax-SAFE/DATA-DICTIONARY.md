@@ -47,7 +47,7 @@ Live nodes are also cached in the browser's `localStorage` under the same key so
 | `customerAddress` | string | N | | |
 | `taxId` | string | N | `0-1055-48012-34-5` | 13-digit Thai tax ID. Required in the form when `docType = tax-invoice`. |
 | `items` | array of Item | Y | | At least 1 line; see 1a. |
-| `subtotal` | number | Y | `45000` | Σ qty × price. |
+| `subtotal` | number | Y | `45000` | Σ qty × price, rounded to 2 decimals (`docTotals()` in functions.js; jobs use the same rule). |
 | `vat` | boolean | N | `true` | Whether 7% VAT is charged. Older records may lack it. |
 | `tax` | number | Y | `3150` | `round2(subtotal × 0.07)` when `vat`, else 0. |
 | `total` | number | Y | `48150` | `subtotal + tax`. |
@@ -60,7 +60,8 @@ Live nodes are also cached in the browser's `localStorage` under the same key so
 | `rejectedBy` / `rejectedAt` | string | N | | Set on rejection. |
 | `rejectionReason` | string | N | `ราคาไม่ตรงกับใบเสนอราคา` | Required when rejecting. |
 | `redoAt` | string (timestamp) | N | | Sent back to Sales for revision. |
-| `resubmittedAt` | string (timestamp) | N | | Fixed and resubmitted. |
+| `resubmittedBy` / `resubmittedAt` | string | N | | Fixed and resubmitted with **Resubmit** (Sales, Manager or Admin): status `rejected` → `pending`. |
+| `previousRejection` | object | N | `{reason, rejectedBy, rejectedAt}` | Copy of the last rejection, kept when the document is resubmitted. |
 | `fromPO` | string | N | `PO20260915001` | Source purchase order when converted. Foreign key → `purchaseOrders.id`. |
 | `dueDate` | string (date) | N | `2026-10-13` | Invoices and tax invoices only (empty for a bill). Defaults to `date` + 30 days in the form; older records without it use the same rule. Must not be before `date`. |
 | `validUntil` | string (date) | N | `2026-12-12` | Quotations only. Defaults to `date` + 30 days; must not be before `date`. After it passes with no answer the quotation shows as expired (it can still be accepted). |

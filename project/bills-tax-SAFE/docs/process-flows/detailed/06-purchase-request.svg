@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="992" height="1432" viewBox="0 0 992 1432" font-family="'Segoe UI', 'Leelawadee UI', Tahoma, Arial, sans-serif" role="img" aria-labelledby="t-06-purchase-request">
+<title id="t-06-purchase-request">Purchase request: approve, order, receive — swimlane activity diagram</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="arrEx" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">Purchase request: approve, order, receive</text>
+<text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Purchase</tspan> <tspan font-weight="700">Requests</tspan> (ขอซื้อวัสดุ) · <tspan font-weight="700">Stock</tspan> (สต็อกวัสดุ) · <tspan font-weight="700">Supplier</tspan> <tspan font-weight="700">Prices</tspan> (เทียบราคาผู้ขาย) · <tspan font-weight="700">Jobs</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Costs</tspan> (งานและต้นทุน)</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">Who approves a request depends on its total. Receiving the goods updates stock, the job’s costs and the supplier prices.</text>
+<rect x="16" y="88" width="240" height="1328" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="16" y="88" width="240" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="136" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Requester</text>
+<text x="136" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">Technician, Manager, Admin</text>
+<rect x="256" y="88" width="240" height="1328" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
+<rect x="256" y="88" width="240" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="376" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
+<text x="376" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">the app</text>
+<rect x="496" y="88" width="240" height="1328" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="496" y="88" width="240" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="616" y="118" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Manager</text>
+<rect x="736" y="88" width="240" height="1328" fill="#FFFFFF" stroke="#8C95A3" stroke-width="1"/>
+<rect x="736" y="88" width="240" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="856" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Owner</text>
+<text x="856" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">Admin</text>
+<polyline points="136,193 136,239" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="234,272.5 376,272.5 376,352" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="278,420.5 265,420.5 265,994.2 278,994.2" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="376,489 376,535" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="461,569.5 518,569.5" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="376,604 376,754.2 856,754.2 856,776.2" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="616,594.5 616,650" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="676,678 705,678" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="616,706 616,994.2 474,994.2" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="856,826.2 856,872.2" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="916,900.2 945,900.2" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="856,928.2 856,994.2 474,994.2" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="376,1014.2 376,1034.2 616,1034.2 616,1060.2" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="616,1110.2 616,1134.2 136,1134.2 136,1156.2" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="234,1181.2 376,1181.2 376,1252.2" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="376,1319.2 376,1365.2" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="136" cy="182" r="10" fill="#1F2937"/>
+<rect x="38" y="239" width="196" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="136" y="260.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Purchase</tspan> <tspan font-weight="700">Requests</tspan>: new</text>
+<text x="136" y="277.05" font-size="13" fill="#1F2937" text-anchor="middle">request with item, quantity,</text>
+<text x="136" y="294.05" font-size="13" fill="#1F2937" text-anchor="middle">supplier, price</text>
+<path d="M38,495.6 H224 L234,505.6 V556.6 H38 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M224,495.6 V505.6 H234" fill="none" stroke="#B79A3B" stroke-width="1"/>
+<text x="136" y="515.125" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">The app also makes a request by</text>
+<text x="136" y="530.125" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">itself when stock reaches safety</text>
+<text x="136" y="545.125" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">stock (diagram 5).</text>
+<path d="M518,268.4 H704 L714,278.4 V329.4 H518 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M704,268.4 V278.4 H714" fill="none" stroke="#B79A3B" stroke-width="1"/>
+<text x="616" y="287.92499999999995" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">No price given: a Manager adds it</text>
+<text x="616" y="302.92499999999995" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">first; above the Manager limit it</text>
+<text x="616" y="317.92499999999995" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">then goes to the Owner.</text>
+<polygon points="376,352 474,420.5 376,489 278,420.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="376" y="402.2" font-size="12" fill="#1F2937" text-anchor="middle">Total ≤</text>
+<text x="376" y="417.2" font-size="12" fill="#1F2937" text-anchor="middle">auto-approve limit?</text>
+<text x="376" y="432.2" font-size="12" fill="#1F2937" text-anchor="middle">(technician: monthly</text>
+<text x="376" y="447.2" font-size="12" fill="#1F2937" text-anchor="middle">limit too)</text>
+<polygon points="376,535 461,569.5 376,604 291,569.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="376" y="566.2" font-size="12" fill="#1F2937" text-anchor="middle">Total ≤ Manager</text>
+<text x="376" y="581.2" font-size="12" fill="#1F2937" text-anchor="middle">limit?</text>
+<rect x="518" y="544.5" width="196" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="616" y="565.55" font-size="13" fill="#1F2937" text-anchor="middle">Check the request (never their</text>
+<text x="616" y="582.55" font-size="13" fill="#1F2937" text-anchor="middle">own)</text>
+<polygon points="616,650 676,678 616,706 556,678" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="616" y="682.2" font-size="12" fill="#1F2937" text-anchor="middle">Approve?</text>
+<circle cx="718" cy="678" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="718" cy="678" r="7" fill="#1F2937"/>
+<rect x="758" y="776.2" width="196" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="856" y="797.25" font-size="13" fill="#1F2937" text-anchor="middle">Check the request (any</text>
+<text x="856" y="814.25" font-size="13" fill="#1F2937" text-anchor="middle">amount)</text>
+<polygon points="856,872.2 916,900.2 856,928.2 796,900.2" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="856" y="904.4000000000001" font-size="12" fill="#1F2937" text-anchor="middle">Approve?</text>
+<circle cx="958" cy="900.2" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="958" cy="900.2" r="7" fill="#1F2937"/>
+<rect x="278" y="974.2" width="196" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="376" y="998.75" font-size="13" fill="#1F2937" text-anchor="middle">Status → <tspan font-weight="700">Approved</tspan></text>
+<rect x="518" y="1060.2" width="196" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="616" y="1081.25" font-size="13" fill="#1F2937" text-anchor="middle">Mark <tspan font-weight="700">Ordered</tspan> from the</text>
+<text x="616" y="1098.25" font-size="13" fill="#1F2937" text-anchor="middle">supplier (Manager, Admin)</text>
+<rect x="38" y="1156.2" width="196" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="136" y="1177.25" font-size="13" fill="#1F2937" text-anchor="middle">Goods arrive: press <tspan font-weight="700">Receive</tspan>;</text>
+<text x="136" y="1194.25" font-size="13" fill="#1F2937" text-anchor="middle">enter quantity and price</text>
+<rect x="278" y="1252.2" width="196" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="376" y="1273.25" font-size="13" fill="#1F2937" text-anchor="middle">Add to <tspan font-weight="700">Stock</tspan>; add the cost to</text>
+<text x="376" y="1290.25" font-size="13" fill="#1F2937" text-anchor="middle">the job; save the price in</text>
+<text x="376" y="1307.25" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Supplier</tspan> <tspan font-weight="700">Prices</tspan></text>
+<circle cx="376" cy="1378.2" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="376" cy="1378.2" r="7" fill="#1F2937"/>
+<path d="M518,1282.9 H704 L714,1292.9 V1358.9 H518 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M704,1282.9 V1292.9 H714" fill="none" stroke="#B79A3B" stroke-width="1"/>
+<text x="616" y="1302.4250000000002" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">The requester or a Manager can</text>
+<text x="616" y="1317.4250000000002" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">cancel a pending or approved</text>
+<text x="616" y="1332.4250000000002" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">request. Requests are never</text>
+<text x="616" y="1347.4250000000002" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">deleted.</text>
+<text x="271.5" y="411.5" font-size="11.5" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes] automatic</text>
+<text x="383" y="504" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+<text x="468" y="563.5" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+<text x="383" y="619" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+<text x="690.5" y="671" font-size="11.5" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+<text x="623" y="721" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+<text x="930.5" y="893.2" font-size="11.5" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+<text x="863" y="943.2" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+</svg>

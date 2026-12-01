@@ -21,10 +21,10 @@ const LANG = {
   en: {
     dashboard:'Overview', bills:'Bills & Invoices', po:'Jobs & Costs',
     materials:'Supplier Prices', customers:'Customers & Products',
-    approvals:'Approvals', report:'Monthly Report', stock:'Stock', team:'Team',
+    report:'Monthly Report', stock:'Stock', team:'Team',
     teamRoles:'Team & Roles', companyTab:'Company', activityLog:'Activity Log', archiveTab:'Archive',
     grpBusiness:'Business', grpDocs:'Documents', grpOps:'Operations', grpAdmin:'Admin', more:'More',
-    shortCustomers:'Customers', shortJobs:'Jobs', shortPrices:'Prices', shortReport:'Report',
+    shortCustomers:'Customers', shortBills:'Bills', shortJobs:'Jobs', shortPrices:'Prices', shortReport:'Report',
     billsSub:'{n} documents', approvalsSub:'{n} waiting for your review · {all} documents in total',
     poSub:'Customer orders: track progress and costs, then turn them into an invoice',
     matSub:'Compare what each supplier charges for the same material',
@@ -37,7 +37,7 @@ const LANG = {
     receive:'Receive', use:'Use', count:'Count', history:'History',
     receiveTitle:'Receive stock', useTitle:'Use stock', countTitle:'Stock count',
     qtyReceived:'Quantity received', qtyUsed:'Quantity used', qtyCounted:'Quantity counted on the shelf',
-    forJob:'For job (optional)', noJob:'No job', moveNote:'Note (optional)', moveNotePh:'e.g. supplier, delivery note no., site',
+    forJob:'For job (optional)', noJob:'No job', moveNote:'Note (optional)', moveNotePh:'e.g. supplier, delivery note no., site', moveNotePhIn:'e.g. supplier, delivery note no.', moveNotePhOut:'e.g. what it was for, site', moveNotePhCount:'e.g. why the count is different', docCol:'Document',
     nowOnHand:'On hand now', afterMove:'After this change',
     recentMoves:'Recent stock changes', noMoves:'No stock changes recorded yet',
     noStock:'No stock items yet', noStockHint:'Add the materials you keep on hand, with a safety stock level for each.',
@@ -65,7 +65,7 @@ const LANG = {
     roleManager:'Manager', roleOwner:'Owner', approvedAuto:'Approved automatically', approvedBy:'Approved by',
     prMyMonth:'Your orders this month', prMonthLimit:'{used} of {limit}',
     prSuggest:'Suggested orders', prSuggestSub:'At or below safety stock, with no request yet. Quantity tops each item up to its full level.',
-    requestAll:'Request all ({n})', request:'Request', suggestedQty:'Suggested qty', estCost:'Est. cost', noPriceYet:'no price yet',
+    requestAll:'Request the {n} not on order', request:'Request', suggestedQty:'Suggested qty', estCost:'Est. cost', noPriceYet:'no price yet',
     prOpen:'Open', prWaiting:'Waiting approval', prToOrder:'To order', prOrdered:'Ordered', prReceived:'Received', prClosed:'Rejected / cancelled',
     stWaitingFor:'Waiting for {who}', stApprovedToOrder:'Approved, to order', stCancelled:'Cancelled',
     markOrdered:'Mark ordered', cancelRequest:'Cancel request', keepRequest:'Keep it', noOwnApprove:'Your own request needs the Owner',
@@ -171,7 +171,7 @@ const LANG = {
     products:'Products & Services', addProduct:'Add Product', editProductTitle:'Edit Product', unit:'Unit',
     noProducts:'No products yet', productsHint:'Saved products appear as suggestions when you create a document.',
     productAdded:'Product added', productUpdated:'Product updated', unitPh:'e.g. item, hour, project',
-    dateFrom:'From date', dateTo:'To date', allTypes:'All types', clearFilters:'Clear filters',
+    dateFrom:'From date', dateTo:'To date', allTypes:'All types', clearFilters:'Clear filters', filtersBtn:'Filters', viewAs:'Show as', prLimitsTitle:'Approval limits',
     tryFilter2:'Nothing matches all of these filters. Try removing one.',
     showMore:'Show more',
     search:'Search', palettePh:'Search documents, customers, products, actions…', noResults:'No results',
@@ -190,10 +190,10 @@ const LANG = {
   th: {
     dashboard:'ภาพรวม', bills:'บิลและใบแจ้งหนี้', po:'งานและต้นทุน',
     materials:'เทียบราคาผู้ขาย', customers:'ลูกค้าและสินค้า',
-    approvals:'รอตรวจอนุมัติ', report:'รายงานรายเดือน', stock:'สต็อกวัสดุ', team:'ทีมงาน',
+    report:'รายงานรายเดือน', stock:'สต็อกวัสดุ', team:'ทีมงาน',
     teamRoles:'ทีมงานและสิทธิ์', companyTab:'ข้อมูลบริษัท', activityLog:'บันทึกการใช้งาน', archiveTab:'คลังข้อมูลเก่า',
     grpBusiness:'ธุรกิจ', grpDocs:'เอกสาร', grpOps:'งานปฏิบัติการ', grpAdmin:'ผู้ดูแลระบบ', more:'เพิ่มเติม',
-    shortCustomers:'ลูกค้า', shortJobs:'งาน', shortPrices:'ราคา', shortReport:'รายงาน',
+    shortCustomers:'ลูกค้า', shortBills:'บิล', shortJobs:'งาน', shortPrices:'ราคา', shortReport:'รายงาน',
     billsSub:'{n} เอกสาร', approvalsSub:'รอคุณตรวจ {n} รายการ · เอกสารทั้งหมด {all} รายการ',
     poSub:'ใบสั่งซื้อจากลูกค้า: ติดตามความคืบหน้าและต้นทุน แล้วแปลงเป็นใบแจ้งหนี้',
     matSub:'เทียบราคาวัสดุชนิดเดียวกันจากผู้ขายแต่ละราย',
@@ -206,7 +206,7 @@ const LANG = {
     receive:'รับเข้า', use:'เบิกใช้', count:'ตรวจนับ', history:'ประวัติ',
     receiveTitle:'รับวัสดุเข้าสต็อก', useTitle:'เบิกวัสดุออก', countTitle:'ตรวจนับสต็อก',
     qtyReceived:'จำนวนที่รับเข้า', qtyUsed:'จำนวนที่เบิก', qtyCounted:'จำนวนที่นับได้จริง',
-    forJob:'สำหรับงาน (ไม่บังคับ)', noJob:'ไม่ระบุงาน', moveNote:'หมายเหตุ (ไม่บังคับ)', moveNotePh:'เช่น ผู้ขาย เลขที่ใบส่งของ หน้างาน',
+    forJob:'สำหรับงาน (ไม่บังคับ)', noJob:'ไม่ระบุงาน', moveNote:'หมายเหตุ (ไม่บังคับ)', moveNotePh:'เช่น ผู้ขาย เลขที่ใบส่งของ หน้างาน', moveNotePhIn:'เช่น ผู้ขาย เลขที่ใบส่งของ', moveNotePhOut:'เช่น ใช้ทำอะไร หน้างานไหน', moveNotePhCount:'เช่น เหตุที่จำนวนไม่ตรง', docCol:'เลขที่',
     nowOnHand:'คงเหลือตอนนี้', afterMove:'หลังบันทึก',
     recentMoves:'ความเคลื่อนไหวล่าสุด', noMoves:'ยังไม่มีการเคลื่อนไหวของสต็อก',
     noStock:'ยังไม่มีรายการสต็อก', noStockHint:'เพิ่มวัสดุที่มีเก็บไว้ พร้อมกำหนดจำนวนสต็อกสำรองของแต่ละรายการ',
@@ -234,7 +234,7 @@ const LANG = {
     roleManager:'ผู้จัดการ', roleOwner:'เจ้าของ', approvedAuto:'อนุมัติอัตโนมัติ', approvedBy:'อนุมัติโดย',
     prMyMonth:'ยอดสั่งซื้อของคุณเดือนนี้', prMonthLimit:'{used} จาก {limit}',
     prSuggest:'รายการที่ควรสั่งซื้อ', prSuggestSub:'ถึงหรือต่ำกว่าสต็อกสำรองและยังไม่มีคำขอ จำนวนที่แนะนำคือเติมให้ถึงระดับเต็ม',
-    requestAll:'ขอซื้อทั้งหมด ({n})', request:'ขอซื้อ', suggestedQty:'จำนวนแนะนำ', estCost:'ราคาโดยประมาณ', noPriceYet:'ยังไม่มีราคา',
+    requestAll:'ขอซื้อ {n} รายการที่ยังไม่ได้สั่ง', request:'ขอซื้อ', suggestedQty:'จำนวนแนะนำ', estCost:'ราคาโดยประมาณ', noPriceYet:'ยังไม่มีราคา',
     prOpen:'ยังไม่ปิด', prWaiting:'รออนุมัติ', prToOrder:'รอสั่งซื้อ', prOrdered:'สั่งแล้ว', prReceived:'รับของแล้ว', prClosed:'ไม่อนุมัติ / ยกเลิก',
     stWaitingFor:'รอ{who}อนุมัติ', stApprovedToOrder:'อนุมัติแล้ว รอสั่ง', stCancelled:'ยกเลิก',
     markOrdered:'สั่งซื้อแล้ว', cancelRequest:'ยกเลิกคำขอ', keepRequest:'เก็บไว้', noOwnApprove:'คำขอของคุณเองต้องให้เจ้าของอนุมัติ',
@@ -340,7 +340,7 @@ const LANG = {
     products:'สินค้าและบริการ', addProduct:'เพิ่มสินค้า', editProductTitle:'แก้ไขสินค้า', unit:'หน่วย',
     noProducts:'ยังไม่มีสินค้า', productsHint:'สินค้าที่บันทึกไว้จะแสดงเป็นตัวเลือกเมื่อสร้างเอกสาร',
     productAdded:'เพิ่มสินค้าแล้ว', productUpdated:'บันทึกสินค้าแล้ว', unitPh:'เช่น ชิ้น ชั่วโมง งาน',
-    dateFrom:'ตั้งแต่วันที่', dateTo:'ถึงวันที่', allTypes:'ทุกประเภท', clearFilters:'ล้างตัวกรอง',
+    dateFrom:'ตั้งแต่วันที่', dateTo:'ถึงวันที่', allTypes:'ทุกประเภท', clearFilters:'ล้างตัวกรอง', filtersBtn:'ตัวกรอง', viewAs:'แสดงแบบ', prLimitsTitle:'วงเงินอนุมัติ',
     tryFilter2:'ไม่มีรายการที่ตรงกับตัวกรองทั้งหมด ลองเอาตัวกรองออกบางตัว',
     showMore:'แสดงเพิ่ม',
     search:'ค้นหา', palettePh:'ค้นหาเอกสาร ลูกค้า สินค้า หรือคำสั่ง…', noResults:'ไม่พบผลลัพธ์',
@@ -429,6 +429,7 @@ const IC = {
   minus:'<path d="M5 12h14"/>',
   clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>',
   cart:'<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+  filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
 };
 function icon(name, cls){
   return `<svg class="${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[name]||''}</svg>`;
@@ -511,7 +512,7 @@ function renderApp() {
 // One model drives the sidebar, the phone tab bar, the "More" sheet and the
 // command palette, so a role never sees a page in one place but not another.
 //   sales      Bills & Invoices · Customers & Products · Jobs & Costs
-//   technician Approvals · Jobs & Costs · Stock · Supplier Prices
+//   technician Bills & Invoices · Jobs & Costs · Stock · Supplier Prices
 //   manager    Overview · Monthly Report · Bills · Customers · Jobs · Stock · Prices · Team
 //   admin      everything above + Team & Roles · Company · Activity Log · Archive
 // This only shapes the UI; database.rules.json is the real enforcement.
@@ -531,9 +532,9 @@ function navModel(role) {
         item('report', 'chart', L('report'), { short: L('shortReport') }),
       ] : [] },
     { label: L('grpDocs'), items: [
-        // Approvers see what is waiting for them; Sales sees what came back rejected.
-        tech ? item('bills', 'clipboard', L('approvals'), { badge: pending })
-             : item('bills', 'bills', L('bills'), { badge: mgr ? pending : rejected, short: L('grpDocs') }),
+        // One name for every role (each does a different step on the same page).
+        // The badge differs: approvers see what is waiting for them; Sales sees what came back rejected.
+        item('bills', 'bills', L('bills'), { badge: mgr || tech ? pending : rejected, short: L('shortBills') }),
         !tech && item('customers', 'users', L('customers'), { short: L('shortCustomers') }),
       ].filter(Boolean) },
     { label: L('grpOps'), items: [
@@ -547,7 +548,7 @@ function navModel(role) {
         item('users', 'building', L('companyTab'),  { sub: 'company' }),
         item('users', 'receipt',  L('activityLog'), { sub: 'audit' }),
         item('users', 'archive',  L('archiveTab'),  { sub: 'archive' }),
-      ] : role === 'manager' ? [item('users', 'shield', L('team'))] : [] },
+      ] : role === 'manager' ? [item('users', 'shield', L('teamRoles'))] : [] },   // same name as the Admin's tab
   ].filter(g => g.items.length);
 
   const flat = groups.flatMap(g => g.items);
@@ -604,7 +605,7 @@ function closeMoreSheet() {
 // Called once after sign-in: role-specific starting filters and reminders.
 function applyRoleDefaults() {
   const role = sessionStorage.getItem('userRole') || 'sales';
-  if (role === 'technician') statusFilter = 'pending';   // Approvals opens on what's waiting
+  if (role === 'technician') statusFilter = 'pending';   // a technician's Bills & Invoices opens on what's waiting
 }
 
 // After sign-in: tell the people who restock about low items, and the people who
@@ -724,20 +725,19 @@ function renderDashboard() {
   const decided   = c.approved + c.rejected;
   const approvalRate = decided ? Math.round(c.approved / decided * 100) : 0;
 
-  const monthly = {};
-  approvedDocs.forEach(q => { const m = (q.date || '').substring(0, 7); if (m) monthly[m] = (monthly[m] || 0) + (q.total || 0); });
-  const months = Object.keys(monthly).sort().slice(-6).map(m => ({ label: monthLabel(m, th), value: monthly[m] }));
+  const byMonth = revenueByMonth(approvedDocs);
+  const months = byMonth.some(m => m.value > 0) ? byMonth.map(m => ({ label: monthLabel(m.ym, th), value: m.value })) : [];
 
   return `
     <div class="view-head">
       <div><h1>${L('overview')}</h1><p>${L('activitySummary')}</p></div>
     </div>
 
-    ${stockBanner()}
+    ${tasksPanel()}
 
     <div class="kpi-grid">
       ${kpi(L('totalRevenue'), baht(total), 'var(--brand)', th ? `จากบิลและใบแจ้งหนี้ที่อนุมัติ ${approvedDocs.length} รายการ` : `from ${approvedDocs.length} approved bills & invoices`)}
-      ${kpi(L('pendingCount'), c.pending, 'var(--st-pending)', th ? 'รอตรวจสอบ' : 'awaiting review', c.pending ? 'up' : 'flat')}
+      ${kpi(L('pendingCount'), c.pending, 'var(--st-pending)', th ? 'รอตรวจสอบ' : 'awaiting review', 'flat')}
       ${kpi(L('approvedCount'), c.approved, 'var(--st-approved)', (th ? 'อัตราอนุมัติ ' : 'approval rate ') + approvalRate + '%')}
       ${kpi(L('vatCollected'), baht(vat), 'var(--accent)', th ? 'ภาษีขาย 7%' : 'output VAT 7%')}
     </div>
@@ -768,14 +768,14 @@ function renderDashboard() {
           <button class="act act-primary" onclick="switchView('bills')">${L('viewAll')} ${icon('arrowR','')}</button>
         </div>
         <div class="table-wrap">
-          <table class="table" style="min-width:520px;">
-            <thead><tr><th>${th ? 'เลขที่' : 'Document'}</th><th>${L('customer2')}</th><th class="num">${L('total')}</th><th>${L('statusCol')}</th></tr></thead>
+          <table class="table phone-cards" style="min-width:520px;">
+            <thead><tr><th>${L('docCol')}</th><th>${L('customer2')}</th><th class="num">${L('total')}</th><th>${L('statusCol')}</th></tr></thead>
             <tbody>${quotations.slice(0, 6).map(q => `
               <tr onclick="viewQuotation('${q.id}')" style="cursor:pointer;">
-                <td style="white-space:nowrap;"><div class="cell-strong">${esc(q.id)}</div><div class="cell-sub">${esc(q.date)}</div></td>
-                <td class="muted">${esc(q.customer)}</td>
-                <td class="num cell-strong tnum">${baht(q.total)}</td>
-                <td>${getStatusPill(q.status)}</td>
+                <td class="c-sub" style="white-space:nowrap;"><div class="cell-strong">${esc(q.id)}</div><div class="cell-sub">${esc(q.date)}</div></td>
+                <td class="muted c-main">${esc(q.customer)}</td>
+                <td class="num cell-strong tnum c-val">${baht(q.total)}</td>
+                <td class="c-status">${getStatusPill(q.status)}</td>
               </tr>`).join('') || `<tr><td colspan="4">${emptyBody(L('noDocuments'), '')}</td></tr>`}</tbody>
           </table>
         </div>
@@ -795,6 +795,15 @@ function renderDashboard() {
         </div>
       </div>
     </div>`;
+}
+
+// Revenue of the last n calendar months, ending this month. Months with no sales
+// are kept as 0 so the chart never hides a quiet month or mislabels the current one.
+function revenueByMonth(docs, n = 6) {
+  const total = {};
+  docs.forEach(q => { const m = (q.date || '').slice(0, 7); if (m) total[m] = round2((total[m] || 0) + (Number(q.total) || 0)); });
+  const now = localDateISO().slice(0, 7);
+  return Array.from({ length: n }, (_, i) => { const ym = shiftMonth(now, i - n + 1); return { ym, value: total[ym] || 0 }; });
 }
 
 function kpi(label, value, accent, sub, dir) {
@@ -989,13 +998,15 @@ function renderBillsView() {
 
   return `
     <div class="view-head">
-      <div><h1>${L(tech ? 'approvals' : 'bills')}</h1><p>${esc(sub)}</p></div>
+      <div><h1>${L('bills')}</h1><p>${esc(sub)}</p></div>
       ${canCreate ? `<button class="btn btn-primary" onclick="switchView('new')">${icon('plus')}${L('newDoc')}</button>` : ''}
     </div>
 
+    ${role === 'sales' || tech ? tasksPanel() : ''}
+
     <div class="card card-pad stack">
       <div class="spread" style="flex-wrap:wrap;">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div class="desk-only" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <div class="seg">
             ${seg('list', L('listView'))}${seg('date', L('byDate'))}${seg('customer', L('byCustomer'))}
           </div>
@@ -1008,10 +1019,13 @@ function renderBillsView() {
       </div>
       ${searchBox('bills', th ? 'ค้นหาด้วยเลขที่ ลูกค้า หรือรายการ…' : 'Search by ID, customer, item…')}
       ${filterBar('bills', L('customer2'), quotations.map(q => q.customer), `
+        <div class="field phone-only"><span class="field-label">${L('viewAs')}</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><div class="seg">${seg('list', L('listView'))}${seg('date', L('byDate'))}${seg('customer', L('byCustomer'))}</div>
+          <button class="btn btn-secondary btn-sm" onclick="exportFilteredCSV()">${icon('download', '')}CSV</button></div></div>
         <label class="field"><span class="field-label">${L('docType')}</span>
           <select class="select" onchange="setListFilter('bills','docType',this.value)">
             <option value="">${L('allTypes')}</option>
-            ${['quotation', 'bill', 'invoice', 'tax-invoice'].map(v => `<option value="${v}" ${listFilters.bills.docType === v ? 'selected' : ''}>${esc(getDocTypeLabel(v))}</option>`).join('')}
+            ${['quotation', 'bill', 'invoice', 'tax-invoice'].map(v => `<option value="${v}" ${listFilters.bills.docType === v ? 'selected' : ''}>${esc(docTypeName(v))}</option>`).join('')}
           </select>
         </label>`)}
     </div>
@@ -1040,11 +1054,26 @@ function clearListFilters(key) {
   billsLimit = PAGE_SIZE;
   renderApp();
 }
+// The extra filters fold away behind one button so the list comes first;
+// they open by themselves while a filter is in use.
+let filtersOpen = {};
+function toggleFilters(key) {
+  filtersOpen[key] = !filtersShown(key);
+  renderApp();
+  document.getElementById('ft-' + key)?.focus();
+}
+function filtersShown(key) { return filtersOpen[key] ?? filtersActive(key); }
 function filterBar(key, nameLabel, names, extra = '') {
   const f = listFilters[key];
   const opts = [...new Set(names.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'th'));
+  const n = Object.values(f).filter(Boolean).length;
+  const open = filtersShown(key);
   return `
-    <div class="filters">
+    <div class="filters-toggle-row">
+      <button id="ft-${key}" type="button" class="btn btn-secondary btn-sm" aria-expanded="${open}" aria-controls="fp-${key}" onclick="toggleFilters('${key}')">${icon('filter', '')}${L('filtersBtn')}${n ? ` <span class="filters-n tnum">${n}</span>` : ''}</button>
+      ${n ? `<button class="btn btn-secondary btn-sm filters-clear" onclick="clearListFilters('${key}')">${icon('x', '')}${L('clearFilters')}</button>` : ''}
+    </div>
+    <div id="fp-${key}" class="filters"${open ? '' : ' hidden'}>
       <label class="field"><span class="field-label">${esc(nameLabel)}</span>
         <select class="select" onchange="setListFilter('${key}','name',this.value)">
           <option value="">${L('allFilter')}</option>
@@ -1058,7 +1087,6 @@ function filterBar(key, nameLabel, names, extra = '') {
         <input type="date" class="input" value="${esc(f.to)}" onchange="setListFilter('${key}','to',this.value)">
       </label>
       ${extra}
-      ${filtersActive(key) ? `<button class="btn btn-secondary btn-sm filters-clear" onclick="clearListFilters('${key}')">${icon('x', '')}${L('clearFilters')}</button>` : ''}
     </div>`;
 }
 // "3 results · Customer + date range" — shown whenever search text or a filter narrows the list.
@@ -1070,7 +1098,7 @@ function resultCount(key, n) {
   if (s) parts.push(`“${esc(s)}”`);
   if (f.name) parts.push(esc(f.name));
   if (f.from || f.to) parts.push(`${esc(f.from || '…')} → ${esc(f.to || '…')}`);
-  if (f.docType) parts.push(esc(getDocTypeLabel(f.docType)));
+  if (f.docType) parts.push(esc(docTypeName(f.docType)));
   if (!parts.length) return '';
   return `<div style="font-size:var(--t-micro);color:var(--ink-3);margin-bottom:8px;">${n} ${th ? 'ผลลัพธ์' : (n === 1 ? 'result' : 'results')} · ${parts.join(' + ')}</div>`;
 }
@@ -1132,20 +1160,20 @@ function renderBillsList(list) {
   return `
   <div class="card">
     <div class="table-wrap">
-      <table class="table" style="min-width:720px;">
+      <table class="table phone-cards" style="min-width:720px;">
         <thead><tr>
-          <th>Document</th><th>${L('docType')}</th><th>${L('customer2')}</th><th>${L('itemsCol')}</th>
+          <th>${L('docCol')}</th><th>${L('docType')}</th><th>${L('customer2')}</th><th>${L('itemsCol')}</th>
           <th class="num">${L('total')}</th><th>${L('statusCol')}</th><th>${L('actionsCol')}</th>
         </tr></thead>
         <tbody>${list.map(q => `
           <tr>
-            <td style="white-space:nowrap;"><div class="cell-strong">${esc(q.id)}</div><div class="cell-accent">${esc(q.date)}</div></td>
-            <td>${getDocTypeBadge(q.docType)}</td>
-            <td><div class="cell-strong">${esc(q.customer)}</div>${q.customerEmail ? `<div class="cell-sub">${esc(q.customerEmail)}</div>` : ''}</td>
-            <td class="muted">${q.items.length} item${q.items.length === 1 ? '' : 's'}</td>
-            <td class="num"><div class="cell-strong tnum">${baht(q.total)}</div><div class="cell-sub tnum">VAT ฿${fmt(q.tax)}</div></td>
-            <td>${getStatusPill(q.status)}${q.status === 'rejected' && q.rejectionReason ? `<div style="margin-top:3px;font-size:var(--t-micro);color:var(--st-rejected);">“${esc(q.rejectionReason)}”</div>` : ''}${payCell(q)}${quoteCell(q)}</td>
-            <td style="white-space:nowrap;">${getActionButtons(q)}</td>
+            <td class="c-sub" style="white-space:nowrap;"><div class="cell-strong">${esc(q.id)}</div><div class="cell-accent">${esc(q.date)}</div></td>
+            <td class="c-sub">${getDocTypeBadge(q.docType)}</td>
+            <td class="c-main"><div class="cell-strong">${esc(q.customer)}</div>${q.customerEmail ? `<div class="cell-sub">${esc(q.customerEmail)}</div>` : ''}</td>
+            <td class="muted c-hide">${itemsText(q.items.length)}</td>
+            <td class="num c-val"><div class="cell-strong tnum">${baht(q.total)}</div><div class="cell-sub tnum">VAT ฿${fmt(q.tax)}</div></td>
+            <td class="c-status">${getStatusPill(q.status)}${q.status === 'rejected' && q.rejectionReason ? `<div style="margin-top:3px;font-size:var(--t-micro);color:var(--st-rejected);">“${esc(q.rejectionReason)}”</div>` : ''}${payCell(q)}${quoteCell(q)}</td>
+            <td class="c-act" style="white-space:nowrap;">${getActionButtons(q)}</td>
           </tr>`).join('')}</tbody>
       </table>
     </div>
@@ -1387,7 +1415,7 @@ function renderUsersView() {
     // Manager: team panel only
     return `<div style="max-width:960px;margin:0 auto;width:100%;" class="stack">
       <div class="view-head">
-        <div><h1>${L('team')}</h1><p>${th ? 'ผู้จัดการ — เพิ่มได้เฉพาะ Sales และ Technician' : 'Manager — can add Sales & Technician only'}</p></div>
+        <div><h1>${L('teamRoles')}</h1><p>${th ? 'ผู้จัดการ — เพิ่มได้เฉพาะ Sales และ Technician' : 'Manager — can add Sales & Technician only'}</p></div>
       </div>
       ${renderTeamPanel(false)}
     </div>`;
@@ -1765,20 +1793,20 @@ function poResultsHTML() {
     if (canEdit && po.status !== 'completed') actions.push(`<button class="act act-danger" onclick="deletePO('${po.id}')">${L('delete')}</button>`);
     return `
     <tr>
-      <td><div class="cell-strong" style="color:var(--accent);">${esc(po.id)}</div>${po.fromQuotation ? `<button class="act act-primary" style="padding-left:0;" onclick="viewQuotation('${esc(po.fromQuotation)}')">${esc(Lf('qFrom', { id: po.fromQuotation }))}</button>` : ''}</td>
-      <td class="muted">${esc(po.date)}</td>
-      <td class="cell-strong">${esc(po.customer)}</td>
-      <td class="muted">${po.items.length} item${po.items.length === 1 ? '' : 's'}</td>
-      <td class="num cell-strong tnum">${baht(po.total)}</td>
-      <td>${`<span class="pill ${poPill[po.status] || 'pill-neutral'}">${poLbl[po.status] || po.status}</span>`}
+      <td class="c-sub"><div class="cell-strong" style="color:var(--accent);">${esc(po.id)}</div>${po.fromQuotation ? `<button class="act act-primary" style="padding-left:0;" onclick="viewQuotation('${esc(po.fromQuotation)}')">${esc(Lf('qFrom', { id: po.fromQuotation }))}</button>` : ''}</td>
+      <td class="muted c-sub">${esc(po.date)}</td>
+      <td class="cell-strong c-main">${esc(po.customer)}</td>
+      <td class="muted c-hide">${itemsText(po.items.length)}</td>
+      <td class="num cell-strong tnum c-val">${baht(po.total)}</td>
+      <td class="c-status">${`<span class="pill ${poPill[po.status] || 'pill-neutral'}">${poLbl[po.status] || po.status}</span>`}
         ${po.linkedInvoiceId ? `<div style="margin-top:3px;"><button class="act act-primary" onclick="currentView='bills';renderApp()">→ ${esc(po.linkedInvoiceId)}</button></div>` : ''}</td>
-      <td style="white-space:nowrap;">${actions.join('')}</td>
+      <td class="c-act" style="white-space:nowrap;">${orderActions(actions.join(''))}</td>
     </tr>`;
   }).join('');
 
   return resultCount('po', list.length) + (list.length === 0
     ? emptyState(purchaseOrders.length === 0 ? L('noOrders') : 'No orders match your filter.', canEdit ? 'Create a purchase order to get started.' : '', 'po')
-    : `<div class="card"><div class="table-wrap"><table class="table" style="min-width:760px;">
+    : `<div class="card"><div class="table-wrap"><table class="table phone-cards" style="min-width:760px;">
         <thead><tr>
           <th>${L('poId')}</th><th>${L('date')}</th><th>${L('customer')}</th><th>${L('itemsCol')}</th>
           <th class="num">${L('total')}</th><th>${L('statusCol')}</th><th>${L('actions')}</th>
@@ -1974,11 +2002,20 @@ function getStatusPill(status) {
 function getStatusBadge(s) { return getStatusPill(s); }
 
 function getDocTypeBadge(docType) {
-  const label = { 'quotation':'Quotation', 'bill':'Bill', 'invoice':'Invoice', 'tax-invoice':'Tax Invoice' }[docType] || 'Bill';
-  return `<span class="pill pill-plain pill-neutral">${label}</span>`;
+  return `<span class="pill pill-plain pill-neutral">${esc(docTypeName(docType || 'bill'))}</span>`;
 }
+// "3 items" / "3 รายการ"
+function itemsText(n) { return getLang() === 'th' ? `${n} รายการ` : `${n} item${n === 1 ? '' : 's'}`; }
 function getRoleLabel(role) {
   return { admin:'Admin', manager:'Manager', sales:'Sales', technician:'Technician' }[role] || 'Sales';
+}
+
+// One order for row buttons everywhere, whatever the role: the main action first,
+// then View, PDF and the rest, and anything that deletes or rejects last, set apart.
+function orderActions(html) {
+  const rank = b => /act-danger/.test(b) ? 9 : /act-strong/.test(b) ? 0 : /viewQuotation|openStockHistory/.test(b) ? 1 : /generatePDF/.test(b) ? 2 : 3;
+  return String(html || '').split(/(?=<button)/).filter(b => b.trim())
+    .map((b, i) => ({ b, i })).sort((x, y) => rank(x.b) - rank(y.b) || x.i - y.i).map(x => x.b).join('');
 }
 
 function getActionButtons(q) {
@@ -1997,6 +2034,8 @@ function getActionButtons(q) {
     } else if (q.status === 'pending' || q.status === 'rejected') {
       b.push(mk(L('edit'), `editQuotation('${q.id}')`, 'act-warn'));
       b.push(mk(L('del'), `deleteQuotation('${q.id}')`, 'act-danger'));
+      // A rejected document goes back to the approver once fixed (it used to be a dead end for Sales).
+      if (q.status === 'rejected') b.push(mk(L('resubmit'), `fixAndResubmit('${q.id}')`, 'act-primary act-strong'));
     }
   }
   if (role === 'technician' && q.status === 'pending') {
@@ -2006,7 +2045,9 @@ function getActionButtons(q) {
   if (role === 'manager' || role === 'admin') {
     if (q.status === 'draft' || q.status === 'rejected') {
       b.push(mk(L('edit'), `editQuotation('${q.id}')`, 'act-warn'));
-      b.push(mk(L('submit'), `submitForApproval('${q.id}')`, 'act-primary act-strong'));
+      b.push(q.status === 'rejected'
+        ? mk(L('resubmit'), `fixAndResubmit('${q.id}')`, 'act-primary act-strong')   // keeps the old reason
+        : mk(L('submit'), `submitForApproval('${q.id}')`, 'act-primary act-strong'));
       b.push(mk(L('del'), `deleteQuotation('${q.id}')`, 'act-danger'));
     }
     if (q.status === 'pending') {
@@ -2019,7 +2060,7 @@ function getActionButtons(q) {
   }
   b.push(quoteActions(q));
   if (isUnpaid(q) && canRecordPayment()) b.push(mk(L('recordPay'), `openPaymentForm('${q.id}')`, 'act-pos act-strong'));
-  return b.join('');
+  return orderActions(b.join(''));
 }
 
 // legacy stubs referenced elsewhere

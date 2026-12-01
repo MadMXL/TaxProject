@@ -216,24 +216,24 @@ function renderPurchasesView() {
   const rows = list.map(p => {
     const job = p.jobId ? ` · ${esc(p.jobId)}` : '';
     return `<tr>
-      <td style="white-space:nowrap;"><div class="cell-strong">${esc(p.id)}</div><div class="cell-sub">${esc(p.date)} · ${esc(who(p.requestedBy))}</div></td>
-      <td><div class="cell-strong">${esc(p.itemName)}</div><div class="cell-sub tnum">${fmtQty(p.qty)} ${esc(p.unit)}${job}</div>${p.note ? `<div class="cell-sub">${esc(p.note)}</div>` : ''}</td>
-      <td><div>${esc(p.supplier || '—')}</div><div class="cell-sub tnum">${p.unitPrice > 0 ? '฿' + fmt(p.unitPrice) + ' / ' + esc(p.unit) : esc(L('noPriceYet'))}</div></td>
-      <td class="num cell-strong tnum">${p.status === 'received' && p.receivedTotal != null ? baht(p.receivedTotal) : p.total > 0 ? baht(p.total) : '<span class="muted">—</span>'}</td>
-      <td>${prStatusPill(p)}${p.status === 'rejected' && p.rejectReason ? `<div class="cell-sub" style="color:var(--st-rejected);">“${esc(p.rejectReason)}”</div>` : ''}
+      <td class="c-sub" style="white-space:nowrap;"><div class="cell-strong">${esc(p.id)}</div><div class="cell-sub">${esc(p.date)} · ${esc(who(p.requestedBy))}</div></td>
+      <td class="c-main"><div class="cell-strong">${esc(p.itemName)}</div><div class="cell-sub tnum">${fmtQty(p.qty)} ${esc(p.unit)}${job}</div>${p.note ? `<div class="cell-sub">${esc(p.note)}</div>` : ''}</td>
+      <td class="c-sub"><div>${esc(p.supplier || '—')}</div><div class="cell-sub tnum">${p.unitPrice > 0 ? '฿' + fmt(p.unitPrice) + ' / ' + esc(p.unit) : esc(L('noPriceYet'))}</div></td>
+      <td class="num cell-strong tnum c-val">${p.status === 'received' && p.receivedTotal != null ? baht(p.receivedTotal) : p.total > 0 ? baht(p.total) : '<span class="muted">—</span>'}</td>
+      <td class="c-status">${prStatusPill(p)}${p.status === 'rejected' && p.rejectReason ? `<div class="cell-sub" style="color:var(--st-rejected);">“${esc(p.rejectReason)}”</div>` : ''}
         ${p.approvedBy ? `<div class="cell-sub">${esc(p.approvedBy === SYSTEM_USER ? L('approvedAuto') : L('approvedBy') + ' ' + who(p.approvedBy))}</div>` : ''}</td>
-      <td style="white-space:nowrap;">${prActions(p)}</td>
+      <td class="c-act" style="white-space:nowrap;">${orderActions(prActions(p))}</td>
     </tr>`;
   }).join('');
 
   const suggRows = sugg.map(s => {
     const q = supplierQuote(s), n = suggestedQty(s), est = n * q.unitPrice;
     return `<tr>
-      <td><span class="with-thumb">${stockThumb(s)}<span><span class="cell-strong" style="display:block;">${esc(s.name)}</span><span class="cell-sub tnum">${L('onHand')} ${fmtQty(s.qty)} / ${L('minLevel')} ${fmtQty(s.minQty)} ${esc(s.unit)}</span></span></span></td>
-      <td class="num tnum">${fmtQty(n)} ${esc(s.unit)}</td>
-      <td>${esc(q.supplier || '—')}</td>
-      <td class="num tnum">${q.unitPrice > 0 ? baht(est) : '—'}</td>
-      <td><button class="act act-primary act-strong" onclick="openPRForm('${s.id}')">${L('request')}</button></td>
+      <td class="c-main"><span class="with-thumb">${stockThumb(s)}<span><span class="cell-strong" style="display:block;">${esc(s.name)}</span><span class="cell-sub tnum">${L('onHand')} ${fmtQty(s.qty)} / ${L('minLevel')} ${fmtQty(s.minQty)} ${esc(s.unit)}</span></span></span></td>
+      <td class="num tnum c-val">${fmtQty(n)} ${esc(s.unit)}</td>
+      <td class="c-sub">${esc(q.supplier || '—')}</td>
+      <td class="num tnum c-sub">${q.unitPrice > 0 ? baht(est) : '—'}</td>
+      <td class="c-act"><button class="act act-primary act-strong" onclick="openPRForm('${s.id}')">${L('request')}</button></td>
     </tr>`;
   }).join('');
 
@@ -243,7 +243,29 @@ function renderPurchasesView() {
       ${canRequestPurchase() ? `<button class="btn btn-primary" onclick="openPRForm()">${icon('plus')}${L('newRequest')}</button>` : ''}
     </div>
 
-    <div class="card card-pad stack">
+    ${budget ? `<div class="card card-pad">${budget}</div>` : ''}
+
+    ${sugg.length ? `<div class="card">
+      <div class="card-head" style="flex-wrap:wrap;">
+        <div><span class="card-title">${L('prSuggest')}</span><div class="cell-sub">${esc(L('prSuggestSub'))}</div></div>
+        <button class="btn btn-primary btn-sm" onclick="requestAllSuggested()">${icon('plus', '')}${esc(Lf('requestAll', { n: sugg.length }))}</button>
+      </div>
+      <div class="table-wrap"><table class="table phone-cards" style="min-width:640px;">
+        <thead><tr><th>${L('itemName')}</th><th class="num">${L('suggestedQty')}</th><th>${L('supplierCol')}</th><th class="num">${L('estCost')}</th><th></th></tr></thead>
+        <tbody>${suggRows}</tbody></table></div>
+    </div>` : ''}
+
+    <div class="card card-pad"><div class="chips">
+      ${chip('open', L('prOpen'))}${chip('pending', L('prWaiting'))}${chip('approved', L('prToOrder'))}${chip('ordered', L('prOrdered'))}${chip('received', L('prReceived'))}${chip('closed', L('prClosed'))}${chip('all', L('allFilter'))}
+    </div></div>
+
+    ${list.length ? `<div class="card"><div class="table-wrap"><table class="table phone-cards" style="min-width:900px;">
+      <thead><tr><th>${th ? 'คำขอ' : 'Request'}</th><th>${L('itemName')}</th><th>${L('supplierCol')}</th><th class="num">${L('total')}</th><th>${L('statusCol')}</th><th>${L('actions')}</th></tr></thead>
+      <tbody>${rows}</tbody></table></div></div>`
+    : emptyState(L('noRequests'), L('noRequestsHint'), 'cart')}
+
+    <section class="card card-pad stack" aria-labelledby="prLimitsTitle">
+      <h2 id="prLimitsTitle" class="card-title">${L('prLimitsTitle')}</h2>
       <div class="pr-rules">
         <div class="pr-rule is-auto"><b class="tnum">${esc(Lf('prRuleAuto', { a: money0(lim.autoApprove) }))}</b><span>${L('approvedAuto')}</span></div>
         <div class="pr-rule"><b class="tnum">${esc(Lf('prRuleMgr', { a: money0(lim.autoApprove), b: money0(lim.managerMax) }))}</b><span>${L('roleManager')} ${th ? 'อนุมัติ' : 'approves'}</span></div>
@@ -253,27 +275,7 @@ function renderPurchasesView() {
         <span class="cell-sub">${esc(Lf('limTechLine', { n: money0(lim.techMonthly) }))}${purchaseLimitsDoc && purchaseLimitsDoc.updatedBy ? ` · ${esc(Lf('limChangedBy', { who: who(purchaseLimitsDoc.updatedBy), d: String(purchaseLimitsDoc.updatedAt || '').slice(0, 10) }))}` : ''}</span>
         ${canEditLimits() ? `<button id="limitsBtn" class="btn btn-secondary btn-sm" onclick="openLimits()">${icon('edit')}${L('limChange')}</button>` : ''}
       </div>
-      ${budget}
-    </div>
-
-    ${sugg.length ? `<div class="card">
-      <div class="card-head" style="flex-wrap:wrap;">
-        <div><span class="card-title">${L('prSuggest')}</span><div class="cell-sub">${esc(L('prSuggestSub'))}</div></div>
-        <button class="btn btn-primary btn-sm" onclick="requestAllSuggested()">${icon('plus', '')}${esc(Lf('requestAll', { n: sugg.length }))}</button>
-      </div>
-      <div class="table-wrap"><table class="table" style="min-width:640px;">
-        <thead><tr><th>${L('itemName')}</th><th class="num">${L('suggestedQty')}</th><th>${L('supplierCol')}</th><th class="num">${L('estCost')}</th><th></th></tr></thead>
-        <tbody>${suggRows}</tbody></table></div>
-    </div>` : ''}
-
-    <div class="card card-pad"><div class="chips">
-      ${chip('open', L('prOpen'))}${chip('pending', L('prWaiting'))}${chip('approved', L('prToOrder'))}${chip('ordered', L('prOrdered'))}${chip('received', L('prReceived'))}${chip('closed', L('prClosed'))}${chip('all', L('allFilter'))}
-    </div></div>
-
-    ${list.length ? `<div class="card"><div class="table-wrap"><table class="table" style="min-width:900px;">
-      <thead><tr><th>${th ? 'คำขอ' : 'Request'}</th><th>${L('itemName')}</th><th>${L('supplierCol')}</th><th class="num">${L('total')}</th><th>${L('statusCol')}</th><th>${L('actions')}</th></tr></thead>
-      <tbody>${rows}</tbody></table></div></div>`
-    : emptyState(L('noRequests'), L('noRequestsHint'), 'cart')}`;
+    </section>`;
 }
 
 // ── New request sheet ────────────────────────────────────────

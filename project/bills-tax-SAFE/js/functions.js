@@ -138,19 +138,24 @@ function animateMoney(el, value, instant = false) {
     el._raf = requestAnimationFrame(step);
 }
 
+// ── Money ─────────────────────────────────────────────────────
+// One rule for every document and job: subtotal = Σ qty × price, VAT 7% of the
+// subtotal, each figure rounded to 2 decimals, so the screen, PDF and report agree.
+const VAT_RATE = 0.07;
+function round2(n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; }
+function docTotals(items, vat = true) {
+    const subtotal = round2((items || []).reduce((sum, i) => sum + (Number(i.qty) || 0) * (Number(i.price) || 0), 0));
+    const tax = vat ? round2(subtotal * VAT_RATE) : 0;
+    return { subtotal, tax, total: round2(subtotal + tax) };
+}
+
 function updatePreview(instant = false) {
-    const itemRows = document.querySelectorAll(ROW_SEL);
-    let subtotal = 0;
-    
-    itemRows.forEach(row => {
-        const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
-        const price = parseFloat(row.querySelector('.item-price').value) || 0;
-        subtotal += qty * price;
-    });
-    
+    const items = [...document.querySelectorAll(ROW_SEL)].map(row => ({
+        qty: parseFloat(row.querySelector('.item-qty').value) || 0,
+        price: parseFloat(row.querySelector('.item-price').value) || 0,
+    }));
     const vatChecked = document.getElementById('applyVat')?.checked !== false;
-    const tax = vatChecked ? subtotal * 0.07 : 0;
-    const total = subtotal + tax;
+    const { subtotal, tax, total } = docTotals(items, vatChecked);
 
     animateMoney(document.getElementById('previewSubtotal'), subtotal, instant);
     animateMoney(document.getElementById('previewTax'), tax, instant);
@@ -262,10 +267,7 @@ function submitQuotation(event) {
         return;
     }
 
-    const round2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
-    const subtotal = round2(items.reduce((sum, item) => sum + (item.qty * item.price), 0));
-    const tax = d.vat ? round2(subtotal * 0.07) : 0;
-    const total = round2(subtotal + tax);
+    const { subtotal, tax, total } = docTotals(items, d.vat);
 
     // One date field: "Valid until" on a quotation, "Due date" on an invoice / tax invoice,
     // nothing on a bill (a receipt, already paid).
@@ -528,7 +530,7 @@ function viewQuotation(id) {
     const q = quotations.find(x => x.id === id);
     if (!q) { showNotification('❌ Document not found'); return; }
 
-    const typeLabel = getDocTypeLabel(q.docType || 'bill');
+    const typeLabel = docTypeName(q.docType || 'bill');   // on screen: the user's language
 
     let extraInfo = '';
     if (q.status === 'rejected' && q.rejectionReason) {
@@ -708,6 +710,7 @@ async function redoQuotation(quotationId) {
 async function fixAndResubmit(quotationId) {
     const quotation = quotations.find(q => q.id === quotationId);
     if (!quotation) { showNotification('❌ ' + L('notFound')); return; }
+    if (quotation.status !== 'rejected') return;
     if (!(await confirmDialog({ title: L('resubmitTitle'), message: `${quotation.id} · ${quotation.customer}`, confirmLabel: L('resubmit') }))) return;
 
     // Clear rejection info and set to pending
@@ -1258,9 +1261,7 @@ function savePurchaseOrder() {
     });
     if (!valid || items.length === 0) { showNotification('Please fill in all item details'); return; }
 
-    const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
-    const tax = subtotal * 0.07;
-    const total = subtotal + tax;
+    const { subtotal, tax, total } = docTotals(items, true);
 
     if (editId) {
         // Edit existing
@@ -1425,14 +1426,11 @@ function removePOItem(btn) {
 }
 
 function updatePOTotals() {
-    let subtotal = 0;
-    document.querySelectorAll('.po-item-row').forEach(row => {
-        const qty = parseFloat(row.querySelector('.po-item-qty')?.value) || 0;
-        const price = parseFloat(row.querySelector('.po-item-price')?.value) || 0;
-        subtotal += qty * price;
-    });
-    const tax = subtotal * 0.07;
-    const total = subtotal + tax;
+    const items = [...document.querySelectorAll('.po-item-row')].map(row => ({
+        qty: parseFloat(row.querySelector('.po-item-qty')?.value) || 0,
+        price: parseFloat(row.querySelector('.po-item-price')?.value) || 0,
+    }));
+    const { subtotal, tax, total } = docTotals(items, true);
     const el = (id) => document.getElementById(id);
     if (el('poSubtotal')) el('poSubtotal').textContent = fmt(subtotal);
     if (el('poTax')) el('poTax').textContent = fmt(tax);
