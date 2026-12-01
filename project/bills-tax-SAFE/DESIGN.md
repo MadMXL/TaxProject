@@ -142,7 +142,7 @@ A restrained cool palette: navy for chrome and primary actions, one blue accent,
 
 ## Layout
 
-Desktop has a fixed 240px navy sidebar (208px between 769 and 900px) beside a fluid main column capped at 1180px with 24px gutters. At 768px and below the sidebar is replaced by a sticky top bar and a fixed bottom tab bar (60px, at most five items), and gutters drop to 12px. Each view stacks vertically with 24px gaps: a view header (title, one-line count, primary action on the right), then a filter card, then results. Two-column grids (`.grid-2`) collapse to one column at 520px. Wide tables scroll horizontally inside `.table-wrap` and never widen the page.
+Desktop has a fixed 240px navy sidebar (208px between 769 and 900px) beside a fluid main column capped at 1180px with 24px gutters. At 768px and below the sidebar is replaced by a sticky top bar and a fixed bottom tab bar (60px, at most five items), and gutters drop to 12px. Each view stacks vertically with 24px gaps: a view header (title, one-line count, primary action on the right), then a filter card, then results. Two-column grids (`.grid-2`) collapse to one column at 520px. Wide tables scroll horizontally inside `.table-wrap` and never widen the page. On a phone (640px and below) the main tables (`.phone-cards`: Bills & Invoices, Stock, Purchase Requests, Jobs & Costs, Overview recent documents) turn each row into a card: name and amount on top, details and status below, then the actions as 44px buttons with the main action first and Delete / Reject apart on the right. At 768px and below every control is at least 44px tall and small text is never under 12px (`--t-micro` becomes .8125rem).
 
 ## Elevation & Depth
 
@@ -162,7 +162,8 @@ Radius depends on role: 8px for controls, 12px for cards, 16px for sheets, and p
 - **Primary:** navy fill, brand-ink text, 8px radius, 8×14 padding, 600 weight. Darker navy on hover, `scale(.98)` when pressed.
 - **Secondary:** white fill with a line-2 border.
 - **Danger:** a red wash that becomes solid red on hover.
-- **Row actions (`.act`):** small text buttons tinted by meaning (primary blue, warn amber, danger red, positive green).
+- **Row actions (`.act`):** small text buttons in ink. The row's one main action (`.act-strong`: Approve, Submit, Resubmit…) is Ledger Blue on a mist fill; only destroying (`.act-danger`: Delete, Reject) is red. Receive / Use / Edit / Start are not states, so they carry no colour (State-Only Rule). On phones they become 44px bordered buttons, main action first, red ones apart on the right.
+- **Dark mode primary:** the navy fill disappears on dark cards, so in dark mode `.btn-primary` and the selected chip use the light accent (#7FA8F5) with dark text.
 
 ### Chips
 Pill filters with a count (`.n`). Selected chips are navy with light text.
@@ -174,7 +175,7 @@ White, 12px radius, lift-1. `.card-head` holds an uppercase label title and a ri
 1px line-2 border, 8px radius. On focus the border turns focus blue with a 3px 18% halo. The label sits above the field at 0.75rem, weight 600.
 
 ### Navigation
-Sidebar items are 17px stroke icons with labels. The current item gets a white 11% wash and a 3px accent-ink inset on the left. Group labels are 0.5625rem, uppercase and tracked. Badges are red pills with white numerals.
+Sidebar items are 17px stroke icons with labels. The current item gets a white 11% wash and a 3px accent-ink inset on the left. Group labels are 0.75rem, uppercase and tracked in English; in Thai (`:lang(th)`) they are 0.8125rem with no tracking, as are all small uppercase labels, because tracking pulls Thai vowel and tone marks apart. Badges are red pills with white numerals.
 
 ### Signature: the Island toast
 A 40px dark dot that springs open to fit its message (success, error, warn, info), with an optional action such as Undo.

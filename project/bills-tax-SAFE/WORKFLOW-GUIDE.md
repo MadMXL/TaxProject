@@ -218,6 +218,14 @@ npx serve
 - [ ] Auto-approve equal to or above the Manager limit, an empty field or a negative number → refused with a message
 - [ ] A request just above the new auto-approve amount goes to a Manager; above the Manager limit it goes to the Owner
 
+### **Test 8: Waiting for you and Resubmit**
+- [ ] Sign in as each role: the first box under the heading is **Waiting for you** (Admin / Manager on Overview, Sales and Technician on Bills & Invoices; the tab has the same name for every role)
+- [ ] Each row shows a count and opens its page already filtered (e.g. "Documents to approve" → Pending; "Overdue invoices" → Overdue)
+- [ ] With nothing waiting it says "Nothing is waiting for you right now."
+- [ ] Technician rejects a document with a reason → Sales sees "Rejected documents to fix" → **Resubmit** → it is Pending again and the approver sees it; the old reason is kept
+- [ ] A job with 3 × ฿33.33 shows VAT ฿7.00 and total ฿106.99, and the invoice made from it has the same figures
+- [ ] Automated: `node tests/run-all.mjs` passes (see `tests/TEST-CASES.md`)
+
 ## 🔧 TROUBLESHOOTING:
 
 ### **Problem: Login fails**

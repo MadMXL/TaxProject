@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="782" height="1211" viewBox="0 0 782 1211" font-family="'Segoe UI', 'Leelawadee UI', Tahoma, Arial, sans-serif" role="img" aria-labelledby="t-04-payment">
+<title id="t-04-payment">Payment of an invoice — swimlane activity diagram</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="arrEx" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">Payment of an invoice</text>
+<text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Bills</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Invoices</tspan> (บิลและใบแจ้งหนี้) · <tspan font-weight="700">Overview</tspan> (ภาพรวม)</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">An approved invoice or tax invoice is owed until paid. Payments may include tax withheld by the customer.</text>
+<rect x="16" y="88" width="250" height="1107" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="16" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="141" y="118" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Customer</text>
+<rect x="266" y="88" width="250" height="1107" fill="#FFFFFF" stroke="#8C95A3" stroke-width="1"/>
+<rect x="266" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="391" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Sales</text>
+<text x="391" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">also Manager, Admin</text>
+<rect x="516" y="88" width="250" height="1107" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
+<rect x="516" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="641" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
+<text x="641" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">the app</text>
+<polyline points="641,193 641,239" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="641,306 641,330 141,330 141,352" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="244,377 391,377 391,448" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="391,515 391,539 641,539 641,561" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="556,612.5 274,612.5 274,481.5 288,481.5" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="641,664 641,710" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="641,760 641,806" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="641,862 641,921.5" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="641,961.5 641,1021" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="556,834 391,834 391,908" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="288,941.5 141,941.5 141,402" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="641" cy="182" r="10" fill="#1F2937"/>
+<rect x="538" y="239" width="206" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="641" y="260.05" font-size="13" fill="#1F2937" text-anchor="middle">Invoice approved: due date =</text>
+<text x="641" y="277.05" font-size="13" fill="#1F2937" text-anchor="middle">document date + 30 days;</text>
+<text x="641" y="294.05" font-size="13" fill="#1F2937" text-anchor="middle">shown as <tspan font-weight="700">Unpaid</tspan></text>
+<rect x="38" y="352" width="206" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="141" y="373.05" font-size="13" fill="#1F2937" text-anchor="middle">Pays all or part (may withhold</text>
+<text x="141" y="390.05" font-size="13" fill="#1F2937" text-anchor="middle">3% tax)</text>
+<rect x="288" y="448" width="206" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="391" y="469.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Bills</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Invoices</tspan>: press <tspan font-weight="700">Record</tspan></text>
+<text x="391" y="486.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">payment</tspan>; enter date, amount,</text>
+<text x="391" y="503.05" font-size="13" fill="#1F2937" text-anchor="middle">tax withheld</text>
+<polygon points="641,561 726,612.5 641,664 556,612.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="641" y="601.7" font-size="12" fill="#1F2937" text-anchor="middle">Not more than</text>
+<text x="641" y="616.7" font-size="12" fill="#1F2937" text-anchor="middle">the balance, date</text>
+<text x="641" y="631.7" font-size="12" fill="#1F2937" text-anchor="middle">not in the future?</text>
+<rect x="538" y="710" width="206" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="641" y="731.05" font-size="13" fill="#1F2937" text-anchor="middle">Save the payment; the balance</text>
+<text x="641" y="748.05" font-size="13" fill="#1F2937" text-anchor="middle">goes down</text>
+<polygon points="641,806 726,834 641,862 556,834" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="641" y="838.2" font-size="12" fill="#1F2937" text-anchor="middle">Balance = 0?</text>
+<rect x="538" y="921.5" width="206" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="641" y="946.05" font-size="13" fill="#1F2937" text-anchor="middle">Status → <tspan font-weight="700">Paid</tspan></text>
+<circle cx="641" cy="1034" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="641" cy="1034" r="7" fill="#1F2937"/>
+<rect x="288" y="908" width="206" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="391" y="929.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Part</tspan> <tspan font-weight="700">paid</tspan>. After the due date:</text>
+<text x="391" y="946.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Overdue</tspan> filter, Overview card</text>
+<text x="391" y="963.05" font-size="13" fill="#1F2937" text-anchor="middle">and a sign-in notice</text>
+<path d="M288,1109.1 H484 L494,1119.1 V1170.1 H288 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M484,1109.1 V1119.1 H494" fill="none" stroke="#B79A3B" stroke-width="1"/>
+<text x="391" y="1128.625" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">Manager or Admin can <tspan font-weight="700">Void</tspan> a</text>
+<text x="391" y="1143.625" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">wrong payment with a reason; the</text>
+<text x="391" y="1158.625" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">balance comes back.</text>
+<path d="M38,1116.6 H234 L244,1126.6 V1162.6 H38 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M234,1116.6 V1126.6 H244" fill="none" stroke="#B79A3B" stroke-width="1"/>
+<text x="141" y="1136.125" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">A <tspan font-weight="700">bill</tspan> is a receipt: paid when issued,</text>
+<text x="141" y="1151.125" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">no due date.</text>
+<text x="549" y="606.5" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no] show the problem</text>
+<text x="648" y="679" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+<text x="648" y="877" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+<text x="549" y="828" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+<text x="281" y="935.5" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">follow up</text>
+</svg>

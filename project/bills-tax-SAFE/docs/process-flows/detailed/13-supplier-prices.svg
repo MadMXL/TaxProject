@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="838" viewBox="0 0 632 838" font-family="'Segoe UI', 'Leelawadee UI', Tahoma, Arial, sans-serif" role="img" aria-labelledby="t-13-supplier-prices">
+<title id="t-13-supplier-prices">Supplier prices — swimlane activity diagram</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="arrEx" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">Supplier prices</text>
+<text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Supplier</tspan> <tspan font-weight="700">Prices</tspan> (เทียบราคาผู้ขาย) · <tspan font-weight="700">Purchase</tspan> <tspan font-weight="700">Requests</tspan> (ขอซื้อวัสดุ)</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">Prices paid to each supplier are kept so the cheapest source is easy to find and is used for new requests.</text>
+<rect x="16" y="88" width="300" height="734" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="16" y="88" width="300" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="166" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Staff</text>
+<text x="166" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">Technician, Manager, Admin</text>
+<rect x="316" y="88" width="300" height="734" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
+<rect x="316" y="88" width="300" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="466" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
+<text x="466" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">the app</text>
+<polyline points="166,193 166,245" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="294,270 466,270 466,341" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="381,392.5 306,392.5 306,270 294,270" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,444 466,490" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,530 466,576" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,626 466,672" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,722 466,772" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="166" cy="182" r="10" fill="#1F2937"/>
+<rect x="38" y="245" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="166" y="266.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Supplier</tspan> <tspan font-weight="700">Prices</tspan>: add a price (material,</text>
+<text x="166" y="283.05" font-size="13" fill="#1F2937" text-anchor="middle">supplier, price per unit)</text>
+<path d="M38,404.7 H284 L294,414.7 V450.7 H38 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M284,404.7 V414.7 H294" fill="none" stroke="#B79A3B" stroke-width="1"/>
+<text x="166" y="424.22499999999997" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">Receiving a purchase request also adds its</text>
+<text x="166" y="439.22499999999997" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">price here (diagram 6).</text>
+<polygon points="466,341 551,392.5 466,444 381,392.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="381.7" font-size="12" fill="#1F2937" text-anchor="middle">Material, supplier</text>
+<text x="466" y="396.7" font-size="12" fill="#1F2937" text-anchor="middle">and a price above</text>
+<text x="466" y="411.7" font-size="12" fill="#1F2937" text-anchor="middle">0?</text>
+<rect x="338" y="490" width="256" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="514.55" font-size="13" fill="#1F2937" text-anchor="middle">Save the price with its date</text>
+<rect x="338" y="576" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="597.05" font-size="13" fill="#1F2937" text-anchor="middle">Mark the <tspan font-weight="700">Cheapest</tspan> supplier for each</text>
+<text x="466" y="614.05" font-size="13" fill="#1F2937" text-anchor="middle">material</text>
+<rect x="338" y="672" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="693.05" font-size="13" fill="#1F2937" text-anchor="middle">New purchase requests suggest the</text>
+<text x="466" y="710.05" font-size="13" fill="#1F2937" text-anchor="middle">cheapest known supplier</text>
+<circle cx="466" cy="785" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="466" cy="785" r="7" fill="#1F2937"/>
+<text x="343.5" y="385.5" font-size="11.5" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no] message</text>
+<text x="473" y="459" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+</svg>

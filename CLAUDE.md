@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Baigamgab **SmartLedger** — a billing / tax-invoice PWA for a Thai SME (university project). All app code lives in `project/bills-tax-SAFE/`. It is a static site: vanilla JS, no framework, no bundler, no package.json, no linter, no automated tests. Firebase Realtime Database + Auth (compat SDK 9.22 from gstatic), jsPDF + qrcodejs from cdnjs. UI is bilingual (English / Thai).
+Baigamgab **SmartLedger** — a billing / tax-invoice PWA for a Thai SME (university project). All app code lives in `project/bills-tax-SAFE/`. It is a static site: vanilla JS, no framework, no bundler, no package.json, no linter. Tests use only Node's built-in runner and headless Chrome (no npm packages). Firebase Realtime Database + Auth (compat SDK 9.22 from gstatic), jsPDF + qrcodejs from cdnjs. UI is bilingual (English / Thai).
 
 ## Running
 
@@ -17,16 +17,24 @@ cd project/bills-tax-SAFE && python -m http.server 8000
 
 VS Code Live Server or `npx serve` also work. Login requires a real Firebase Auth account; the role comes from `users/{uid}/role` in the database.
 
-Verification is manual in the browser (test checklists are in `WORKFLOW-GUIDE.md`). The service worker is network-first for same-origin files, but **bump `CACHE_NAME` in `service-worker.js`** when adding or renaming cached files.
+Tests (from `project/bills-tax-SAFE/`, Node 18+; integration also needs Chrome):
+
+```bash
+node --test "tests/unit/*.test.mjs"            # unit: real js/*.js loaded into a vm sandbox (tests/unit/load-app.mjs)
+node --test tests/integration/flows.test.mjs  # integration: headless Chrome via CDP, Firebase blocked, signs in as each role
+node tests/run-all.mjs                        # both; rewrites tests/RESULTS.md
+```
+
+Test cases and their link to the process diagrams are in `tests/TEST-CASES.md`; manual checklists in `WORKFLOW-GUIDE.md`. A new script file must also be added to `SCRIPTS` in `tests/unit/load-app.mjs`. Swimlane process diagrams live in `docs/process-flows/` as data in `diagrams.js`; after changing a flow, edit it and run `node docs/process-flows/export.mjs` (rewrites the .svg/.png and warns about overlapping arrows). The service worker is network-first for same-origin files, but **bump `CACHE_NAME` in `service-worker.js`** when adding or renaming cached files.
 
 ## Architecture
 
-**Global-script app.** `index.html` loads plain `<script>` tags in a fixed order — `data.js` → `firebase-config.js` → `functions.js` → `ui.js` → `prefs.js` → `stock.js` → `purchasing.js` → `payments.js` → `quotes.js` → `report.js` → `app.js` — and every file shares one global scope. There are no modules/imports; functions are called from inline `onclick="..."` attributes in generated HTML, so renaming a function means grepping the template strings too.
+**Global-script app.** `index.html` loads plain `<script>` tags in a fixed order — `data.js` → `firebase-config.js` → `functions.js` → `ui.js` → `prefs.js` → `stock.js` → `purchasing.js` → `payments.js` → `quotes.js` → `report.js` → `tasks.js` → `app.js` — and every file shares one global scope. There are no modules/imports; functions are called from inline `onclick="..."` attributes in generated HTML, so renaming a function means grepping the template strings too.
 
 - `js/data.js` — seed data and all mutable global state (`quotations`, `purchaseOrders`, `poCosts`, `materialPrices`, `customers`, `products`, `companyInfo`, plus view/filter state like `currentView`, `listFilters`).
 - `js/firebase-config.js` — Firebase init, `showNotification()` (the "island" toast), and sync: `SYNCED_ARRAYS`, `loadFromFirebase()`, `setupRealtimeSync()`.
 - `js/functions.js` — actions/business logic: document form, approval workflow, soft delete/archive, customers, products, POs and costs, PDF generation (`generatePDF`).
-- `js/ui.js` — rendering. `renderApp()` rebuilds the whole `#app` via `innerHTML` template strings; `renderContent()` switches on `currentView`. Also `LANG` (en/th strings, read via `L(key)`), helpers `esc()` (HTML escaping — use it for all user data in templates), `fmt()`, `baht()`, icons.
+- `js/ui.js` — rendering. `renderApp()` rebuilds the whole `#app` via `innerHTML` template strings; `renderContent()` switches on `currentView`. Tables that matter on a phone carry `class="table phone-cards"` and give every cell a role (`c-main` what it is, `c-val` amount, `c-sub` small detail, `c-status`, `c-act` buttons, `c-hide` desktop only); under 640px each row becomes a card (css/styles.css, "Phone" section). Don't name a table class `stack`: `.stack` is the column-layout utility. Also `LANG` (en/th strings, read via `L(key)`), helpers `esc()` (HTML escaping — use it for all user data in templates), `fmt()`, `baht()`, icons.
 - `js/a11y.js` — accessibility settings (text size, colour-blind safe / black-and-white colours, contrast, symbols, motion), kept per user in localStorage and applied as `data-*` attributes on `<html>`. Loaded in `<head>` of `index.html` and `login.html`. Sizes must stay in `rem` and colours in CSS tokens, or these settings won't reach them.
 - `js/prefs.js` — account chip (top right) and sheet, accessibility sheet, user photos and stock pictures (256×256 JPEG data URLs in `userPhotos/{uid}` and `stockImages/{itemId}`, one record per write, always checked with `isPicture()` before rendering).
 - `js/stock.js` — Stock page: items with minimum levels, Receive / Use / Count movements (`stockMoves`), low-stock alerts (`stockAlerts()`, banner, nav badge).
@@ -34,6 +42,7 @@ Verification is manual in the browser (test checklists are in `WORKFLOW-GUIDE.md
 - `js/payments.js` — Money owed: due dates, payments recorded on approved invoices / tax invoices (with withholding tax), paid / part paid / overdue (`payState`, `receivables`), void with reason, the Overview "Waiting for payment" card and "Money received" for the report. Its EN/TH strings are merged into `LANG` at the top of the file.
 - `js/quotes.js` — Quotations: valid-until date, waiting / accepted / declined / expired (`quoteState`), accept → opens a job with the same items, decline with reason. `isSale()` = approved and not a quotation (what counts as revenue).
 - `js/report.js` — Monthly Report: revenue from approved documents per month, email (mailto) and PDF export.
+- `js/tasks.js` — "Waiting for you": `myTasks(role)` lists what is waiting for that role (documents to approve, rejected to fix, requests to approve/order/receive, overdue, low stock…), most urgent first; `tasksPanel()` is shown at the top of each role's home page (Overview, or Bills & Invoices). Its EN/TH strings are merged into `LANG` at the top of the file.
 - `js/app.js` — bootstrap on `DOMContentLoaded` (localStorage → Firebase → render → realtime listeners), localStorage persistence, `?doc=` QR deep-link handler.
 - `login.html` — has its own inline copy of the Firebase config; signs in and writes `userId/userEmail/userRole/userName` to `sessionStorage`. `index.html` redirects back to login if they're missing. `admin.html` is just a redirect (admin tools are now in-app).
 

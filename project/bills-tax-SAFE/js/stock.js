@@ -139,24 +139,24 @@ function stockResultsHTML() {
     if (canMoveStock()) {
       actions.push(`<button class="act act-pos" onclick="openStockMove('${s.id}','in')">${icon('plus', 'act-ico')}${L('receive')}</button>`);
       actions.push(`<button class="act act-warn" onclick="openStockMove('${s.id}','out')" ${st === 'out' ? 'disabled' : ''}>${icon('minus', 'act-ico')}${L('use')}</button>`);
-      actions.push(`<button class="act" onclick="openStockHistory('${s.id}')">${L('history')}</button>`);
+      actions.push(`<button class="act act-history" onclick="openStockHistory('${s.id}')">${L('history')}</button>`);   // on phones the item name opens it
     }
     if (canEditStock()) {
       actions.push(`<button class="act" onclick="openStockItemForm('${s.id}')">${L('edit')}</button>`);
       actions.push(`<button class="act act-danger" onclick="deleteStockItem('${s.id}')">${L('delete')}</button>`);
     }
     return `<tr class="stock-row is-${st}">
-      <td><span class="with-thumb">${stockThumb(s)}<span><button class="row-btn cell-strong stock-name" onclick="openStockHistory('${s.id}')">${esc(s.name)}</button><span class="cell-sub" style="display:block;">${esc(categoryLabel(s.category))}</span></span></span></td>
-      <td class="num"><span class="qty qty-${st} tnum">${fmtQty(s.qty)}</span> <span class="cell-sub">${esc(s.unit)}</span></td>
-      <td class="num muted tnum">${fmtQty(s.minQty)}</td>
-      <td>${stockPill(s)}${pr ? `<div class="cell-sub">${esc(Lf('onOrder', { id: pr.id }))}</div>` : ''}</td>
-      <td><div class="muted tnum">${esc(when || '—')}</div>${mv ? `<div class="cell-sub">${esc(moveVerb(mv.type))} ${moveQtyText(mv)} · ${esc((mv.by || '').split('@')[0])}</div>` : ''}</td>
-      <td style="white-space:nowrap;">${actions.join('')}</td>
+      <td class="c-main"><span class="with-thumb">${stockThumb(s)}<span><button class="row-btn cell-strong stock-name" onclick="openStockHistory('${s.id}')">${esc(s.name)}</button><span class="cell-sub" style="display:block;">${esc(categoryLabel(s.category))}</span></span></span></td>
+      <td class="num c-val"><span class="qty qty-${st} tnum">${fmtQty(s.qty)}</span> <span class="cell-sub">${esc(s.unit)}</span></td>
+      <td class="num muted tnum c-hide">${fmtQty(s.minQty)}</td>
+      <td class="c-status">${stockPill(s)}${pr ? `<div class="cell-sub">${esc(Lf('onOrder', { id: pr.id }))}</div>` : ''}</td>
+      <td class="c-hide"><div class="muted tnum">${esc(when || '—')}</div>${mv ? `<div class="cell-sub">${esc(moveVerb(mv.type))} ${moveQtyText(mv)} · ${esc((mv.by || '').split('@')[0])}</div>` : ''}</td>
+      <td class="c-act" style="white-space:nowrap;">${orderActions(actions.join(''))}</td>
     </tr>`;
   }).join('');
   const s = stockSearchQuery.trim();
   const count = s ? `<div style="font-size:var(--t-micro);color:var(--ink-3);margin-bottom:8px;">${list.length} ${th ? 'ผลลัพธ์' : (list.length === 1 ? 'result' : 'results')} · “${esc(s)}”</div>` : '';
-  return count + `<div class="card"><div class="table-wrap"><table class="table" style="min-width:820px;">
+  return count + `<div class="card"><div class="table-wrap"><table class="table phone-cards" style="min-width:820px;">
     <thead><tr><th>${L('itemName')}</th><th class="num">${L('onHand')}</th><th class="num">${L('minLevel')}</th><th>${L('statusCol')}</th><th>${L('lastMove')}</th><th>${L('actions')}</th></tr></thead>
     <tbody>${rows}</tbody></table></div></div>`;
 }
@@ -253,6 +253,7 @@ function setStockMoveType(t) {
   document.getElementById('smQtyLabel').textContent = L({ in: 'qtyReceived', out: 'qtyUsed', count: 'qtyCounted' }[t]);
   document.getElementById('smSave').textContent = L({ in: 'receive', out: 'use', count: 'count' }[t]);
   document.getElementById('smJobField').classList.toggle('hidden', t !== 'out');
+  document.getElementById('smNote').placeholder = L({ in: 'moveNotePhIn', out: 'moveNotePhOut', count: 'moveNotePhCount' }[t]);
   updateStockMovePreview();
 }
 
