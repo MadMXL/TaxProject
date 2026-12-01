@@ -211,6 +211,13 @@ npx serve
 - [ ] Technician sees the pictures but cannot change them
 - [ ] A text file or a photo over 12 MB is refused with a message
 
+### **Test 7: Purchase limits by role** (publish `database.rules.json` first)
+- [ ] Admin: Purchase Requests → **Change limits** → change all three → the three boxes and "Monthly limit per technician" update; reload → kept
+- [ ] Manager: the "Manager approves up to" field is locked with "Only the Owner (Admin) can change this"; changing the other two works
+- [ ] Technician / Sales: no Change limits button
+- [ ] Auto-approve equal to or above the Manager limit, an empty field or a negative number → refused with a message
+- [ ] A request just above the new auto-approve amount goes to a Manager; above the Manager limit it goes to the Owner
+
 ## 🔧 TROUBLESHOOTING:
 
 ### **Problem: Login fails**

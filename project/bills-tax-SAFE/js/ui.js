@@ -90,6 +90,11 @@ const LANG = {
     limitsTitle:'Purchase approval limits', limitsNote:'Requests up to the first amount are approved automatically. Above it a Manager approves, and above the second amount the Owner approves. A technician stops getting automatic approval once their orders this month reach the monthly limit.',
     limAuto:'Approved automatically up to (THB)', limMgr:'Manager approves up to (THB)', limTech:'Monthly limit per technician (THB)',
     limitsSaved:'Approval limits saved', limitsError:'The Manager limit must be higher than the automatic limit',
+    limChange:'Change limits', limTechLine:'Monthly limit per technician: {n}', limChangedBy:'changed by {who} on {d}',
+    limAutoHint:'Requests up to this total need no approval.', limTechHint:'A technician over this amount in a month always needs a Manager.',
+    limMgrHint:'Above this, the Owner approves.', limMgrLocked:'Only the Owner (Admin) can change this.',
+    limitsNumber:'Enter whole amounts of 0 or more.', limitsDenied:'Not saved: no permission or no connection. Ask the Admin to publish the database rules.',
+    limitsSavedDetail:'Auto {a} · technician {t} a month · Manager up to {m}', limitsMoved:'Approval limits are now changed on the Purchase Requests page. Managers can change the limits for technicians there.', limGoTo:'Open Purchase Requests',
     purchasesMonth:'Materials received (purchases)',
     evRequested:'requested', evApproved:'approved', evAutoApproved:'approved automatically', evOrdered:'ordered', evReceived:'received', evCancelled:'cancelled',
     newDoc:'New Document', manageUsers:'Users', signOut:'Sign out',
@@ -253,6 +258,11 @@ const LANG = {
     fullLevel:'ระดับเต็ม (สั่งเติมให้ถึง)', usualSupplier:'ผู้ขายประจำ', lastPrice:'ราคาล่าสุดต่อหน่วย (บาท)',
     limitsTitle:'วงเงินอนุมัติการสั่งซื้อ', limitsNote:'คำขอไม่เกินวงเงินแรกอนุมัติอัตโนมัติ เกินจากนั้นผู้จัดการอนุมัติ และเกินวงเงินที่สองเจ้าของอนุมัติ ช่างจะไม่ได้รับการอนุมัติอัตโนมัติเมื่อยอดสั่งซื้อของเดือนถึงวงเงินรายเดือน',
     limAuto:'อนุมัติอัตโนมัติไม่เกิน (บาท)', limMgr:'ผู้จัดการอนุมัติไม่เกิน (บาท)', limTech:'วงเงินรายเดือนต่อช่าง (บาท)',
+    limChange:'เปลี่ยนวงเงิน', limTechLine:'วงเงินต่อเดือนของช่างเทคนิค: {n}', limChangedBy:'แก้ไขโดย {who} เมื่อ {d}',
+    limAutoHint:'คำขอที่ยอดไม่เกินนี้ไม่ต้องรออนุมัติ', limTechHint:'ช่างที่ใช้เกินยอดนี้ในเดือนเดียวกันต้องให้ผู้จัดการอนุมัติทุกครั้ง',
+    limMgrHint:'เกินยอดนี้ให้เจ้าของอนุมัติ', limMgrLocked:'เฉพาะเจ้าของ (ผู้ดูแล) เปลี่ยนได้',
+    limitsNumber:'กรุณาใส่จำนวนเต็มตั้งแต่ 0 ขึ้นไป', limitsDenied:'บันทึกไม่สำเร็จ: ไม่มีสิทธิ์หรือไม่มีอินเทอร์เน็ต ให้ผู้ดูแลเผยแพร่กฎฐานข้อมูล',
+    limitsSavedDetail:'อัตโนมัติ {a} · ช่าง {t} ต่อเดือน · ผู้จัดการไม่เกิน {m}', limitsMoved:'ตอนนี้เปลี่ยนวงเงินอนุมัติได้ที่หน้าขอซื้อวัสดุ ผู้จัดการเปลี่ยนวงเงินของช่างได้ที่นั่น', limGoTo:'ไปที่หน้าขอซื้อวัสดุ',
     limitsSaved:'บันทึกวงเงินอนุมัติแล้ว', limitsError:'วงเงินผู้จัดการต้องสูงกว่าวงเงินอนุมัติอัตโนมัติ',
     purchasesMonth:'วัสดุที่รับเข้า (ซื้อ)',
     evRequested:'ขอซื้อ', evApproved:'อนุมัติ', evAutoApproved:'อนุมัติอัตโนมัติ', evOrdered:'สั่งซื้อ', evReceived:'รับของ', evCancelled:'ยกเลิก',
@@ -1471,33 +1481,16 @@ function renderCompanyPanel() {
   ${renderLimitsCard()}`;
 }
 
-// Purchase approval limits (see purchasing.js). Stored in companyInfo, which only Admin can write.
+// Purchase approval limits are changed on the Purchase Requests page (purchasing.js), where
+// a Manager can change the limits for technicians too. This card only points there.
 function renderLimitsCard() {
   const lim = purchaseLimits();
-  const f = (id, label, v) => `<label class="field"><span class="field-label">${label}</span><input id="${id}" class="input tnum" type="number" min="0" step="100" value="${esc(v)}"></label>`;
   return `<div class="card card-pad stack">
     <span class="card-title">${L('limitsTitle')}</span>
-    <div class="notice">${esc(L('limitsNote'))}</div>
-    <div class="grid-3">
-      ${f('lim_auto', L('limAuto'), lim.autoApprove)}
-      ${f('lim_mgr', L('limMgr'), lim.managerMax)}
-      ${f('lim_tech', L('limTech'), lim.techMonthly)}
-    </div>
-    <div id="lim_err" class="alert-err hidden" role="alert"></div>
-    <div><button class="btn btn-primary" onclick="saveLimits()">${L('saveChanges')}</button></div>
+    <p class="tnum">${esc(Lf('limitsSavedDetail', { a: money0(lim.autoApprove), t: money0(lim.techMonthly), m: money0(lim.managerMax) }))}</p>
+    <div class="notice">${esc(L('limitsMoved'))}</div>
+    <div><button class="btn btn-secondary" onclick="switchView('purchases')">${L('limGoTo')} ${icon('arrowR', '')}</button></div>
   </div>`;
-}
-
-function saveLimits() {
-  const n = id => Math.max(Number((document.getElementById(id) || {}).value) || 0, 0);
-  const lim = { autoApprove: n('lim_auto'), managerMax: n('lim_mgr'), techMonthly: n('lim_tech') };
-  const err = document.getElementById('lim_err');
-  if (lim.managerMax <= lim.autoApprove) { err.textContent = L('limitsError'); err.classList.remove('hidden'); return; }
-  companyInfo.purchaseLimits = lim;
-  if (typeof saveToLocalStorage === 'function') saveToLocalStorage();
-  if (typeof syncCompanyInfoToFirebase === 'function') syncCompanyInfoToFirebase();
-  renderApp();
-  showNotification('✅ ' + L('limitsSaved'));
 }
 
 function saveCompanyInfo() {
