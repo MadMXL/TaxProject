@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (typeof renderApp === 'function') {
         loadMyPhoto();
         loadStockImages();
+        loadPurchaseLimits();
         applyRoleDefaults();
         renderApp();
         // Check for QR ?doc= param now that data is loaded

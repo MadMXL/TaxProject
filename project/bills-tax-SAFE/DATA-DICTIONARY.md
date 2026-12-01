@@ -27,6 +27,7 @@ Live nodes are also cached in the browser's `localStorage` under the same key so
 | `stockMoves` | array | Every stock change (receive / use / count) | Yes |
 | `purchaseRequests` | array | Requests to buy stock, their approval and delivery | Yes |
 | `companyInfo` | object | Seller details printed on every document | Yes |
+| `purchaseLimits` | object | Purchase approval limits | Yes |
 | `users/{uid}` | object per user | Name, email and role of each account | Admin pages only |
 | `userPhotos/{uid}` | string per user | Profile photo | Own photo only; the Team page loads all |
 | `stockImages/{itemId}` | string per item | Picture of a stock item | Yes, except Sales |
@@ -219,7 +220,18 @@ Approval rules: nobody approves their own request except Admin (the owner); a Ma
 
 ## 7. `companyInfo` (single object, Admin-only write)
 
-`name`, `address`, `phone`, `email`, `taxId`, `website` (strings), plus `_seed` (number, a version marker for the default values) and `purchaseLimits` (object, THB: `autoApprove` default 3,000, `managerMax` default 30,000, `techMonthly` default 10,000; edited in Admin → Company).
+`name`, `address`, `phone`, `email`, `taxId`, `website` (strings), plus `_seed` (number, a version marker for the default values). An older `purchaseLimits` copy may still be here; it is read only when the `purchaseLimits` node below is missing.
+
+## 7a. `purchaseLimits` (single object)
+
+| Field | Type | Req | Example | Description |
+|---|---|---|---|---|
+| `autoApprove` | number | Y | `3000` | THB. Requests up to this total are approved automatically. Must be below `managerMax`. |
+| `techMonthly` | number | Y | `10000` | THB. A technician whose approved requests this month would go over this needs a Manager. `0` = always. |
+| `managerMax` | number | Y | `30000` | THB. A Manager approves up to this; above it the Owner (Admin). |
+| `updatedBy` / `updatedAt` | string | N | | Who last changed the limits, and when. |
+
+Changed on Purchase Requests → **Change limits**. Admin changes all three; a Manager changes `autoApprove` and `techMonthly` only. The database rules refuse a Manager's write that changes `managerMax`, and any extra field. Defaults when nothing is stored: 3,000 / 10,000 / 30,000.
 
 ## 8. `users/{uid}` (Admin / Manager write)
 

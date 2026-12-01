@@ -37,7 +37,10 @@ Those rules:
 - let each user write only their own photo (`userPhotos/<uid>`; an admin may remove one), and only
   `admin` / `manager` write `stockImages/`; both accept only a small JPEG data URL
 
-**Publish the rules again after this update**, or every picture save is refused.
+- let `admin` change all purchase limits (`purchaseLimits`), and `manager` change them only while
+  `managerMax` stays the same, so a Manager can't raise their own approval ceiling
+
+**Publish the rules again after this update**, or every picture save and limit change is refused.
 
 Bootstrapping: create the first `admin` user's `users/<uid>` node by hand in the
 Console (Data tab) — with these rules, nobody can create the first admin from the app.

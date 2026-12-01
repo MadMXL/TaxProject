@@ -36,6 +36,18 @@
       ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'"
     },
 
+    "purchaseLimits": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'manager' && ((data.exists() && newData.child('managerMax').val() === data.child('managerMax').val()) || (!data.exists() && root.child('companyInfo').child('purchaseLimits').child('managerMax').exists() && newData.child('managerMax').val() === root.child('companyInfo').child('purchaseLimits').child('managerMax').val()) || (!data.exists() && !root.child('companyInfo').child('purchaseLimits').child('managerMax').exists() && newData.child('managerMax').val() === 30000))))",
+      ".validate": "newData.hasChildren(['autoApprove', 'managerMax', 'techMonthly'])",
+      "autoApprove": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < newData.parent().child('managerMax').val()" },
+      "managerMax": { ".validate": "newData.isNumber() && newData.val() > 0" },
+      "techMonthly": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+      "updatedBy": { ".validate": "newData.isString() && newData.val().length <= 200" },
+      "updatedAt": { ".validate": "newData.isString() && newData.val().length <= 40" },
+      "$other": { ".validate": false }
+    },
+
     "users": {
       ".read": "auth != null",
       "$uid": {
