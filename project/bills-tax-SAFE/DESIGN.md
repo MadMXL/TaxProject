@@ -177,6 +177,9 @@ White, 12px radius, lift-1. `.card-head` holds an uppercase label title and a ri
 ### Navigation
 Sidebar items are 17px stroke icons with labels. The current item gets a white 11% wash and a 3px accent-ink inset on the left. Group labels are 0.75rem, uppercase and tracked in English; in Thai (`:lang(th)`) they are 0.8125rem with no tracking, as are all small uppercase labels, because tracking pulls Thai vowel and tone marks apart. Badges are red pills with white numerals.
 
+### Brand mark
+A white B inside a round blue seal (Seal Blue #4F86F0) on the navy tile: B for Baigamgab (ใบกำกับ), the seal for a stamped, approved document. It is defined once in `js/brand.js` and used in the sidebar, the phone top bar, the sign-in page, the PDF header and every icon in `icons/` (favicon, Apple touch icon, 192/512 px manifest icons and a maskable version with the mark inside the safe zone). Redraw the icon files with `node icons/make-icons.mjs`.
+
 ### Signature: the Island toast
 A 40px dark dot that springs open to fit its message (success, error, warn, info), with an optional action such as Undo.
 

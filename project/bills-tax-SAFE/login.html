@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#16233E">
   <title>Sign in · Baigamgab</title>
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,6 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
   <script src="js/a11y.js"></script>
+  <script src="js/brand.js"></script>
   <script>
     try {
       var m = localStorage.getItem('appMode');
@@ -26,11 +31,8 @@
 <div class="auth-wrap">
   <div class="auth-card">
     <div class="auth-brand">
-      <span class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#EAF0F8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h4"/>
-        </svg>
-      </span>
+      <span class="brand-mark" id="loginMark"></span>
+      <script>document.getElementById('loginMark').innerHTML = brandSvg();</script>
       <span><span class="brand-name">Baigamgab</span> <span class="brand-sub">SmartLedger</span></span>
     </div>
 

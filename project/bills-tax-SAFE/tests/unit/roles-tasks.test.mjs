@@ -136,3 +136,15 @@ test('UT-X04 date-range filter forgives a reversed range', () => {
   assert.equal(inR('2026-12-01', { from: '2026-11-01', to: '2026-11-30' }), false);
   assert.equal(inR('2026-12-01', {}), true);
 });
+
+test('UT-X05 one brand mark everywhere: a B in a round seal; app-icon tile and maskable version', () => {
+  const app = setup();
+  const mark = app.run(`brandSvg()`), tile = app.run(`brandSvg({ tile: true })`), bleed = app.run(`brandSvg({ tile: true, bleed: true })`);
+  assert.match(mark, /<circle cx="32" cy="32" r="21"/, 'the seal ring');
+  assert.match(mark, /M25\.5 19\.5h8/, 'the B');
+  assert.doesNotMatch(mark, /<rect/, 'no tile in the app chrome: .brand-mark draws it');
+  assert.match(tile, /<rect width="64" height="64" rx="14"/);
+  assert.match(bleed, /rx="0"/);
+  assert.match(bleed, /scale\(\.78\)/, 'maskable: the mark sits inside the safe zone');
+  assert.equal(app.run(`brandLogoReady()`), false, 'no image in the sandbox: the PDF simply leaves the logo out');
+});

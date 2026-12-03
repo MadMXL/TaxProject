@@ -1030,9 +1030,11 @@ function generatePDF(quotationId) {
         doc.setFontSize(20); F('bold'); setInk();
         doc.text(HEAD, m, 24);
 
-        // company name, top-right — plain text, no logo mark
+        // company name, top-right, with the SmartLedger mark beside it (js/brand.js) once the image has loaded
+        const logoW = brandLogoReady() ? 11 : 0;
+        if (logoW) doc.addImage(brandLogo, 'PNG', pw - m - logoW, 9, logoW, logoW);
         doc.setFontSize(9); F('normal'); setMute();
-        doc.text(doc.splitTextToSize(companyInfo.name || '', 76), pw - m, 15, { align: 'right' });
+        doc.text(doc.splitTextToSize(companyInfo.name || '', 76), pw - m - (logoW ? logoW + 3 : 0), 15, { align: 'right' });
 
         // meta rows
         let y = 34;

@@ -452,7 +452,7 @@ function renderApp() {
 
   const sideBrand = `
     <div class="side-logo">
-      <span class="brand-mark">${icon('receipt','')}</span>
+      <span class="brand-mark">${brandSvg()}</span>
       <span><span class="brand-name">Baigamgab</span> <span class="brand-sub">SmartLedger</span></span>
     </div>`;
 
@@ -472,7 +472,7 @@ function renderApp() {
         <header class="topbar">
           <div class="shell topbar-inner">
             <div class="brand">
-              <span class="brand-mark">${icon('receipt','')}</span>
+              <span class="brand-mark">${brandSvg()}</span>
               <span><span class="brand-name">Baigamgab</span> <span class="brand-sub">SmartLedger</span></span>
             </div>
             <div class="topbar-actions">

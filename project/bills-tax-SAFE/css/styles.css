@@ -799,7 +799,7 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 
 .side-logo { display: flex; align-items: center; gap: 9px; padding: 6px 8px var(--s3); }
 .side-logo .brand-mark { width: 30px; height: 30px; }
-.side-logo .brand-mark svg { width: 17px; height: 17px; }
+.brand-mark svg, .side-logo .brand-mark svg { width: 100%; height: 100%; display: block; }   /* the seal fills its tile (js/brand.js) */
 .side-logo .brand-name { color: var(--brand-ink); font-size: var(--t-sm); }
 .side-logo .brand-sub { color: var(--brand-ink-2); }
 

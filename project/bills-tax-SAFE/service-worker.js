@@ -1,9 +1,10 @@
-const CACHE_NAME = 'baigamgab-v11';
+const CACHE_NAME = 'baigamgab-v12';
 const urlsToCache = [
   '/index.html',
   '/login.html',
   '/admin.html',
   '/css/styles.css',
+  '/js/brand.js',
   '/js/data.js',
   '/js/firebase-config.js',
   '/js/a11y.js',
@@ -18,6 +19,13 @@ const urlsToCache = [
   '/js/tasks.js',
   '/js/app.js',
   '/js/sarabun-font.js',
+  '/manifest.json',
+  '/icons/favicon.svg',
+  '/icons/favicon-32.png',
+  '/icons/apple-touch-icon.png',
+  '/icons/icon-192x192.png',
+  '/icons/icon-512x512.png',
+  '/icons/logo-128.png',
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
 ];
 
