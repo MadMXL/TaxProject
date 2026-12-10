@@ -46,7 +46,7 @@ A bilingual (Thai and English) ledger built around this company's own workflow: 
 
 ## Brand Commitments
 
-- Name: "Baigamgab SmartLedger". Legal name on documents: บริษัท ภูธการช่าง จำกัด (Phuket).
+- Name: "Baigamgab SmartLedger". Legal name on documents: บริษัท ภูธรการช่าง จำกัด (Phuket).
 - Every label exists in both English and Thai. Thai is first-class, not a translation afterthought.
 
 ## Evidence on Hand

@@ -282,7 +282,7 @@ let poSearchQuery = '';
 let groupBy = 'date';
 
 const companyInfo = {
-    name: 'บริษัท ภูธการช่าง จำกัด',
+    name: 'บริษัท ภูธรการช่าง จำกัด',
     // Sample contact details (the real ones are not kept in this public repo).
     address: '1 ถนนตัวอย่าง ตำบลตลาดเหนือ อำเภอเมืองภูเก็ต จังหวัดภูเก็ต 83000',
     phone: '076-000-000',
@@ -292,7 +292,7 @@ const companyInfo = {
     // Purchase approval limits in THB (Admin → Company). Totals up to autoApprove are
     // approved automatically, up to managerMax by a Manager, above that by the Owner.
     purchaseLimits: { autoApprove: 3000, managerMax: 30000, techMonthly: 10000 },
-    _seed: 3   // bump when these defaults change — stale localStorage below this is ignored
+    _seed: 4   // bump when these defaults change — stale localStorage below this is ignored
 };
 
 
