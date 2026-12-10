@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     loadFromLocalStorage();
     
     await loadFromFirebase();
+    scrubSeedRecords();   // old builds' real seed details → sample values (functions.js)
     
     console.log('📊 Loaded ' + quotations.length + ' quotations');
     
@@ -20,6 +21,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (typeof renderApp === 'function') {
         loadMyPhoto();
         loadStockImages();
+        loadPurchaseLimits();
         applyRoleDefaults();
         renderApp();
         // Check for QR ?doc= param now that data is loaded
@@ -32,6 +34,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
     
     setupRealtimeSync();
+    watchMyAccess();
     
     console.log('✅ App initialized with Firebase!');
     // Firebase connected
@@ -76,6 +79,7 @@ function loadFromLocalStorage() {
 }
 
 window.addEventListener('beforeunload', (e) => {
+    if (accessBlocked) return;   // access removed: keep nothing, send nothing
     saveToLocalStorage();
     syncToFirebase();
     // Browser's own "Leave site?" prompt for an unsaved document form
@@ -100,7 +104,7 @@ function checkQRParam() {
                     .then(snap => {
                         const r = snap.val();
                         showNotification(r ? `⚠️ ${docId} was ${r.inactiveReason} on ${String(r.inactiveAt).slice(0, 10)}` : 'Document not found: ' + docId,
-                            r ? { detail: 'Admin → Archive to restore it' } : {});
+                            r ? { detail: 'Management → Archive to restore it' } : {});
                     })
                     .catch(() => showNotification('Document not found: ' + docId));
             } else {

@@ -142,7 +142,7 @@ A restrained cool palette: navy for chrome and primary actions, one blue accent,
 
 ## Layout
 
-Desktop has a fixed 240px navy sidebar (208px between 769 and 900px) beside a fluid main column capped at 1180px with 24px gutters. At 768px and below the sidebar is replaced by a sticky top bar and a fixed bottom tab bar (60px, at most five items), and gutters drop to 12px. Each view stacks vertically with 24px gaps: a view header (title, one-line count, primary action on the right), then a filter card, then results. Two-column grids (`.grid-2`) collapse to one column at 520px. Wide tables scroll horizontally inside `.table-wrap` and never widen the page.
+Desktop has a fixed 240px navy sidebar (208px between 769 and 900px) beside a fluid main column capped at 1180px with 24px gutters. At 768px and below the sidebar is replaced by a sticky top bar and a fixed bottom tab bar (60px, at most five items), and gutters drop to 12px. Each view stacks vertically with 24px gaps: a view header (title, one-line count, primary action on the right), then a filter card, then results. Two-column grids (`.grid-2`) collapse to one column at 520px. KPI rows (`.kpi-grid`) are four across, or two by two below 1080px (phones included), never three and an orphan. Wide tables scroll horizontally inside `.table-wrap` and never widen the page. When a main table would not fit its box (`.phone-cards`: Bills & Invoices, Stock, Purchase Requests, Jobs & Costs, Customers, Products, Overview recent documents) it turns each row into a card. This is a container query on `.table-wrap` at 62rem. Because the limit is in rem, it also applies on a laptop with the larger text settings, so row buttons are never cut off at the right edge. The Overview list switches only at phone width (640px and below). Each card has the name and amount on top, details and status below, then the actions as 44px buttons, with the main action first and Delete / Reject apart on the right. At 768px and below every control is at least 44px tall and small text is never under 12px (`--t-micro` becomes .8125rem).
 
 ## Elevation & Depth
 
@@ -162,7 +162,9 @@ Radius depends on role: 8px for controls, 12px for cards, 16px for sheets, and p
 - **Primary:** navy fill, brand-ink text, 8px radius, 8×14 padding, 600 weight. Darker navy on hover, `scale(.98)` when pressed.
 - **Secondary:** white fill with a line-2 border.
 - **Danger:** a red wash that becomes solid red on hover.
-- **Row actions (`.act`):** small text buttons tinted by meaning (primary blue, warn amber, danger red, positive green).
+- **Row actions (`.act`):** small text buttons in ink. The row's one main action (`.act-strong`: Approve, Submit, Resubmit…) is Ledger Blue on a mist fill; only destroying (`.act-danger`: Delete, Reject) is red. Receive / Use / Edit / Start are not states, so they carry no colour (State-Only Rule). On phones they become 44px bordered buttons, main action first, red ones apart on the right.
+- **Document view footer:** for whoever may decide a pending document, Reject (danger) sits apart on the left, then PDF (secondary), then Approve (primary) last; on a phone the footer is sticky at the bottom of the sheet. Everyone else gets Export PDF and Close.
+- **Dark mode primary:** the navy fill disappears on dark cards, so in dark mode `.btn-primary` and the selected chip use the light accent (#7FA8F5) with dark text.
 
 ### Chips
 Pill filters with a count (`.n`). Selected chips are navy with light text.
@@ -174,7 +176,13 @@ White, 12px radius, lift-1. `.card-head` holds an uppercase label title and a ri
 1px line-2 border, 8px radius. On focus the border turns focus blue with a 3px 18% halo. The label sits above the field at 0.75rem, weight 600.
 
 ### Navigation
-Sidebar items are 17px stroke icons with labels. The current item gets a white 11% wash and a 3px accent-ink inset on the left. Group labels are 0.5625rem, uppercase and tracked. Badges are red pills with white numerals.
+Sidebar items are 17px stroke icons with labels. The current item gets a white 11% wash and a 3px accent-ink inset on the left. Group labels are 0.75rem, uppercase and tracked in English; in Thai (`:lang(th)`) they are 0.8125rem with no tracking, as are all small uppercase labels, because tracking pulls Thai vowel and tone marks apart. Badges are red pills with white numerals.
+
+### Brand mark
+A white B inside a round blue seal (Seal Blue #4F86F0) on the navy tile: B for Baigamgab (ใบกำกับ), the seal for a stamped, approved document. It is defined once in `js/brand.js` and used in the sidebar, the phone top bar, the sign-in page, the PDF header and every icon in `icons/` (favicon, Apple touch icon, 192/512 px manifest icons and a maskable version with the mark inside the safe zone). Redraw the icon files with `node icons/make-icons.mjs`.
+
+### Front page (welcome.html)
+The page visitors see before signing in, and the only dark-by-design page. It uses a night version of the chrome: ground #0B1322, panels #16233E, hairlines #22314F / #2F4268, text #EAF0F8 / #B4C2D8 / #8C9DBA, and Seal Blue (#4F86F0, #8FB3F7 for text) as its one colour. Sarabun only. The top bar holds the mark, three anchor links, an EN / ไทย switch (the same `appLang` the app reads) and a light pill Sign in button. A centred two-line headline (second line in Seal Blue) sits over a sample of the real app in its light theme: sidebar, an open tax invoice and the Waiting-for-you list, with a huge faint seal ring behind its top edge. Its one motion is the stamp: the invoice steps Draft → Pending → Approved, the round APPROVED seal lands with a short ease-out press, the QR code appears and the task is ticked off. It plays once when the window is on screen, has a Play again button, and shows the end state at once with reduced motion. Below: how a job runs (one ruled line, four stations), who does what (a ruled table) and six facts in ruled columns, then a closing Sign in. Everything in the sample is labelled as sample data. Signed-in users, `?doc=` QR links and the installed app skip this page.
 
 ### Signature: the Island toast
 A 40px dark dot that springs open to fit its message (success, error, warn, info), with an optional action such as Undo.

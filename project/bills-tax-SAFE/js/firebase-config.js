@@ -188,12 +188,30 @@ function setupRealtimeSync() {
       if (data && Array.isArray(data)) {
         setter(data);
         localStorage.setItem(path, JSON.stringify(data));
+        scrubSeedRecords();   // a copy written by an old build still shows only sample values
         debouncedRender();
       }
     });
   });
   database.ref('companyInfo').on('value', (snap) => {
     if (applyCompanyInfo(snap.val())) debouncedRender();
+  });
+}
+
+// Signed in here when the Director removes access: leave at once and drop the copy on this device.
+let accessBlocked = false;
+async function blockAccess() {
+  if (accessBlocked) return;
+  accessBlocked = true;            // stops the save on leaving the page (app.js)
+  try { await auth.signOut(); } catch (e) {}
+  clearLocalData();
+  window.location.replace('login.html?access=none');
+}
+function watchMyAccess() {
+  if (!isFirebaseEnabled) return;
+  auth.onAuthStateChanged(user => {
+    if (!user) return;
+    database.ref('users/' + user.uid).on('value', snap => { if (!hasAccess(snap.val())) blockAccess(); }, () => {});
   });
 }
 

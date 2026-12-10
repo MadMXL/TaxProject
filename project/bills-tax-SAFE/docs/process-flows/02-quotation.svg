@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="662" height="908" viewBox="0 0 662 908" font-family="'Segoe UI', 'Leelawadee UI', Tahoma, Arial, sans-serif" role="img" aria-labelledby="t-02-quotation">
+<title id="t-02-quotation">2. Quotation and the customer’s answer — swimlane activity diagram</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="arrEx" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">2. Quotation and the customer’s answer</text>
+<text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Bills</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Invoices</tspan> (บิลและใบแจ้งหนี้) · <tspan font-weight="700">Jobs</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Costs</tspan> (งานและต้นทุน)</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">An approved quotation is emailed. The customer replies by email; Sales records the answer. Yes opens a job.</text>
+<rect x="16" y="88" width="210" height="774" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="16" y="88" width="210" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="121" y="118" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Sales</text>
+<rect x="226" y="88" width="210" height="774" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
+<rect x="226" y="88" width="210" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="331" y="118" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
+<rect x="436" y="88" width="210" height="774" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="436" y="88" width="210" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="541" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Customer</text>
+<text x="541" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">by email</text>
+<polyline points="121,180 121,211" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="121,251 121,295.5" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="187,315.5 266,315.5" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="331,350 331,380" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="396,315.5 477.5,315.5" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrEx)"/>
+<polyline points="541,340.5 541,380" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrEx)"/>
+<polyline points="410,400 484,400" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="541,420 541,450" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="486,478 121,478 121,536" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="176.5,556 283,556" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="331,576 331,606" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="541,506 541,640 121,640 121,662" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="121,702 121,744" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="596,478 638,478 638,757 619.5,757" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrEx)"/>
+<polyline points="541,782 541,812" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrEx)"/>
+<circle cx="121" cy="169" r="10" fill="#1F2937"/>
+<rect x="23" y="211" width="196" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="121" y="235.55" font-size="13" fill="#1F2937" text-anchor="middle">Quotation approved (see 1)</text>
+<rect x="55" y="295.5" width="132" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="121" y="320.05" font-size="13" fill="#1F2937" text-anchor="middle">Email to customer</text>
+<polygon points="331,281 396,315.5 331,350 266,315.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="331" y="312.2" font-size="12" fill="#1F2937" text-anchor="middle">Customer</text>
+<text x="331" y="327.2" font-size="12" fill="#1F2937" text-anchor="middle">email?</text>
+<rect x="477.5" y="290.5" width="127" height="50" rx="10" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="541" y="311.55" font-size="13" fill="#1F2937" text-anchor="middle">⚠ Warn: type the</text>
+<text x="541" y="328.55" font-size="13" fill="#1F2937" text-anchor="middle">address</text>
+<rect x="252" y="380" width="158" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="331" y="404.55" font-size="13" fill="#1F2937" text-anchor="middle">Send the PDF by email</text>
+<rect x="484" y="380" width="114" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="541" y="404.55" font-size="13" fill="#1F2937" text-anchor="middle">Read and reply</text>
+<polygon points="541,450 596,478 541,506 486,478" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="541" y="482.2" font-size="12" fill="#1F2937" text-anchor="middle">Answer?</text>
+<rect x="65.5" y="536" width="111" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="121" y="560.55" font-size="13" fill="#1F2937" text-anchor="middle">Record Accept</text>
+<rect x="283" y="536" width="96" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="331" y="560.55" font-size="13" fill="#1F2937" text-anchor="middle">Open a job</text>
+<circle cx="331" cy="619" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="331" cy="619" r="7" fill="#1F2937"/>
+<rect x="26" y="662" width="190" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="121" y="686.55" font-size="13" fill="#1F2937" text-anchor="middle">Record Decline and reason</text>
+<circle cx="121" cy="757" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="121" cy="757" r="7" fill="#1F2937"/>
+<rect x="462.5" y="732" width="157" height="50" rx="10" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="541" y="753.05" font-size="13" fill="#1F2937" text-anchor="middle">⚠ No reply in 30 days:</text>
+<text x="541" y="770.05" font-size="13" fill="#1F2937" text-anchor="middle">Expired</text>
+<circle cx="541" cy="825" r="12" fill="#fff" stroke="#B45309" stroke-width="2"/><circle cx="541" cy="825" r="7" fill="#B45309"/>
+<text x="338" y="365" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+<text x="403" y="309.5" font-size="11.5" fill="#B45309" font-weight="600" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+<text x="479" y="472" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[accept]</text>
+<text x="548" y="521" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[decline]</text>
+<text x="625" y="497" font-size="11.5" fill="#B45309" font-weight="600" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no reply]</text>
+<line x1="16" y1="878" x2="50" y2="878" stroke="#374151" stroke-width="1.4" marker-end="url(#arr)"/>
+      <text x="58" y="882" font-size="11.5" fill="#1F2937">Normal flow</text>
+      <line x1="146" y1="878" x2="180" y2="878" stroke="#B45309" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrEx)"/>
+      <text x="188" y="882" font-size="11.5" fill="#B45309" font-weight="600">⚠ Exception: the user does something unexpected</text>
+</svg>

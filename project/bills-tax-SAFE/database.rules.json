@@ -1,29 +1,29 @@
 {
   "rules": {
-    "quotations":     { ".read": "auth != null", ".write": "auth != null" },
-    "purchaseOrders": { ".read": "auth != null", ".write": "auth != null" },
-    "poCosts":        { ".read": "auth != null", ".write": "auth != null" },
-    "materialPrices": { ".read": "auth != null", ".write": "auth != null" },
-    "customers":      { ".read": "auth != null", ".write": "auth != null" },
-    "products":       { ".read": "auth != null", ".write": "auth != null" },
+    "quotations":     { ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()", ".write": "auth != null && root.child('users').child(auth.uid).child('role').exists()" },
+    "purchaseOrders": { ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()", ".write": "auth != null && root.child('users').child(auth.uid).child('role').exists()" },
+    "poCosts":        { ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()", ".write": "auth != null && root.child('users').child(auth.uid).child('role').exists()" },
+    "materialPrices": { ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()", ".write": "auth != null && root.child('users').child(auth.uid).child('role').exists()" },
+    "customers":      { ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()", ".write": "auth != null && root.child('users').child(auth.uid).child('role').exists()" },
+    "products":       { ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()", ".write": "auth != null && root.child('users').child(auth.uid).child('role').exists()" },
 
     "stockItems": {
-      ".read": "auth != null",
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()",
       ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'technician' || root.child('users').child(auth.uid).child('role').val() === 'manager' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
     },
     "purchaseRequests": {
-      ".read": "auth != null",
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()",
       ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'technician' || root.child('users').child(auth.uid).child('role').val() === 'manager' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
     },
     "stockMoves": {
-      ".read": "auth != null",
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()",
       ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'technician' || root.child('users').child(auth.uid).child('role').val() === 'manager' || root.child('users').child(auth.uid).child('role').val() === 'admin')"
     },
 
     "archive": {
-      ".read": "auth != null",
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()",
       "$list": {
-        ".write": "auth != null && ($list === 'quotations' || $list === 'purchaseOrders' || $list === 'poCosts' || $list === 'materialPrices' || $list === 'customers' || $list === 'products' || $list === 'stockItems')",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').exists() && ($list === 'quotations' || $list === 'purchaseOrders' || $list === 'poCosts' || $list === 'materialPrices' || $list === 'customers' || $list === 'products' || $list === 'stockItems')",
         ".indexOn": ["inactiveAt"],
         "$id": {
           ".validate": "newData.hasChildren(['id', 'inactiveAt', 'inactiveReason']) && (newData.child('inactiveReason').val() === 'deleted' || newData.child('inactiveReason').val() === 'archived')"
@@ -32,14 +32,27 @@
     },
 
     "companyInfo": {
-      ".read": "auth != null",
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()",
       ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'"
     },
 
+    "purchaseLimits": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()",
+      ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (root.child('users').child(auth.uid).child('role').val() === 'manager' && ((data.exists() && newData.child('managerMax').val() === data.child('managerMax').val()) || (!data.exists() && root.child('companyInfo').child('purchaseLimits').child('managerMax').exists() && newData.child('managerMax').val() === root.child('companyInfo').child('purchaseLimits').child('managerMax').val()) || (!data.exists() && !root.child('companyInfo').child('purchaseLimits').child('managerMax').exists() && newData.child('managerMax').val() === 30000))))",
+      ".validate": "newData.hasChildren(['autoApprove', 'managerMax', 'techMonthly'])",
+      "autoApprove": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < newData.parent().child('managerMax').val()" },
+      "managerMax": { ".validate": "newData.isNumber() && newData.val() > 0" },
+      "techMonthly": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+      "updatedBy": { ".validate": "newData.isString() && newData.val().length <= 200" },
+      "updatedAt": { ".validate": "newData.isString() && newData.val().length <= 40" },
+      "$other": { ".validate": false }
+    },
+
     "users": {
-      ".read": "auth != null",
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()",
       "$uid": {
-        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'manager')",
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'admin' && ($uid !== auth.uid || newData.child('role').exists())) || (root.child('users').child(auth.uid).child('role').val() === 'manager' && newData.child('role').exists() && !data.child('removedAt').exists()))",
 
         "role": {
           ".validate": "newData.val() === 'admin' || newData.val() === 'manager' || newData.val() === 'sales' || newData.val() === 'technician'"
@@ -51,13 +64,13 @@
       ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || root.child('users').child(auth.uid).child('role').val() === 'manager')",
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && (auth.uid === $uid || (root.child('users').child(auth.uid).child('role').val() === 'admin' && !newData.exists()))",
+        ".write": "auth != null && ((auth.uid === $uid && root.child('users').child(auth.uid).child('role').exists()) || (root.child('users').child(auth.uid).child('role').val() === 'admin' && !newData.exists()))",
         ".validate": "newData.isString() && newData.val().length < 60000 && newData.val().matches(/^data:image\\/jpeg;base64,[A-Za-z0-9+\\/=]+$/)"
       }
     },
 
     "stockImages": {
-      ".read": "auth != null",
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').exists()",
       "$itemId": {
         ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'manager' || root.child('users').child(auth.uid).child('role').val() === 'admin')",
         ".validate": "newData.isString() && newData.val().length < 60000 && newData.val().matches(/^data:image\\/jpeg;base64,[A-Za-z0-9+\\/=]+$/)"

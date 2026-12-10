@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="1322" viewBox="0 0 632 1322" font-family="'Segoe UI', 'Leelawadee UI', Tahoma, Arial, sans-serif" role="img" aria-labelledby="t-05-stock-movement">
+<title id="t-05-stock-movement">Stock movement and low-stock alert — swimlane activity diagram</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="arrEx" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">Stock movement and low-stock alert</text>
+<text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Stock</tspan> (สต็อกวัสดุ) · <tspan font-weight="700">Purchase</tspan> <tspan font-weight="700">Requests</tspan> (ขอซื้อวัสดุ)</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">Every change to stock is a movement. When an item reaches its safety stock the app warns and makes a</text>
+<text x="16" y="92" font-size="12.5" fill="#5B6472">purchase request by itself.</text>
+<rect x="16" y="106" width="300" height="1200" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="16" y="106" width="300" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="166" y="128" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Staff</text>
+<text x="166" y="145" font-size="11.5" fill="#D6DAE0" text-anchor="middle">Technician, Manager, Director</text>
+<rect x="316" y="106" width="300" height="1200" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
+<rect x="316" y="106" width="300" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="466" y="128" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
+<text x="466" y="145" font-size="11.5" fill="#D6DAE0" text-anchor="middle">the app</text>
+<polyline points="166,211 166,263" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="166,313 166,359" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="294,384 466,384 466,455" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="381,506.5 166,506.5 166,409" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,558 466,604" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,654 466,700" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="381,751.5 179,751.5" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,803 466,849" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,899 466,945" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="381,979.5 179,979.5" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,1014 466,1060" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,1110 466,1156" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,1206 466,1256" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="166" cy="200" r="10" fill="#1F2937"/>
+<rect x="38" y="263" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="166" y="284.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Stock</tspan>: find the item; press <tspan font-weight="700">Receive</tspan>, <tspan font-weight="700">Use</tspan></text>
+<text x="166" y="301.05" font-size="13" fill="#1F2937" text-anchor="middle">or <tspan font-weight="700">Count</tspan></text>
+<rect x="38" y="359" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="166" y="380.05" font-size="13" fill="#1F2937" text-anchor="middle">Enter the quantity (for Use, the job if</text>
+<text x="166" y="397.05" font-size="13" fill="#1F2937" text-anchor="middle">any)</text>
+<polygon points="466,455 551,506.5 466,558 381,506.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="495.7" font-size="12" fill="#1F2937" text-anchor="middle">Quantity &gt; 0, and</text>
+<text x="466" y="510.7" font-size="12" fill="#1F2937" text-anchor="middle">Use not more</text>
+<text x="466" y="525.7" font-size="12" fill="#1F2937" text-anchor="middle">than on hand?</text>
+<rect x="338" y="604" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="625.05" font-size="13" fill="#1F2937" text-anchor="middle">Save the movement (who, when, job)</text>
+<text x="466" y="642.05" font-size="13" fill="#1F2937" text-anchor="middle">and the new quantity</text>
+<polygon points="466,700 551,751.5 466,803 381,751.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="740.7" font-size="12" fill="#1F2937" text-anchor="middle">Just reached</text>
+<text x="466" y="755.7" font-size="12" fill="#1F2937" text-anchor="middle">safety stock or</text>
+<text x="466" y="770.7" font-size="12" fill="#1F2937" text-anchor="middle">below?</text>
+<circle cx="166" cy="751.5" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="166" cy="751.5" r="7" fill="#1F2937"/>
+<rect x="338" y="849" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="870.05" font-size="13" fill="#1F2937" text-anchor="middle">Warn: low or out of stock; count on the</text>
+<text x="466" y="887.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Stock</tspan> tab</text>
+<polygon points="466,945 551,979.5 466,1014 381,979.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="976.2" font-size="12" fill="#1F2937" text-anchor="middle">Open request for</text>
+<text x="466" y="991.2" font-size="12" fill="#1F2937" text-anchor="middle">this item already?</text>
+<circle cx="166" cy="979.5" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="166" cy="979.5" r="7" fill="#1F2937"/>
+<rect x="338" y="1060" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="1081.05" font-size="13" fill="#1F2937" text-anchor="middle">Make a purchase request: top up to the</text>
+<text x="466" y="1098.05" font-size="13" fill="#1F2937" text-anchor="middle">full level, cheapest known supplier</text>
+<rect x="338" y="1156" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="466" y="1177.05" font-size="13" fill="#1F2937" text-anchor="middle">Continues on <tspan font-weight="700">Purchase</tspan> <tspan font-weight="700">Requests</tspan></text>
+<text x="466" y="1194.05" font-size="13" fill="#1F2937" text-anchor="middle">(diagram 6)</text>
+<circle cx="466" cy="1269" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="466" cy="1269" r="7" fill="#1F2937"/>
+<path d="M38,1175.6 H284 L294,1185.6 V1221.6 H38 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M284,1175.6 V1185.6 H294" fill="none" stroke="#B79A3B" stroke-width="1"/>
+<text x="166" y="1195.125" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">Sales does not see Stock. Only Manager and</text>
+<text x="166" y="1210.125" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">Director add or edit items and their pictures.</text>
+<text x="374" y="500.5" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no] show the problem</text>
+<text x="473" y="573" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+<text x="374" y="745.5" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no] “Saved”</text>
+<text x="473" y="818" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+<text x="374" y="973.5" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+<text x="473" y="1029" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+</svg>

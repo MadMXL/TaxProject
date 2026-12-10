@@ -1,13 +1,14 @@
 // ═══════════════════════════════════════════════════════════════
-// Seed data — realistic Thai SME billing records.
+// Seed data — sample Thai SME billing records. Every customer is made up
+// (names marked ตัวอย่าง, example.com emails, 000 phone numbers, tax IDs 0-0000-00000-…).
 // VAT is a flat 7%; every subtotal/tax/total below is exact to 2dp.
 // Live data overrides this on load (localStorage → Firebase).
 // ═══════════════════════════════════════════════════════════════
 let quotations = [
     {
         id: 'DOC-2026-1101', date: '2026-11-12', validUntil: '2026-12-12',
-        customer: 'บริษัท ทีเอ็นอาร์ เอ็นจิเนียริ่ง จำกัด', customerEmail: 'acct@tnr-eng.com',
-        taxId: '0-1055-52007-88-1', docType: 'quotation',
+        customer: 'บริษัท ตัวอย่างวิศวกรรม จำกัด', customerEmail: 'account@engineering.example.com',
+        taxId: '0-0000-00000-02-2', docType: 'quotation',
         items: [
             { name: 'งานติดตั้งรางเคเบิลและเดินสายไฟ', description: 'อาคารผลิต 2 ความยาว 120 ม.', qty: 1, price: 36000 },
             { name: 'ตู้ควบคุมย่อย (DB)', description: 'พร้อมเบรกเกอร์ 12 ช่อง', qty: 2, price: 7000 }
@@ -19,16 +20,16 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0913', date: '2026-09-15',
-        customer: 'หจก. รุ่งเรืองพาณิชย์', customerEmail: 'rungrueang.trade@gmail.com',
-        taxId: '0-2033-45009-12-7', docType: 'bill',
+        customer: 'หจก. ตัวอย่างพาณิชย์', customerEmail: 'sales@trading.example.com',
+        taxId: '0-0000-00000-03-3', docType: 'bill',
         items: [{ name: 'ค่าที่ปรึกษาโครงการ', description: 'สำรวจหน้างานและประเมินแบบ', qty: 4, price: 1500 }],
         subtotal: 6000, tax: 420, total: 6420,
         status: 'draft', createdBy: 'somying@baigamgab.co'
     },
     {
         id: 'DOC-2026-0912', date: '2026-09-13',
-        customer: 'บริษัท ศิริวัฒน์ก่อสร้าง จำกัด', customerEmail: 'contact@siriwat.co.th',
-        taxId: '0-1055-48012-34-5', docType: 'tax-invoice',
+        customer: 'บริษัท ตัวอย่างก่อสร้าง จำกัด', customerEmail: 'contact@construction.example.com',
+        taxId: '0-0000-00000-01-1', docType: 'tax-invoice',
         items: [{ name: 'งานเชื่อมโครงเหล็กอาคารโกดัง', description: 'ช่วงเสา 6 ต้น พร้อมค้ำยัน', qty: 1, price: 45000 }],
         subtotal: 45000, tax: 3150, total: 48150,
         status: 'approved', createdBy: 'somying@baigamgab.co',
@@ -38,8 +39,8 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0911', date: '2026-09-12',
-        customer: 'บริษัท ทีเอ็นอาร์ เอ็นจิเนียริ่ง จำกัด', customerEmail: 'acct@tnr-eng.com',
-        taxId: '0-1055-52007-88-1', docType: 'invoice',
+        customer: 'บริษัท ตัวอย่างวิศวกรรม จำกัด', customerEmail: 'account@engineering.example.com',
+        taxId: '0-0000-00000-02-2', docType: 'invoice',
         items: [
             { name: 'งานบำรุงรักษาเครื่องจักร', description: 'บำรุงรักษาเชิงป้องกัน 1 ครั้ง', qty: 1, price: 20000 },
             { name: 'อะไหล่ปั๊มน้ำหล่อเย็น', description: 'ชุดซีลและใบพัด', qty: 1, price: 5000 }
@@ -50,8 +51,8 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0910', date: '2026-09-11',
-        customer: 'หจก. รุ่งเรืองพาณิชย์', customerEmail: 'rungrueang.trade@gmail.com',
-        taxId: '0-2033-45009-12-7', docType: 'bill',
+        customer: 'หจก. ตัวอย่างพาณิชย์', customerEmail: 'sales@trading.example.com',
+        taxId: '0-0000-00000-03-3', docType: 'bill',
         items: [{ name: 'ค่าที่ปรึกษาโครงการ', description: 'ให้คำปรึกษา 6 ชั่วโมง', qty: 6, price: 1500 }],
         subtotal: 9000, tax: 630, total: 9630,
         status: 'approved', createdBy: 'somying@baigamgab.co',
@@ -60,8 +61,8 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0909', date: '2026-09-10',
-        customer: 'บริษัท เอเชีย เมทัลเวิร์ค จำกัด', customerEmail: 'purchasing@asiametalworks.co.th',
-        taxId: '0-1155-49006-55-3', docType: 'tax-invoice',
+        customer: 'บริษัท ตัวอย่างโลหะการ จำกัด', customerEmail: 'purchasing@metal.example.com',
+        taxId: '0-0000-00000-04-4', docType: 'tax-invoice',
         items: [
             { name: 'งานติดตั้งระบบไฟฟ้าโรงงาน', description: 'เดินระบบเมนและไลน์การผลิต', qty: 1, price: 90000 },
             { name: 'ตู้ควบคุมไฟฟ้า (MDB)', description: 'ตู้เมนพร้อมเบรกเกอร์', qty: 1, price: 15000 },
@@ -73,7 +74,7 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0908', date: '2026-09-09',
-        customer: 'คุณสมชาย รัตนพงษ์', customerEmail: 'somchai.r@outlook.co.th',
+        customer: 'คุณสมมติ ตัวอย่าง', customerEmail: 'customer.a@example.com',
         taxId: '', docType: 'invoice',
         items: [{ name: 'ค่าออกแบบและเขียนแบบ', description: 'แบบต่อเติมโรงจอดรถ', qty: 1, price: 5000 }],
         subtotal: 5000, tax: 350, total: 5350,
@@ -84,8 +85,8 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0807', date: '2026-08-22',
-        customer: 'บริษัท ศิริวัฒน์ก่อสร้าง จำกัด', customerEmail: 'contact@siriwat.co.th',
-        taxId: '0-1055-48012-34-5', docType: 'tax-invoice',
+        customer: 'บริษัท ตัวอย่างก่อสร้าง จำกัด', customerEmail: 'contact@construction.example.com',
+        taxId: '0-0000-00000-01-1', docType: 'tax-invoice',
         items: [{ name: 'งานเทพื้นคอนกรีตเสริมเหล็ก', description: 'พื้นโรงงาน 400 ตร.ม. หนา 15 ซม.', qty: 1, price: 120000 }],
         subtotal: 120000, tax: 8400, total: 128400,
         status: 'approved', createdBy: 'somying@baigamgab.co',
@@ -95,8 +96,8 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0806', date: '2026-08-08',
-        customer: 'บริษัท เอเชีย เมทัลเวิร์ค จำกัด', customerEmail: 'purchasing@asiametalworks.co.th',
-        taxId: '0-1155-49006-55-3', docType: 'invoice',
+        customer: 'บริษัท ตัวอย่างโลหะการ จำกัด', customerEmail: 'purchasing@metal.example.com',
+        taxId: '0-0000-00000-04-4', docType: 'invoice',
         items: [{ name: 'งานกลึงชิ้นส่วนโลหะ', description: 'ชิ้นงานตามแบบ 200 ชิ้น', qty: 200, price: 250 }],
         subtotal: 50000, tax: 3500, total: 53500,
         status: 'approved', createdBy: 'anucha@baigamgab.co',
@@ -105,8 +106,8 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0705', date: '2026-07-18',
-        customer: 'หจก. รุ่งเรืองพาณิชย์', customerEmail: 'rungrueang.trade@gmail.com',
-        taxId: '0-2033-45009-12-7', docType: 'bill',
+        customer: 'หจก. ตัวอย่างพาณิชย์', customerEmail: 'sales@trading.example.com',
+        taxId: '0-0000-00000-03-3', docType: 'bill',
         items: [{ name: 'ค่าบริการซ่อมบำรุงรายเดือน', description: 'สัญญาดูแลระบบ เดือนกรกฎาคม', qty: 1, price: 8000 }],
         subtotal: 8000, tax: 560, total: 8560,
         status: 'approved', createdBy: 'somying@baigamgab.co',
@@ -115,8 +116,8 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0704', date: '2026-07-05',
-        customer: 'บริษัท ทีเอ็นอาร์ เอ็นจิเนียริ่ง จำกัด', customerEmail: 'acct@tnr-eng.com',
-        taxId: '0-1055-52007-88-1', docType: 'tax-invoice',
+        customer: 'บริษัท ตัวอย่างวิศวกรรม จำกัด', customerEmail: 'account@engineering.example.com',
+        taxId: '0-0000-00000-02-2', docType: 'tax-invoice',
         items: [
             { name: 'งานออกแบบระบบระบายอากาศ', description: 'คำนวณโหลดและวางผังท่อ', qty: 1, price: 35000 },
             { name: 'ค่าติดตั้งพัดลมอุตสาหกรรม', description: 'พัดลมโรงงาน 4 ชุด', qty: 4, price: 12000 }
@@ -129,8 +130,8 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0603', date: '2026-06-20',
-        customer: 'บริษัท ศิริวัฒน์ก่อสร้าง จำกัด', customerEmail: 'contact@siriwat.co.th',
-        taxId: '0-1055-48012-34-5', docType: 'invoice',
+        customer: 'บริษัท ตัวอย่างก่อสร้าง จำกัด', customerEmail: 'contact@construction.example.com',
+        taxId: '0-0000-00000-01-1', docType: 'invoice',
         items: [{ name: 'งานก่อสร้างรั้วคอนกรีตสำเร็จรูป', description: 'รั้วรอบโครงการ ยาว 180 เมตร', qty: 1, price: 65000 }],
         subtotal: 65000, tax: 4550, total: 69550,
         status: 'approved', createdBy: 'somying@baigamgab.co',
@@ -140,7 +141,7 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0502', date: '2026-05-14',
-        customer: 'คุณสมชาย รัตนพงษ์', customerEmail: 'somchai.r@outlook.co.th',
+        customer: 'คุณสมมติ ตัวอย่าง', customerEmail: 'customer.a@example.com',
         taxId: '', docType: 'bill',
         items: [{ name: 'ค่าที่ปรึกษาโครงการ', description: 'ตรวจแบบและประเมินราคา', qty: 2, price: 1500 }],
         subtotal: 3000, tax: 210, total: 3210,
@@ -150,8 +151,8 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0401', date: '2026-04-09',
-        customer: 'บริษัท เอเชีย เมทัลเวิร์ค จำกัด', customerEmail: 'purchasing@asiametalworks.co.th',
-        taxId: '0-1155-49006-55-3', docType: 'tax-invoice',
+        customer: 'บริษัท ตัวอย่างโลหะการ จำกัด', customerEmail: 'purchasing@metal.example.com',
+        taxId: '0-0000-00000-04-4', docType: 'tax-invoice',
         items: [{ name: 'งานเชื่อมประกอบโครงสร้างเหล็ก', description: 'โครงหลังคาคลุมลานสินค้า', qty: 1, price: 78000 }],
         subtotal: 78000, tax: 5460, total: 83460,
         status: 'approved', createdBy: 'anucha@baigamgab.co',
@@ -161,8 +162,8 @@ let quotations = [
     },
     {
         id: 'DOC-2026-0312', date: '2026-03-15',
-        customer: 'บริษัท ทีเอ็นอาร์ เอ็นจิเนียริ่ง จำกัด', customerEmail: 'acct@tnr-eng.com',
-        taxId: '0-1055-52007-88-1', docType: 'invoice',
+        customer: 'บริษัท ตัวอย่างวิศวกรรม จำกัด', customerEmail: 'account@engineering.example.com',
+        taxId: '0-0000-00000-02-2', docType: 'invoice',
         items: [{ name: 'งานปรับปรุงระบบไฟฟ้าสำนักงาน', description: 'เปลี่ยนตู้โหลดและเดินสายใหม่', qty: 1, price: 42000 }],
         subtotal: 42000, tax: 2940, total: 44940,
         status: 'approved', createdBy: 'somying@baigamgab.co',
@@ -176,46 +177,46 @@ let quotations = [
 let customers = [
     {
         id: 'CUST001',
-        name: 'บริษัท ศิริวัฒน์ก่อสร้าง จำกัด',
-        email: 'contact@siriwat.co.th',
-        phone: '02-434-5566',
-        address: '88/12 ถนนพระราม 2 แขวงแสมดำ เขตบางขุนเทียน กรุงเทพมหานคร 10150',
-        taxId: '0-1055-48012-34-5',
+        name: 'บริษัท ตัวอย่างก่อสร้าง จำกัด',
+        email: 'contact@construction.example.com',
+        phone: '02-000-0001',
+        address: '1 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพมหานคร 10000',
+        taxId: '0-0000-00000-01-1',
         type: 'company'
     },
     {
         id: 'CUST002',
-        name: 'บริษัท ทีเอ็นอาร์ เอ็นจิเนียริ่ง จำกัด',
-        email: 'acct@tnr-eng.com',
-        phone: '02-712-8890',
-        address: '159 อาคารทีเอ็นอาร์ ถนนสุขุมวิท 26 แขวงคลองตัน เขตคลองเตย กรุงเทพมหานคร 10110',
-        taxId: '0-1055-52007-88-1',
+        name: 'บริษัท ตัวอย่างวิศวกรรม จำกัด',
+        email: 'account@engineering.example.com',
+        phone: '02-000-0002',
+        address: '2 อาคารตัวอย่าง ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพมหานคร 10000',
+        taxId: '0-0000-00000-02-2',
         type: 'company'
     },
     {
         id: 'CUST003',
-        name: 'หจก. รุ่งเรืองพาณิชย์',
-        email: 'rungrueang.trade@gmail.com',
-        phone: '038-221-447',
-        address: '45/7 หมู่ 3 ตำบลบ้านสวน อำเภอเมืองชลบุรี ชลบุรี 20000',
-        taxId: '0-2033-45009-12-7',
+        name: 'หจก. ตัวอย่างพาณิชย์',
+        email: 'sales@trading.example.com',
+        phone: '038-000-003',
+        address: '3 หมู่ 1 ตำบลตัวอย่าง อำเภอตัวอย่าง ชลบุรี 20000',
+        taxId: '0-0000-00000-03-3',
         type: 'company'
     },
     {
         id: 'CUST004',
-        name: 'บริษัท เอเชีย เมทัลเวิร์ค จำกัด',
-        email: 'purchasing@asiametalworks.co.th',
-        phone: '02-901-2233',
-        address: '222 นิคมอุตสาหกรรมบางปู ซอย 12 ตำบลบางปูใหม่ อำเภอเมืองสมุทรปราการ สมุทรปราการ 10280',
-        taxId: '0-1155-49006-55-3',
+        name: 'บริษัท ตัวอย่างโลหะการ จำกัด',
+        email: 'purchasing@metal.example.com',
+        phone: '02-000-0004',
+        address: '4 นิคมอุตสาหกรรมตัวอย่าง ตำบลตัวอย่าง อำเภอตัวอย่าง สมุทรปราการ 10000',
+        taxId: '0-0000-00000-04-4',
         type: 'company'
     },
     {
         id: 'CUST005',
-        name: 'คุณสมชาย รัตนพงษ์',
-        email: 'somchai.r@outlook.co.th',
-        phone: '081-234-5678',
-        address: '73 ซอยลาดพร้าว 71 แขวงลาดพร้าว เขตลาดพร้าว กรุงเทพมหานคร 10230',
+        name: 'คุณสมมติ ตัวอย่าง',
+        email: 'customer.a@example.com',
+        phone: '080-000-0005',
+        address: '5 ซอยตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพมหานคร 10000',
         taxId: '',
         type: 'individual'
     }
@@ -281,16 +282,17 @@ let poSearchQuery = '';
 let groupBy = 'date';
 
 const companyInfo = {
-    name: 'บริษัท ภูธการช่าง จำกัด',
-    address: '245 ซอยภูธร ถนนระนอง ตำบลตลาดเหนือ อำเภอเมืองภูเก็ต จังหวัดภูเก็ต 83000',
-    phone: '076-213-660',
-    email: 'macmaruay@gmail.com',
-    taxId: '3 8399 00123 24',
+    name: 'บริษัท ภูธรการช่าง จำกัด',
+    // Sample contact details (the real ones are not kept in this public repo).
+    address: '1 ถนนตัวอย่าง ตำบลตลาดเหนือ อำเภอเมืองภูเก็ต จังหวัดภูเก็ต 83000',
+    phone: '076-000-000',
+    email: 'info@example.com',
+    taxId: '0-0000-00000-00-0',
     website: 'www.baigamgab.co',
     // Purchase approval limits in THB (Admin → Company). Totals up to autoApprove are
     // approved automatically, up to managerMax by a Manager, above that by the Owner.
     purchaseLimits: { autoApprove: 3000, managerMax: 30000, techMonthly: 10000 },
-    _seed: 2   // bump when these defaults change — stale localStorage below this is ignored
+    _seed: 4   // bump when these defaults change — stale localStorage below this is ignored
 };
 
 
@@ -307,22 +309,22 @@ let matSearchQuery = '';   // search in material costs tab
 // request tops it up to; supplier / unitCost are the usual supplier and last price paid
 // (demo figures).
 let stockItems = [
-    { id: 'STK-001', name: 'สายไฟ THW 1×2.5 ตร.มม. (ม้วน 100 ม.)', category: 'electrical',   unit: 'ม้วน',   qty: 6,  minQty: 4, maxQty: 10, supplier: 'ร้านเจริญการไฟฟ้า', unitCost: 1150, updatedAt: '2026-11-03T03:10:00.000Z' },
-    { id: 'STK-002', name: 'สายไฟ VCT 2×2.5 ตร.มม. (ม้วน 100 ม.)', category: 'electrical',   unit: 'ม้วน',   qty: 2,  minQty: 3, maxQty: 6, supplier: 'ร้านเจริญการไฟฟ้า', unitCost: 2850, updatedAt: '2026-11-05T08:40:00.000Z' },
-    { id: 'STK-003', name: 'เบรกเกอร์ลูกย่อย 1P 20A',              category: 'electrical',   unit: 'ตัว',    qty: 24, minQty: 10, maxQty: 30, supplier: 'ร้านเจริญการไฟฟ้า', unitCost: 145, updatedAt: '2026-10-28T02:00:00.000Z' },
-    { id: 'STK-004', name: 'ท่อร้อยสาย EMT 1/2 นิ้ว',               category: 'electrical',   unit: 'เส้น',   qty: 40, minQty: 20, maxQty: 60, supplier: 'ร้านเจริญการไฟฟ้า', unitCost: 95, updatedAt: '2026-10-20T04:30:00.000Z' },
-    { id: 'STK-005', name: 'ลวดเชื่อม 2.6 มม. (กล่อง 5 กก.)',        category: 'steel',        unit: 'กล่อง',  qty: 0,  minQty: 3, maxQty: 6, supplier: 'บจก. ภูเก็ตเหล็กไทย', unitCost: 420, updatedAt: '2026-11-06T09:15:00.000Z' },
-    { id: 'STK-006', name: 'เหล็กกล่อง 2×2 นิ้ว หนา 2.3 มม.',        category: 'steel',        unit: 'เส้น',   qty: 12, minQty: 10, maxQty: 20, supplier: 'บจก. ภูเก็ตเหล็กไทย', unitCost: 520, updatedAt: '2026-10-30T07:00:00.000Z' },
-    { id: 'STK-007', name: 'ใบตัดเหล็ก 4 นิ้ว',                      category: 'steel',        unit: 'ใบ',     qty: 35, minQty: 20, maxQty: 50, supplier: 'บจก. ภูเก็ตเหล็กไทย', unitCost: 25, updatedAt: '2026-10-22T01:45:00.000Z' },
-    { id: 'STK-008', name: 'ปูนซีเมนต์ปอร์ตแลนด์ 50 กก.',             category: 'construction', unit: 'ถุง',    qty: 8,  minQty: 10, maxQty: 30, supplier: 'หจก. อันดามันวัสดุ', unitCost: 155, updatedAt: '2026-11-04T06:20:00.000Z' },
-    { id: 'STK-009', name: 'ชุดซีลปั๊มน้ำหล่อเย็น',                  category: 'maintenance',  unit: 'ชุด',    qty: 3,  minQty: 2, maxQty: 4, supplier: 'ร้านเจริญการไฟฟ้า', unitCost: 1800, updatedAt: '2026-10-15T03:00:00.000Z' },
-    { id: 'STK-010', name: 'น้ำมันหล่อลื่นเครื่องจักร ISO 68',        category: 'maintenance',  unit: 'แกลลอน', qty: 5,  minQty: 2, maxQty: 6, supplier: 'หจก. อันดามันวัสดุ', unitCost: 650, updatedAt: '2026-10-12T02:30:00.000Z' },
+    { id: 'STK-001', name: 'สายไฟ THW 1×2.5 ตร.มม. (ม้วน 100 ม.)', category: 'electrical',   unit: 'ม้วน',   qty: 6,  minQty: 4, maxQty: 10, supplier: 'ร้านตัวอย่างการไฟฟ้า', unitCost: 1150, updatedAt: '2026-11-03T03:10:00.000Z' },
+    { id: 'STK-002', name: 'สายไฟ VCT 2×2.5 ตร.มม. (ม้วน 100 ม.)', category: 'electrical',   unit: 'ม้วน',   qty: 2,  minQty: 3, maxQty: 6, supplier: 'ร้านตัวอย่างการไฟฟ้า', unitCost: 2850, updatedAt: '2026-11-05T08:40:00.000Z' },
+    { id: 'STK-003', name: 'เบรกเกอร์ลูกย่อย 1P 20A',              category: 'electrical',   unit: 'ตัว',    qty: 24, minQty: 10, maxQty: 30, supplier: 'ร้านตัวอย่างการไฟฟ้า', unitCost: 145, updatedAt: '2026-10-28T02:00:00.000Z' },
+    { id: 'STK-004', name: 'ท่อร้อยสาย EMT 1/2 นิ้ว',               category: 'electrical',   unit: 'เส้น',   qty: 40, minQty: 20, maxQty: 60, supplier: 'ร้านตัวอย่างการไฟฟ้า', unitCost: 95, updatedAt: '2026-10-20T04:30:00.000Z' },
+    { id: 'STK-005', name: 'ลวดเชื่อม 2.6 มม. (กล่อง 5 กก.)',        category: 'steel',        unit: 'กล่อง',  qty: 0,  minQty: 3, maxQty: 6, supplier: 'บจก. ตัวอย่างเหล็กไทย', unitCost: 420, updatedAt: '2026-11-06T09:15:00.000Z' },
+    { id: 'STK-006', name: 'เหล็กกล่อง 2×2 นิ้ว หนา 2.3 มม.',        category: 'steel',        unit: 'เส้น',   qty: 12, minQty: 10, maxQty: 20, supplier: 'บจก. ตัวอย่างเหล็กไทย', unitCost: 520, updatedAt: '2026-10-30T07:00:00.000Z' },
+    { id: 'STK-007', name: 'ใบตัดเหล็ก 4 นิ้ว',                      category: 'steel',        unit: 'ใบ',     qty: 35, minQty: 20, maxQty: 50, supplier: 'บจก. ตัวอย่างเหล็กไทย', unitCost: 25, updatedAt: '2026-10-22T01:45:00.000Z' },
+    { id: 'STK-008', name: 'ปูนซีเมนต์ปอร์ตแลนด์ 50 กก.',             category: 'construction', unit: 'ถุง',    qty: 8,  minQty: 10, maxQty: 30, supplier: 'หจก. ตัวอย่างวัสดุ', unitCost: 155, updatedAt: '2026-11-04T06:20:00.000Z' },
+    { id: 'STK-009', name: 'ชุดซีลปั๊มน้ำหล่อเย็น',                  category: 'maintenance',  unit: 'ชุด',    qty: 3,  minQty: 2, maxQty: 4, supplier: 'ร้านตัวอย่างการไฟฟ้า', unitCost: 1800, updatedAt: '2026-10-15T03:00:00.000Z' },
+    { id: 'STK-010', name: 'น้ำมันหล่อลื่นเครื่องจักร ISO 68',        category: 'maintenance',  unit: 'แกลลอน', qty: 5,  minQty: 2, maxQty: 6, supplier: 'หจก. ตัวอย่างวัสดุ', unitCost: 650, updatedAt: '2026-10-12T02:30:00.000Z' },
 ];
 
 // Every change to stock, newest last. type: 'in' (receive) | 'out' (use) | 'count' (stock-take).
 let stockMoves = [
-    { id: 'MOV-1001', itemId: 'STK-008', itemName: 'ปูนซีเมนต์ปอร์ตแลนด์ 50 กก.', type: 'out', qty: 12, after: 8, jobId: '', note: 'งานเทพื้น ศิริวัฒน์ก่อสร้าง', date: '2026-11-04', at: '2026-11-04T06:20:00.000Z', by: 'wichai@baigamgab.co' },
-    { id: 'MOV-1002', itemId: 'STK-002', itemName: 'สายไฟ VCT 2×2.5 ตร.มม. (ม้วน 100 ม.)', type: 'out', qty: 2, after: 2, jobId: '', note: 'เดินไฟไลน์ผลิต เอเชีย เมทัลเวิร์ค', date: '2026-11-05', at: '2026-11-05T08:40:00.000Z', by: 'wichai@baigamgab.co' },
+    { id: 'MOV-1001', itemId: 'STK-008', itemName: 'ปูนซีเมนต์ปอร์ตแลนด์ 50 กก.', type: 'out', qty: 12, after: 8, jobId: '', note: 'งานเทพื้น ตัวอย่างก่อสร้าง', date: '2026-11-04', at: '2026-11-04T06:20:00.000Z', by: 'wichai@baigamgab.co' },
+    { id: 'MOV-1002', itemId: 'STK-002', itemName: 'สายไฟ VCT 2×2.5 ตร.มม. (ม้วน 100 ม.)', type: 'out', qty: 2, after: 2, jobId: '', note: 'เดินไฟไลน์ผลิต ตัวอย่างโลหะการ', date: '2026-11-05', at: '2026-11-05T08:40:00.000Z', by: 'wichai@baigamgab.co' },
     { id: 'MOV-1003', itemId: 'STK-005', itemName: 'ลวดเชื่อม 2.6 มม. (กล่อง 5 กก.)', type: 'out', qty: 2, after: 0, jobId: '', note: 'งานโครงหลังคา', date: '2026-11-06', at: '2026-11-06T09:15:00.000Z', by: 'wichai@baigamgab.co' },
 ];
 let stockFilter = 'all';     // 'all' | 'low' | 'out' | 'ok'
@@ -333,20 +335,20 @@ let stockFilter = 'all';     // 'all' | 'low' | 'out' | 'ok'
 // approvalLevel: 'auto' | 'manager' | 'owner'. Requests are never deleted, only cancelled.
 let purchaseRequests = [
     { id: 'PR-2026-0003', date: '2026-10-27', itemId: 'STK-003', itemName: 'เบรกเกอร์ลูกย่อย 1P 20A', unit: 'ตัว', qty: 20,
-      supplier: 'ร้านเจริญการไฟฟ้า', unitPrice: 145, total: 2900, jobId: '', note: '', source: 'manual',
+      supplier: 'ร้านตัวอย่างการไฟฟ้า', unitPrice: 145, total: 2900, jobId: '', note: '', source: 'manual',
       approvalLevel: 'auto', status: 'received',
       requestedBy: 'wichai@baigamgab.co', requestedAt: '2026-10-27T02:10:00.000Z',
       approvedBy: 'system', approvedAt: '2026-10-27T02:10:00.000Z',
       orderedBy: 'preecha@baigamgab.co', orderedAt: '2026-10-27T03:00:00.000Z',
       receivedBy: 'wichai@baigamgab.co', receivedAt: '2026-10-28T02:00:00.000Z', receivedQty: 20, receivedPrice: 145, receivedTotal: 2900 },
     { id: 'PR-2026-0004', date: '2026-11-06', itemId: 'STK-005', itemName: 'ลวดเชื่อม 2.6 มม. (กล่อง 5 กก.)', unit: 'กล่อง', qty: 6,
-      supplier: 'บจก. ภูเก็ตเหล็กไทย', unitPrice: 420, total: 2520, jobId: '', note: 'สร้างอัตโนมัติ: สต็อกถึงระดับสต็อกสำรอง', source: 'auto',
+      supplier: 'บจก. ตัวอย่างเหล็กไทย', unitPrice: 420, total: 2520, jobId: '', note: 'สร้างอัตโนมัติ: สต็อกถึงระดับสต็อกสำรอง', source: 'auto',
       approvalLevel: 'auto', status: 'ordered',
       requestedBy: 'system', requestedAt: '2026-11-06T09:15:00.000Z',
       approvedBy: 'system', approvedAt: '2026-11-06T09:15:00.000Z',
       orderedBy: 'preecha@baigamgab.co', orderedAt: '2026-11-06T10:05:00.000Z' },
     { id: 'PR-2026-0005', date: '2026-11-07', itemId: 'STK-002', itemName: 'สายไฟ VCT 2×2.5 ตร.มม. (ม้วน 100 ม.)', unit: 'ม้วน', qty: 4,
-      supplier: 'ร้านเจริญการไฟฟ้า', unitPrice: 2850, total: 11400, jobId: '', note: 'เดินไฟไลน์ผลิต เอเชีย เมทัลเวิร์ค', source: 'manual',
+      supplier: 'ร้านตัวอย่างการไฟฟ้า', unitPrice: 2850, total: 11400, jobId: '', note: 'เดินไฟไลน์ผลิต ตัวอย่างโลหะการ', source: 'manual',
       approvalLevel: 'manager', status: 'pending',
       requestedBy: 'wichai@baigamgab.co', requestedAt: '2026-11-07T01:40:00.000Z' },
 ];
@@ -355,3 +357,7 @@ let stockSearchQuery = '';
 
 // ── MONTHLY REPORT ────────────────────────────────────────────
 let reportMonth = '';        // 'YYYY-MM'; empty = latest month that has documents
+
+// The seed exactly as shipped, kept before stored data replaces the lists above.
+// scrubSeedRecords() (functions.js) uses it to put sample values back on seed records.
+const SEED = JSON.parse(JSON.stringify({ quotations, customers, stockItems, stockMoves, purchaseRequests }));

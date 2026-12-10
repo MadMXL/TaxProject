@@ -120,7 +120,6 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { font-size: calc(15px * var(--text-scale, 1)); -webkit-text-size-adjust: 100%; }
-@media (max-width: 768px)  { html { font-size: calc(14px * var(--text-scale, 1)); } }
 @media (min-width: 1600px) { html { font-size: calc(16px * var(--text-scale, 1)); } }
 
 body {
@@ -328,10 +327,13 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 }
 .act:hover { background: var(--surface-2); color: var(--ink); }
 .act-primary { color: var(--accent); }
-.act-warn { color: var(--st-pending); }
+.act-warn { color: var(--ink-2); }      /* was amber: an action is not a state */
 .act-danger { color: var(--st-rejected); }
-.act-pos { color: var(--pos); }
+.act-pos { color: var(--ink-2); }       /* was green */
 .act-strong { background: var(--surface-2); }
+.act-strong:not(.act-danger) { background: var(--brand); color: var(--brand-ink); }   /* the one main action in a row */
+.act-strong:not(.act-danger):hover { background: var(--brand-2); color: var(--brand-ink); }
+.table td.c-act .act-danger { margin-left: var(--s3); }   /* never touching Approve */
 
 .icon-btn {
   display: grid; place-items: center; width: 30px; height: 30px;
@@ -397,6 +399,7 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent);
 }
 .textarea { resize: vertical; min-height: 64px; }
+.input:disabled, .select:disabled, .textarea:disabled { background: var(--surface-2); color: var(--ink-2); border-style: dashed; cursor: not-allowed; }
 .input-search { padding-left: 34px; }
 .search-wrap { position: relative; }
 .search-wrap > svg {
@@ -411,7 +414,7 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 .search-clear:hover { background: var(--surface-2); color: var(--ink); }
 
 /* ---- 9. Table ------------------------------------- */
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; container-type: inline-size; }   /* .phone-cards tables read its width (see "Phone") */
 .table { width: 100%; border-collapse: collapse; }
 .table th {
   padding: 10px 14px; text-align: left; white-space: nowrap;
@@ -542,6 +545,17 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 .sheet-x svg { width: 16px; height: 16px; }
 .sheet-body { padding: var(--s5); display: flex; flex-direction: column; gap: var(--s4); }
 .sheet-foot { display: flex; gap: var(--s2); padding: 0 var(--s5) var(--s5); }
+/* Document view for the approver: Reject apart on the left, Approve last (nearest the thumb). */
+.sheet-foot-decide .foot-push { margin-left: auto; }
+@media (max-width: 560px) {
+  /* The decision stays in reach while the technician scrolls the items. */
+  .sheet-foot-decide {
+    position: sticky; bottom: 0; background: var(--surface);
+    border-top: 1px solid var(--line); padding-top: var(--s3);
+    padding-bottom: max(var(--s4), env(safe-area-inset-bottom));
+  }
+  .sheet-foot-decide .foot-main { flex: 1; }
+}
 
 /* ---- 15. Island notification ---------------- */
 /* Starts as a 40px dot, springs open to fit its text, shrinks back on close. */
@@ -769,6 +783,10 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 }
 .auth-card h1 { font-size: var(--t-h2); color: var(--ink); }
 .auth-card .sub { font-size: var(--t-meta); color: var(--ink-3); margin: 4px 0 var(--s5); }
+.auth-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -12px 0 var(--s3) -8px; padding: 0 10px 0 4px;
+  border-radius: var(--r-control); color: var(--ink-3); font-size: var(--t-meta); font-weight: 600; }
+.auth-back svg { width: 18px; height: 18px; }
+.auth-back:hover { color: var(--ink); background: var(--surface-2); }
 .auth-brand { display: flex; align-items: center; gap: 9px; margin-bottom: var(--s5); }
 .auth-brand .brand-name { color: var(--ink); }
 .auth-brand .brand-sub { color: var(--ink-3); }
@@ -796,12 +814,12 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 
 .side-logo { display: flex; align-items: center; gap: 9px; padding: 6px 8px var(--s3); }
 .side-logo .brand-mark { width: 30px; height: 30px; }
-.side-logo .brand-mark svg { width: 17px; height: 17px; }
+.brand-mark svg, .side-logo .brand-mark svg { width: 100%; height: 100%; display: block; }   /* the seal fills its tile (js/brand.js) */
 .side-logo .brand-name { color: var(--brand-ink); font-size: var(--t-sm); }
 .side-logo .brand-sub { color: var(--brand-ink-2); }
 
 .nav-group {
-  font-size: .5625rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
   color: var(--brand-ink-2); padding: var(--s4) 10px var(--s1);
 }
 .nav-item {
@@ -820,7 +838,9 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 .side-spacer { flex: 1; }
 
 /* ---- 20. Dashboard KPIs + charts ---------------------- */
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s3); }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+/* Four across, or two rows of two: never three and an orphan. */
+@media (max-width: 1080px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kpi {
   background: var(--surface); border-radius: var(--r-card); box-shadow: var(--lift-1);
   padding: var(--s4); position: relative; overflow: hidden;
@@ -831,26 +851,21 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 .kpi .kpi-v .cur { font-size: .7em; color: var(--ink-3); font-weight: 600; margin-right: 2px; }
 .kpi .kpi-d { font-size: var(--t-micro); font-weight: 600; margin-top: 6px; }
 .kpi .kpi-d.up { color: var(--pos); } .kpi .kpi-d.down { color: var(--neg); } .kpi .kpi-d.flat { color: var(--ink-3); }
+@media (max-width: 640px) {
+  .kpi { padding: var(--s3) var(--s3) var(--s3) var(--s4); }
+  .kpi .kpi-v { font-size: var(--t-lede); overflow-wrap: anywhere; }
+}
+
+/* Overview "Recent documents": the customer opens the document (a real button, so it is keyboard reachable). */
+.row-link { font: inherit; font-weight: 600; color: var(--ink); text-align: left; padding: 0; background: none; border: 0; cursor: pointer; }
+.row-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.recent-docs .c-status { white-space: nowrap; }
+/* Chart and Recent documents side by side only when each gets enough width. */
+@media (max-width: 1080px) { .grid-2.ov-split { grid-template-columns: 1fr; } }
 
 .chart-svg { width: 100%; height: auto; display: block; }
 .chart-svg text { font-family: var(--font); }
-.chart-svg text[font-size="10"], .donut-svg text[font-size="10"] { font-size: calc(10px * (.4 + .6 * var(--text-scale, 1))); }
-.donut-svg text[font-size="22"] { font-size: calc(22px * (.4 + .6 * var(--text-scale, 1))); }
-
-.donut-wrap { display: flex; align-items: center; gap: var(--s5); flex-wrap: wrap; }
-.donut-svg { width: 148px; height: 148px; flex-shrink: 0; }
-.donut-legend { display: flex; flex-direction: column; gap: 9px; flex: 1; min-width: 140px; }
-.donut-legend .li { display: flex; align-items: center; gap: 9px; font-size: var(--t-meta); }
-.donut-legend .dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
-.donut-legend .li b { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ink); }
-.donut-legend .li .pct { width: 38px; text-align: right; color: var(--ink-3); font-size: var(--t-micro); }
-
-.funnel { display: flex; flex-direction: column; gap: 10px; }
-.funnel .fn-top { display: flex; justify-content: space-between; font-size: var(--t-micro); color: var(--ink-2); margin-bottom: 4px; }
-.funnel .fn-top b { color: var(--ink); font-variant-numeric: tabular-nums; }
-.funnel .fn-bar { height: 24px; border-radius: 6px; background: var(--accent); min-width: 34px;
-  display: flex; align-items: center; padding-left: 9px; color: #fff; font-size: var(--t-micro); font-weight: 600; }
-:root[data-theme="dark"] .funnel .fn-bar { color: var(--brand-2); }
+.chart-svg text[font-size="10"] { font-size: calc(10px * (.4 + .6 * var(--text-scale, 1))); }
 
 /* ---- 21. Admin section -------------------------------- */
 .subtabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); }
@@ -973,15 +988,19 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 /* Three approval tiers read left to right, cheapest first */
 .pr-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
 @media (max-width: 560px) { .pr-rules { grid-template-columns: 1fr; } }
+.pr-limits-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); flex-wrap: wrap; }
 .pr-rule {
   display: flex; flex-direction: column; gap: 2px;
-  padding: 10px 12px; border-radius: var(--r-control);
-  border: 1px solid var(--line-2); background: var(--surface);
+  padding: 2px 12px; border-left: 1px solid var(--line);
   font-size: var(--t-micro); color: var(--ink-2);
 }
+.pr-rule:first-child { border-left: 0; padding-left: 0; }
+@media (max-width: 560px) {
+  .pr-rule { border-left: 0; padding: 8px 0; border-top: 1px solid var(--line); }
+  .pr-rule:first-child { border-top: 0; padding-top: 0; }
+}
 .pr-rule b { font-size: var(--t-sm); color: var(--ink); }
-.pr-rule.is-auto { background: var(--st-approved-wash); border-color: color-mix(in srgb, var(--st-approved) 35%, transparent); }
-.pr-rule.is-auto span { color: var(--st-approved); font-weight: 600; }
+
 .pr-budget { display: flex; flex-direction: column; gap: 6px; }
 .pr-budget b { font-size: var(--t-meta); }
 
@@ -1153,10 +1172,133 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
   --st-approved: #FFF; --st-approved-wash: #2A2A2A; --st-rejected: #DADADA; --st-rejected-wash: #363636;
   --st-info: #F2F2F2; --st-info-wash: #2A2A2A; --pos: #FFF; --neg: #DADADA;
 }
-:root[data-colors="mono"][data-theme="dark"] .fn-bar, :root[data-colors="mono"][data-theme="dark"] .tab-badge,
+:root[data-colors="mono"][data-theme="dark"] .tab-badge,
 :root[data-colors="mono"][data-theme="dark"] .btn-danger-solid { color: #111; }
 :root[data-colors="mono"] .island { --island-c: #E6E6E6; }
 :root[data-colors="mono"] .brand-mark, :root[data-colors="mono"] .avatar { background: #444; }
+
+/* ---- Phone (js/ui.js, stock.js, purchasing.js) ----
+   On site the technician works one-handed on a phone. Everything tappable is at
+   least 44px, small text is never under 12px, and the main tables turn into one
+   card per row: what it is and its amount on top, status below, then the actions
+   as real buttons. Cells say their job with c-main / c-val / c-sub / c-status /
+   c-act / c-hide; a table that fits ignores them. */
+@media (max-width: 768px) {
+  :root { --t-micro: .8125rem; }                         /* 12px at the 15px root */
+  .tabbar a { font-size: .8rem; }
+  .tb-badge { height: 18px; min-width: 18px; font-size: .8rem; line-height: 18px; }
+  .account-chip { min-height: 44px; }
+  .row-btn.stock-name { min-height: 44px; display: flex; align-items: center; }   /* the item name opens History */
+  .ghost-btn, .icon-btn { min-height: 44px; min-width: 44px; justify-content: center; }
+  .btn, .btn-sm { min-height: 44px; }
+  .chips { gap: var(--s2); }
+  /* one row of filter chips that scrolls sideways, so the list starts higher */
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .chips-sep { flex: none; }
+  .chip { min-height: 44px; padding: 0 14px; }
+  .seg button { min-height: 44px; min-width: 44px; }
+  .input, .select { min-height: 44px; }
+  .act { min-height: 44px; padding: 0 12px; }
+}
+/* Cards whenever the table would not fit its box, not only on phones: the limit is in
+   rem, so with larger text (Accessibility) the cards start on a wider screen too and the
+   row buttons are never cut off at the right edge. The widest table (Bills & Invoices)
+   needs about 62rem at every text size. The short Overview list fits a half-width card,
+   so it only turns into cards on a phone. */
+@media (min-width: 641px) { .table-wrap:has(> .recent-docs) { container-type: normal; } }
+@container (max-width: 62rem) {
+  .table.phone-cards { min-width: 0 !important; }
+  .table.phone-cards, .table.phone-cards tbody { display: block; }
+  .table.phone-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table.phone-cards tr {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3);
+    padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line);
+  }
+  .table.phone-cards tbody tr:last-child { border-bottom: 0; }
+  .table.phone-cards tbody tr:hover { background: none; }
+  .table.phone-cards td { display: block; padding: 0; border: 0; text-align: left; }
+  .table.phone-cards .c-main { order: 1; flex: 1 1 55%; min-width: 0; }
+  .table.phone-cards .c-val { order: 2; flex: 0 0 auto; margin-left: auto; text-align: right; }
+  .table.phone-cards .c-sub { order: 3; flex: 0 1 auto; font-size: var(--t-micro); color: var(--ink-2); }
+  .table.phone-cards .c-sub .cell-strong { font-weight: 600; color: var(--ink-2); }
+  .table.phone-cards .c-status { order: 4; flex: 1 1 100%; }
+  .table.phone-cards .c-act {
+    order: 5; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: var(--s2);
+    padding-top: var(--s2); white-space: normal !important;
+  }
+  .table.phone-cards .c-hide { display: none; }
+  .table.phone-cards .c-act:empty { display: none; }
+  /* row actions become real buttons: the main action first, delete / reject apart on the right */
+  .table.phone-cards .c-act .act {
+    min-height: 44px; padding: 0 14px; border: 1px solid var(--control-line, var(--line-2));
+    border-radius: var(--r-control); background: var(--surface); font-size: var(--t-meta);
+  }
+  .table.phone-cards .c-act .act-strong { order: -1; }
+  .table.phone-cards .c-act .act-strong:not(.act-danger) { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .table.phone-cards .c-act .act-danger { order: 9; margin-left: auto; }
+  .table.phone-cards .c-act .cell-sub { flex-basis: 100%; }
+  .table.phone-cards .c-act .act-history { display: none; }   /* tapping the item name opens History */
+}
+
+/* ---- Dark mode: the navy primary sank into the dark cards, so the main action
+   and the selected chip use the light accent with dark text instead ---- */
+:root[data-theme="dark"] .btn-primary, :root[data-theme="dark"] .chip[aria-pressed="true"],
+:root[data-theme="dark"] .filters-n { background: var(--accent); color: var(--paper); }
+:root[data-theme="dark"] .btn-primary:hover { background: var(--accent-ink); }
+:root[data-theme="dark"] .act-strong:not(.act-danger), :root[data-theme="dark"] .table.phone-cards .c-act .act-strong:not(.act-danger) { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+:root[data-theme="dark"] .chip[aria-pressed="true"] .n { opacity: .75; }
+
+/* ---- Thai labels ----
+   Thai has no capitals, and letter-spacing pulls apart its stacked vowel and tone
+   marks, so the small uppercase labels drop their tracking in Thai and the
+   sidebar group names get a size that Thai can be read at. */
+:lang(th) .nav-group, :lang(th) .card-title, :lang(th) .table th, :lang(th) .kpi .kpi-l,
+:lang(th) .sheet-head .k, :lang(th) .doc-dock-total span, :lang(th) .cmdk-group,
+:lang(th) .rolebar .rc .l, :lang(th) .brand-sub { letter-spacing: 0; }
+:lang(th) .nav-group { font-size: .8125rem; }
+:lang(th) .sheet-head .k { font-size: .75rem; }
+
+/* ---- Filters fold away (filterBar in js/ui.js) ---- */
+.phone-only { display: none; }
+@media (max-width: 640px) {
+  .phone-only { display: flex; flex-direction: column; }
+  .view { gap: var(--s4); padding-top: var(--s4); }   /* tighter page rhythm: the first row's actions clear the tab bar */
+  .desk-only { display: none !important; }
+}
+.filters-toggle-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.filters-n { min-width: 1.25rem; padding: 0 5px; border-radius: var(--r-pill); background: var(--brand); color: var(--brand-ink); font-weight: 700; text-align: center; }
+.filters[hidden] { display: none; }
+/* desktop: row buttons wrap inside their column instead of running off the card */
+.table td.c-act { white-space: normal !important; min-width: 11rem; }
+
+/* ---- Waiting for you (js/tasks.js) ---- */
+.todo .card-title { margin: 0; }
+.todo-list { list-style: none; margin: 0; padding: var(--s1) 0; }
+.todo-row {
+  display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 3rem;
+  padding: var(--s2) var(--s4); background: none; border: 0; text-align: left; cursor: pointer;
+  font: inherit; color: var(--ink);
+}
+.todo-list li + li .todo-row { border-top: 1px solid var(--line); }
+.todo-row:hover { background: var(--surface-2); }
+.todo-row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.todo-n {
+  flex: none; min-width: 2.25rem; padding: 2px var(--s2); border-radius: var(--r-pill);
+  font-weight: 700; font-size: var(--t-sm); text-align: center; font-variant-numeric: tabular-nums;
+  background: var(--st-info-wash); color: var(--st-info);
+}
+.todo-n.tone-pending  { background: var(--st-pending-wash);  color: var(--st-pending); }
+.todo-n.tone-rejected { background: var(--st-rejected-wash); color: var(--st-rejected); }
+.todo-n.tone-draft    { background: var(--st-draft-wash);    color: var(--st-draft); }
+.todo-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.todo-l { font-weight: 600; font-size: var(--t-sm); }
+.todo-h { font-size: var(--t-micro); color: var(--ink-2); }
+.todo-go { flex: none; width: 1rem; height: 1rem; color: var(--ink-3); }
+.todo-row:hover .todo-go { color: var(--accent); }
+.todo-none { display: flex; align-items: center; gap: var(--s2); margin: 0; padding: var(--s3) var(--s4); font-size: var(--t-sm); color: var(--ink-2); }
+.todo-none svg { width: 1rem; height: 1rem; color: var(--pos); }
 
 /* ---- Accessibility: symbols, so colour is never the only signal ---- */
 :root[data-marks="on"] .pill:not(.pill-plain)::before {
@@ -1170,7 +1312,6 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 :root[data-marks="on"] .qty-low::before { content: "! "; content: "! " / ""; }
 :root[data-marks="on"] .qty-out::before { content: "✕ "; content: "✕ " / ""; }
 :root[data-marks="on"] .act-danger { text-decoration: underline; text-underline-offset: 3px; }
-:root[data-marks="on"] .donut-svg circle { stroke-linecap: butt; }
 :root[data-marks="on"] a:not([class]) { text-decoration: underline; }
 
 /* ---- Accessibility: less movement ---- */

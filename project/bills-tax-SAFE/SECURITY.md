@@ -29,7 +29,9 @@ Fix: Firebase Console → **Realtime Database → Rules** → paste
 [`database.rules.json`](database.rules.json) → **Publish**.
 
 Those rules:
-- require a signed-in user (`auth != null`) for every path
+- require a signed-in user **with a role** in `users/<uid>` for every path; an account with no role can read only
+  its own `users/<uid>` record, so the app can tell them they have no access
+- let only an `admin` (Director) remove or restore someone's access, and never their own
 - let only `admin` / `manager` write under `users/`
 - stop any user from changing their own `role` (only an admin/manager session can
   write a `users/$uid` node, and `role` is validated against the four allowed values)
@@ -37,7 +39,18 @@ Those rules:
 - let each user write only their own photo (`userPhotos/<uid>`; an admin may remove one), and only
   `admin` / `manager` write `stockImages/`; both accept only a small JPEG data URL
 
-**Publish the rules again after this update**, or every picture save is refused.
+- let `admin` change all purchase limits (`purchaseLimits`), and `manager` change them only while
+  `managerMax` stays the same, so a Manager can't raise their own approval ceiling
+
+**Publish the rules again after this update**, or every picture save and limit change is refused, and a person whose
+access was removed is blocked by the app only, not by the database. Before publishing, check in the Data tab that
+everyone who should keep working has a `role` under `users/`.
+
+**Remove access** (Team & Roles) does not delete the sign-in account: a browser app can't delete another person's
+Firebase login. To erase it, use Firebase Console → Authentication → Users → Delete account.
+
+Known gap: the rules let a `manager` change the role of any active user, including giving `admin`. The app's screens
+don't offer it, but the rules don't stop it.
 
 Bootstrapping: create the first `admin` user's `users/<uid>` node by hand in the
 Console (Data tab) — with these rules, nobody can create the first admin from the app.

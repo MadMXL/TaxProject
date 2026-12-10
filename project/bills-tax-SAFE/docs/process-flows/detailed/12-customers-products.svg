@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="872" viewBox="0 0 632 872" font-family="'Segoe UI', 'Leelawadee UI', Tahoma, Arial, sans-serif" role="img" aria-labelledby="t-12-customers-products">
+<title id="t-12-customers-products">Customer and product lists — swimlane activity diagram</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="arrEx" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">Customer and product lists</text>
+<text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Customers</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Products</tspan> (ลูกค้าและสินค้า) · <tspan font-weight="700">New</tspan> <tspan font-weight="700">Document</tspan> (เอกสารใหม่)</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">Saved customers and products fill in a new document, so names, tax IDs and prices are typed once.</text>
+<rect x="16" y="88" width="300" height="768" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="16" y="88" width="300" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="166" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Sales</text>
+<text x="166" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">also Manager, Director</text>
+<rect x="316" y="88" width="300" height="768" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
+<rect x="316" y="88" width="300" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="466" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
+<text x="466" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">the app</text>
+<polyline points="166,193 166,245" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="294,270 466,270 466,341" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="381,409.5 166,409.5 166,295" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,478 466,524" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,564 466,588 166,588 166,610" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="294,635 466,635 466,706" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="466,756 466,806" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="166" cy="182" r="10" fill="#1F2937"/>
+<rect x="38" y="245" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="166" y="266.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Customers</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Products</tspan>: <tspan font-weight="700">Add</tspan> <tspan font-weight="700">customer</tspan></text>
+<text x="166" y="283.05" font-size="13" fill="#1F2937" text-anchor="middle">(person or company) or <tspan font-weight="700">Add</tspan> <tspan font-weight="700">product</tspan></text>
+<polygon points="466,341 551,409.5 466,478 381,409.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="391.2" font-size="12" fill="#1F2937" text-anchor="middle">Required fields</text>
+<text x="466" y="406.2" font-size="12" fill="#1F2937" text-anchor="middle">filled? (a</text>
+<text x="466" y="421.2" font-size="12" fill="#1F2937" text-anchor="middle">company needs</text>
+<text x="466" y="436.2" font-size="12" fill="#1F2937" text-anchor="middle">its tax ID)</text>
+<rect x="338" y="524" width="256" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="548.55" font-size="13" fill="#1F2937" text-anchor="middle">Save the customer or product</text>
+<rect x="38" y="610" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="166" y="631.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">New</tspan> <tspan font-weight="700">Document</tspan>: start typing a customer</text>
+<text x="166" y="648.05" font-size="13" fill="#1F2937" text-anchor="middle">or item name</text>
+<rect x="338" y="706" width="256" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="466" y="727.05" font-size="13" fill="#1F2937" text-anchor="middle">Fill in email, address, tax ID, or the item’s</text>
+<text x="466" y="744.05" font-size="13" fill="#1F2937" text-anchor="middle">description and price</text>
+<circle cx="466" cy="819" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="466" cy="819" r="7" fill="#1F2937"/>
+<text x="374" y="403.5" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no] the form says what is missing</text>
+<text x="473" y="493" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+</svg>

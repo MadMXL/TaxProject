@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartLedger process flows</title>
+<style>
+  :root { --ink:#1F2937; --muted:#5B6472; --line:#D5D9E0; --bg:#F4F5F7; --card:#fff; --link:#1D4ED8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink:#E6E8EC; --muted:#A7AFBC; --line:#3A4150; --bg:#15181E; --card:#1E222A; --link:#8AB4FF; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 'Segoe UI','Leelawadee UI',Tahoma,Arial,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  p { margin:0 0 12px; color:var(--muted); }
+  .legend, .toc, figure { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:0 0 20px; }
+  .legend ul, .toc ol { margin:6px 0 0; padding-left:20px; }
+  .toc a { color:var(--link); }
+  figure { overflow-x:auto; }
+  figure h2 { font-size:1.15rem; margin:0 0 4px; }
+  figure .svgbox { background:#fff; border-radius:8px; display:inline-block; min-width:100%; }
+  figure svg { display:block; max-width:100%; height:auto; }
+  .warn { color:#B42318; font-weight:600; }
+  .files { font-size:.85rem; }
+  .files a { color:var(--link); margin-right:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SmartLedger process flows</h1>
+  <p>UML activity diagrams with swimlanes for the six main processes, in short steps. Each lists the app tabs it uses (Thai in brackets). Each lane is a role or the app. Detailed versions with every step are at the bottom.</p>
+  <div class="legend">
+    <strong>How to read them</strong>
+    <ul>
+      <li>● start &nbsp; ◉ end &nbsp; rounded box = an action &nbsp; ◇ = a decision, with the answer on each arrow in [brackets]</li>
+      <li><b>Bold</b> words are tab or button names in the app.</li>
+      <li>Dashed box = this step is another process.</li>
+      <li><span style="color:#B45309;font-weight:600">⚠ Amber, dashed = exception flow</span>: what happens when a user does something unexpected.</li>
+      <li>Blue lane = what SmartLedger does by itself.</li>
+    </ul>
+  </div>
+  <nav class="toc" aria-label="Diagrams"><strong>Main processes</strong><ol id="toc"></ol></nav>
+  <div id="figs"></div>
+  <details class="toc"><summary><strong>Detailed versions</strong> (every step, with notes)</summary><div id="detail"></div></details>
+</main>
+<script src="diagrams.js"></script>
+<script>
+  const toc = document.getElementById('toc'), figs = document.getElementById('figs');
+  const show = (box, d, dir, heading) => {
+    const r = renderDiagram(d);
+    box.insertAdjacentHTML('beforeend', `<figure id="${dir}${d.id}">
+      <h2>${xmlEsc(heading)}</h2>
+      <p class="files"><a href="${dir}${d.id}.svg">SVG</a><a href="${dir}${d.id}.png">PNG</a></p>
+      ${r.warnings.length ? `<p class="warn">${r.warnings.map(xmlEsc).join('<br>')}</p>` : ''}
+      <div class="svgbox">${r.svg}</div></figure>`);
+  };
+  MAIN.forEach(d => {
+    toc.insertAdjacentHTML('beforeend', `<li><a href="#${d.id}">${xmlEsc(d.title.replace(/^\d+\.\s*/, ''))}</a> — ${d.tabs.map(xmlEsc).join(', ')}</li>`);
+    show(figs, d, '', d.title);
+  });
+  DETAILED.forEach((d, i) => show(document.getElementById('detail'), d, 'detailed/', `Detailed ${i + 1}. ${d.title}`));
+</script>
+</body>
+</html>

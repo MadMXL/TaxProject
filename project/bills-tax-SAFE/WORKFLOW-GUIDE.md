@@ -211,6 +211,24 @@ npx serve
 - [ ] Technician sees the pictures but cannot change them
 - [ ] A text file or a photo over 12 MB is refused with a message
 
+### **Test 7: Purchase limits by role** (publish `database.rules.json` first)
+- [ ] Admin: Purchase Requests → **Change limits** → change all three → the three boxes and "Monthly limit per technician" update; reload → kept
+- [ ] Manager: the "Manager approves up to" field is locked with "Only the Owner (Admin) can change this"; changing the other two works
+- [ ] Technician / Sales: no Change limits button
+- [ ] Auto-approve equal to or above the Manager limit, an empty field or a negative number → refused with a message
+- [ ] A request just above the new auto-approve amount goes to a Manager; above the Manager limit it goes to the Owner
+
+### **Test 8: Waiting for you and Resubmit**
+- [ ] Sign in as each role: the first box under the heading is **Waiting for you** (Admin / Manager on Overview, Sales and Technician on Bills & Invoices; the tab has the same name for every role)
+- [ ] Each row shows a count and opens its page already filtered (e.g. "Documents to approve" → Pending; "Overdue invoices" → Overdue)
+- [ ] With nothing waiting it says "Nothing is waiting for you right now."
+- [ ] Technician rejects a document with a reason → Sales sees "Rejected documents to fix" → **Resubmit** → it is Pending again and the approver sees it; the old reason is kept
+- [ ] Technician or Manager opens a pending document (**View**) → **Approve** and **Reject** are in its footer (Reject apart on the left; on a phone the footer stays at the bottom while scrolling); the Approve confirm shows the item count and total; after answering, the view closes. Sales sees only PDF / Close
+- [ ] Overview (Admin / Manager): four figures (Total revenue, This month, VAT collected, Approval rate "N approved of M decided"), two by two on a phone; then Waiting for payment, Monthly revenue and Recent documents (5, opened by the customer name)
+- [ ] Jobs & Costs: convert a job to an invoice, then delete that invoice → the toast says the job is back in progress, and the job shows Convert to Invoice / Edit / Delete again; Undo puts it back to Completed with the link. The "→ QT…" link on a completed job opens that invoice
+- [ ] A job with 3 × ฿33.33 shows VAT ฿7.00 and total ฿106.99, and the invoice made from it has the same figures
+- [ ] Automated: `node tests/run-all.mjs` passes (see `tests/TEST-CASES.md`)
+
 ## 🔧 TROUBLESHOOTING:
 
 ### **Problem: Login fails**

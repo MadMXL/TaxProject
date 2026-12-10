@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="782" height="932" viewBox="0 0 782 932" font-family="'Segoe UI', 'Leelawadee UI', Tahoma, Arial, sans-serif" role="img" aria-labelledby="t-10-sign-in">
+<title id="t-10-sign-in">Sign in and the first page — swimlane activity diagram</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="arrEx" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">Sign in and the first page</text>
+<text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Sign</tspan> <tspan font-weight="700">in</tspan> (เข้าสู่ระบบ) · <tspan font-weight="700">Overview</tspan> (ภาพรวม) · <tspan font-weight="700">Bills</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Invoices</tspan> (บิลและใบแจ้งหนี้)</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">Each role lands on the page for its job, with what is waiting for them at the top.</text>
+<rect x="16" y="88" width="250" height="828" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="16" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="141" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">User</text>
+<text x="141" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">any role</text>
+<rect x="266" y="88" width="250" height="828" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
+<rect x="266" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="391" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
+<text x="391" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">the app</text>
+<rect x="516" y="88" width="250" height="828" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="516" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="641" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Firebase</text>
+<text x="641" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">Auth and Database</text>
+<polyline points="141,193 141,239" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="244,272.5 641,272.5 641,352" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="641,392 641,438" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="556,466 494,466" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="288,466 141,466 141,306" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="641,494 641,540" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="641,590 641,614 391,614 391,636" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="391,720 391,744 141,744 141,766" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="141,816 141,866" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="141" cy="182" r="10" fill="#1F2937"/>
+<rect x="38" y="239" width="206" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="141" y="260.05" font-size="13" fill="#1F2937" text-anchor="middle">Sign-in page (text size <tspan font-weight="700">Aก</tspan>,</text>
+<text x="141" y="277.05" font-size="13" fill="#1F2937" text-anchor="middle">language): type email and</text>
+<text x="141" y="294.05" font-size="13" fill="#1F2937" text-anchor="middle">password</text>
+<rect x="538" y="352" width="206" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="641" y="376.55" font-size="13" fill="#1F2937" text-anchor="middle">Check the email and password</text>
+<polygon points="641,438 726,466 641,494 556,466" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="641" y="470.2" font-size="12" fill="#1F2937" text-anchor="middle">Correct?</text>
+<rect x="288" y="446" width="206" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="391" y="470.55" font-size="13" fill="#1F2937" text-anchor="middle">Show the error</text>
+<rect x="538" y="540" width="206" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="641" y="561.05" font-size="13" fill="#1F2937" text-anchor="middle">Read the role from</text>
+<text x="641" y="578.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">users/{uid}/role</tspan></text>
+<rect x="288" y="636" width="206" height="84" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="391" y="657.05" font-size="13" fill="#1F2937" text-anchor="middle">Open the role’s home page:</text>
+<text x="391" y="674.05" font-size="13" fill="#1F2937" text-anchor="middle">Director, Manager → <tspan font-weight="700">Overview</tspan>;</text>
+<text x="391" y="691.05" font-size="13" fill="#1F2937" text-anchor="middle">Sales, Technician → <tspan font-weight="700">Bills</tspan> <tspan font-weight="700">&amp;</tspan></text>
+<text x="391" y="708.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Invoices</tspan></text>
+<rect x="38" y="766" width="206" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="141" y="787.05" font-size="13" fill="#1F2937" text-anchor="middle">Start with <tspan font-weight="700">Waiting</tspan> <tspan font-weight="700">for</tspan> <tspan font-weight="700">you</tspan>: the</text>
+<text x="141" y="804.05" font-size="13" fill="#1F2937" text-anchor="middle">items that need this person</text>
+<circle cx="141" cy="879" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="141" cy="879" r="7" fill="#1F2937"/>
+<text x="549" y="460" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+<text x="648" y="509" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+</svg>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="782" height="1127" viewBox="0 0 782 1127" font-family="'Segoe UI', 'Leelawadee UI', Tahoma, Arial, sans-serif" role="img" aria-labelledby="t-03-job-to-invoice">
+<title id="t-03-job-to-invoice">Job, costs and invoice — swimlane activity diagram</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="arrEx" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">Job, costs and invoice</text>
+<text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Jobs</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Costs</tspan> (งานและต้นทุน) · <tspan font-weight="700">Stock</tspan> (สต็อกวัสดุ) · <tspan font-weight="700">Bills</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Invoices</tspan> (บิลและใบแจ้งหนี้)</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">A job is started, its costs are recorded while the work is done, and the finished job becomes a draft invoice.</text>
+<rect x="16" y="88" width="250" height="1023" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="16" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="141" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Office</text>
+<text x="141" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">Sales, Manager, Director</text>
+<rect x="266" y="88" width="250" height="1023" fill="#FFFFFF" stroke="#8C95A3" stroke-width="1"/>
+<rect x="266" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="391" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Technician</text>
+<text x="391" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">on site</text>
+<rect x="516" y="88" width="250" height="1023" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
+<rect x="516" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="641" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
+<text x="641" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">the app</text>
+<polyline points="141,193 141,239" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="141,306 141,352" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="141,392 141,416 391,416 391,438" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="494,471.5 641,471.5 641,551" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="641,601 641,625 391,625 391,647" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="306,675 274,675 274,471.5 288,471.5" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="391,703 391,727 141,727 141,749" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="141,789 141,813 641,813 641,835" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="641,902 641,926 141,926 141,948" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="141,1015 141,1061" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="141" cy="182" r="10" fill="#1F2937"/>
+<rect x="38" y="239" width="206" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="141" y="260.05" font-size="13" fill="#1F2937" text-anchor="middle">A job opens on <tspan font-weight="700">Jobs</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Costs</tspan>:</text>
+<text x="141" y="277.05" font-size="13" fill="#1F2937" text-anchor="middle">from an accepted quotation, or</text>
+<text x="141" y="294.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">New</tspan> <tspan font-weight="700">job</tspan></text>
+<rect x="38" y="352" width="206" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="141" y="376.55" font-size="13" fill="#1F2937" text-anchor="middle">Press <tspan font-weight="700">Start</tspan>: status → In progress</text>
+<rect x="288" y="438" width="206" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="391" y="459.05" font-size="13" fill="#1F2937" text-anchor="middle">Do the work. Add costs in</text>
+<text x="391" y="476.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Costs</tspan>; take materials with <tspan font-weight="700">Stock</tspan></text>
+<text x="391" y="493.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">→</tspan> <tspan font-weight="700">Use</tspan></text>
+<rect x="538" y="551" width="206" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="641" y="572.05" font-size="13" fill="#1F2937" text-anchor="middle">Costs panel: profit = job</text>
+<text x="641" y="589.05" font-size="13" fill="#1F2937" text-anchor="middle">revenue before VAT − costs</text>
+<polygon points="391,647 476,675 391,703 306,675" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="391" y="679.2" font-size="12" fill="#1F2937" text-anchor="middle">Work finished?</text>
+<rect x="38" y="749" width="206" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="141" y="773.55" font-size="13" fill="#1F2937" text-anchor="middle">Press <tspan font-weight="700">Convert</tspan> <tspan font-weight="700">to</tspan> <tspan font-weight="700">invoice</tspan></text>
+<rect x="538" y="835" width="206" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="641" y="856.05" font-size="13" fill="#1F2937" text-anchor="middle">Create a <tspan font-weight="700">Draft</tspan> invoice with the</text>
+<text x="641" y="873.05" font-size="13" fill="#1F2937" text-anchor="middle">job’s items and the customer’s</text>
+<text x="641" y="890.05" font-size="13" fill="#1F2937" text-anchor="middle">details; job → Completed</text>
+<rect x="38" y="948" width="206" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="141" y="969.05" font-size="13" fill="#1F2937" text-anchor="middle">The invoice is approved</text>
+<text x="141" y="986.05" font-size="13" fill="#1F2937" text-anchor="middle">(diagram 1), then paid (diagram</text>
+<text x="141" y="1003.05" font-size="13" fill="#1F2937" text-anchor="middle">4)</text>
+<circle cx="141" cy="1074" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="141" cy="1074" r="7" fill="#1F2937"/>
+<text x="290" y="668" font-size="11.5" fill="#1F2937" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+<text x="398" y="718" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+</svg>

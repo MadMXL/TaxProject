@@ -7,7 +7,10 @@
 //   total ≤ managerMax    a Manager approves
 //   above                 the Owner (Admin) approves
 //
-// Limits live in companyInfo.purchaseLimits (Admin → Company). Nobody approves
+// Limits live in the purchaseLimits node (Purchase Requests → Change limits): the Admin
+// changes all three; a Manager changes the two for the roles below them, never their
+// own ceiling (managerMax). The database rules enforce that split. Older copies kept in
+// companyInfo.purchaseLimits are still read as a fallback. Nobody approves
 // their own request except the Owner; technicians request but never approve.
 // A request is created automatically when stock drops to its safety stock, with the
 // quantity topped up to the item's full level and the cheapest known supplier.
@@ -21,7 +24,30 @@ const DEFAULT_PURCHASE_LIMITS = { autoApprove: 3000, managerMax: 30000, techMont
 const OPEN_PR = ['pending', 'approved', 'ordered'];
 const SYSTEM_USER = 'system';
 
-function purchaseLimits() { return Object.assign({}, DEFAULT_PURCHASE_LIMITS, companyInfo.purchaseLimits || {}); }
+let purchaseLimitsDoc = null;   // the purchaseLimits node: { autoApprove, managerMax, techMonthly, updatedBy, updatedAt }
+
+function validLimits(o) {
+  if (!o || typeof o !== 'object') return {};
+  const ok = k => Number.isFinite(o[k]) && o[k] >= 0;
+  const out = {};
+  ['autoApprove', 'managerMax', 'techMonthly'].forEach(k => { if (ok(k)) out[k] = o[k]; });
+  return out;
+}
+function purchaseLimits() {
+  return Object.assign({}, DEFAULT_PURCHASE_LIMITS, validLimits(companyInfo.purchaseLimits), validLimits(purchaseLimitsDoc));
+}
+function canEditLimits() { const r = currentRole(); return r === 'admin' || r === 'manager'; }
+function canEditCeiling() { return currentRole() === 'admin'; }
+
+function loadPurchaseLimits() {
+  try { const v = JSON.parse(localStorage.getItem('purchaseLimits') || 'null'); if (v && typeof v === 'object') purchaseLimitsDoc = v; } catch (e) {}
+  if (typeof isFirebaseEnabled === 'undefined' || !isFirebaseEnabled) return;
+  database.ref('purchaseLimits').on('value', snap => {
+    purchaseLimitsDoc = snap.val() && typeof snap.val() === 'object' ? snap.val() : null;
+    try { localStorage.setItem('purchaseLimits', JSON.stringify(purchaseLimitsDoc)); } catch (e) {}
+    if (currentView === 'purchases' || currentView === 'users') debouncedRender();
+  }, e => console.warn('purchaseLimits load', e && e.code));
+}
 function myEmail() { return sessionStorage.getItem('userEmail') || ''; }
 function canRequestPurchase() { return currentRole() !== 'sales'; }
 function canOrderPurchase() { const r = currentRole(); return r === 'manager' || r === 'admin'; }
@@ -184,30 +210,30 @@ function renderPurchasesView() {
   const budget = role === 'technician' ? `
     <div class="pr-budget">
       <div class="spread"><span class="field-label">${L('prMyMonth')}</span><b class="tnum">${esc(Lf('prMonthLimit', { used: money0(spent), limit: money0(lim.techMonthly) }))}</b></div>
-      <span class="meter"><i style="width:${Math.min(spent / lim.techMonthly * 100, 100).toFixed(1)}%;${spent >= lim.techMonthly ? 'background:var(--st-rejected);' : ''}"></i></span>
+      <span class="meter"><i style="width:${(lim.techMonthly > 0 ? Math.min(spent / lim.techMonthly * 100, 100) : 100).toFixed(1)}%;${spent >= lim.techMonthly ? 'background:var(--st-rejected);' : ''}"></i></span>
     </div>` : '';
 
   const rows = list.map(p => {
     const job = p.jobId ? ` · ${esc(p.jobId)}` : '';
     return `<tr>
-      <td style="white-space:nowrap;"><div class="cell-strong">${esc(p.id)}</div><div class="cell-sub">${esc(p.date)} · ${esc(who(p.requestedBy))}</div></td>
-      <td><div class="cell-strong">${esc(p.itemName)}</div><div class="cell-sub tnum">${fmtQty(p.qty)} ${esc(p.unit)}${job}</div>${p.note ? `<div class="cell-sub">${esc(p.note)}</div>` : ''}</td>
-      <td><div>${esc(p.supplier || '—')}</div><div class="cell-sub tnum">${p.unitPrice > 0 ? '฿' + fmt(p.unitPrice) + ' / ' + esc(p.unit) : esc(L('noPriceYet'))}</div></td>
-      <td class="num cell-strong tnum">${p.status === 'received' && p.receivedTotal != null ? baht(p.receivedTotal) : p.total > 0 ? baht(p.total) : '<span class="muted">—</span>'}</td>
-      <td>${prStatusPill(p)}${p.status === 'rejected' && p.rejectReason ? `<div class="cell-sub" style="color:var(--st-rejected);">“${esc(p.rejectReason)}”</div>` : ''}
+      <td class="c-sub" style="white-space:nowrap;"><div class="cell-strong">${esc(p.id)}</div><div class="cell-sub">${esc(p.date)} · ${esc(who(p.requestedBy))}</div></td>
+      <td class="c-main"><div class="cell-strong">${esc(p.itemName)}</div><div class="cell-sub tnum">${fmtQty(p.qty)} ${esc(p.unit)}${job}</div>${p.note ? `<div class="cell-sub">${esc(p.note)}</div>` : ''}</td>
+      <td class="c-sub"><div>${esc(p.supplier || '—')}</div><div class="cell-sub tnum">${p.unitPrice > 0 ? '฿' + fmt(p.unitPrice) + ' / ' + esc(p.unit) : esc(L('noPriceYet'))}</div></td>
+      <td class="num cell-strong tnum c-val">${p.status === 'received' && p.receivedTotal != null ? baht(p.receivedTotal) : p.total > 0 ? baht(p.total) : '<span class="muted">—</span>'}</td>
+      <td class="c-status">${prStatusPill(p)}${p.status === 'rejected' && p.rejectReason ? `<div class="cell-sub" style="color:var(--st-rejected);">“${esc(p.rejectReason)}”</div>` : ''}
         ${p.approvedBy ? `<div class="cell-sub">${esc(p.approvedBy === SYSTEM_USER ? L('approvedAuto') : L('approvedBy') + ' ' + who(p.approvedBy))}</div>` : ''}</td>
-      <td style="white-space:nowrap;">${prActions(p)}</td>
+      <td class="c-act" style="white-space:nowrap;">${orderActions(prActions(p))}</td>
     </tr>`;
   }).join('');
 
   const suggRows = sugg.map(s => {
     const q = supplierQuote(s), n = suggestedQty(s), est = n * q.unitPrice;
     return `<tr>
-      <td><span class="with-thumb">${stockThumb(s)}<span><span class="cell-strong" style="display:block;">${esc(s.name)}</span><span class="cell-sub tnum">${L('onHand')} ${fmtQty(s.qty)} / ${L('minLevel')} ${fmtQty(s.minQty)} ${esc(s.unit)}</span></span></span></td>
-      <td class="num tnum">${fmtQty(n)} ${esc(s.unit)}</td>
-      <td>${esc(q.supplier || '—')}</td>
-      <td class="num tnum">${q.unitPrice > 0 ? baht(est) : '—'}</td>
-      <td><button class="act act-primary act-strong" onclick="openPRForm('${s.id}')">${L('request')}</button></td>
+      <td class="c-main"><span class="with-thumb">${stockThumb(s)}<span><span class="cell-strong" style="display:block;">${esc(s.name)}</span><span class="cell-sub tnum">${L('onHand')} ${fmtQty(s.qty)} / ${L('minLevel')} ${fmtQty(s.minQty)} ${esc(s.unit)}</span></span></span></td>
+      <td class="num tnum c-val">${fmtQty(n)} ${esc(s.unit)}</td>
+      <td class="c-sub">${esc(q.supplier || '—')}</td>
+      <td class="num tnum c-sub">${q.unitPrice > 0 ? baht(est) : '—'}</td>
+      <td class="c-act"><button class="act act-primary act-strong" onclick="openPRForm('${s.id}')">${L('request')}</button></td>
     </tr>`;
   }).join('');
 
@@ -217,21 +243,14 @@ function renderPurchasesView() {
       ${canRequestPurchase() ? `<button class="btn btn-primary" onclick="openPRForm()">${icon('plus')}${L('newRequest')}</button>` : ''}
     </div>
 
-    <div class="card card-pad stack">
-      <div class="pr-rules">
-        <div class="pr-rule is-auto"><b class="tnum">${esc(Lf('prRuleAuto', { a: money0(lim.autoApprove) }))}</b><span>${L('approvedAuto')}</span></div>
-        <div class="pr-rule"><b class="tnum">${esc(Lf('prRuleMgr', { a: money0(lim.autoApprove), b: money0(lim.managerMax) }))}</b><span>${L('roleManager')} ${th ? 'อนุมัติ' : 'approves'}</span></div>
-        <div class="pr-rule"><b class="tnum">${esc(Lf('prRuleOwner', { b: money0(lim.managerMax) }))}</b><span>${L('roleOwner')} ${th ? 'อนุมัติ' : 'approves'}</span></div>
-      </div>
-      ${budget}
-    </div>
+    ${budget ? `<div class="card card-pad">${budget}</div>` : ''}
 
     ${sugg.length ? `<div class="card">
       <div class="card-head" style="flex-wrap:wrap;">
         <div><span class="card-title">${L('prSuggest')}</span><div class="cell-sub">${esc(L('prSuggestSub'))}</div></div>
         <button class="btn btn-primary btn-sm" onclick="requestAllSuggested()">${icon('plus', '')}${esc(Lf('requestAll', { n: sugg.length }))}</button>
       </div>
-      <div class="table-wrap"><table class="table" style="min-width:640px;">
+      <div class="table-wrap"><table class="table phone-cards" style="min-width:640px;">
         <thead><tr><th>${L('itemName')}</th><th class="num">${L('suggestedQty')}</th><th>${L('supplierCol')}</th><th class="num">${L('estCost')}</th><th></th></tr></thead>
         <tbody>${suggRows}</tbody></table></div>
     </div>` : ''}
@@ -240,10 +259,23 @@ function renderPurchasesView() {
       ${chip('open', L('prOpen'))}${chip('pending', L('prWaiting'))}${chip('approved', L('prToOrder'))}${chip('ordered', L('prOrdered'))}${chip('received', L('prReceived'))}${chip('closed', L('prClosed'))}${chip('all', L('allFilter'))}
     </div></div>
 
-    ${list.length ? `<div class="card"><div class="table-wrap"><table class="table" style="min-width:900px;">
+    ${list.length ? `<div class="card"><div class="table-wrap"><table class="table phone-cards" style="min-width:900px;">
       <thead><tr><th>${th ? 'คำขอ' : 'Request'}</th><th>${L('itemName')}</th><th>${L('supplierCol')}</th><th class="num">${L('total')}</th><th>${L('statusCol')}</th><th>${L('actions')}</th></tr></thead>
       <tbody>${rows}</tbody></table></div></div>`
-    : emptyState(L('noRequests'), L('noRequestsHint'), 'cart')}`;
+    : emptyState(L('noRequests'), L('noRequestsHint'), 'cart')}
+
+    <section class="card card-pad stack" aria-labelledby="prLimitsTitle">
+      <h2 id="prLimitsTitle" class="card-title">${L('prLimitsTitle')}</h2>
+      <div class="pr-rules">
+        <div class="pr-rule is-auto"><b class="tnum">${esc(Lf('prRuleAuto', { a: money0(lim.autoApprove) }))}</b><span>${L('approvedAuto')}</span></div>
+        <div class="pr-rule"><b class="tnum">${esc(Lf('prRuleMgr', { a: money0(lim.autoApprove), b: money0(lim.managerMax) }))}</b><span>${L('roleManager')} ${th ? 'อนุมัติ' : 'approves'}</span></div>
+        <div class="pr-rule"><b class="tnum">${esc(Lf('prRuleOwner', { b: money0(lim.managerMax) }))}</b><span>${L('roleOwner')} ${th ? 'อนุมัติ' : 'approves'}</span></div>
+      </div>
+      <div class="pr-limits-foot">
+        <span class="cell-sub">${esc(Lf('limTechLine', { n: money0(lim.techMonthly) }))}${purchaseLimitsDoc && purchaseLimitsDoc.updatedBy ? ` · ${esc(Lf('limChangedBy', { who: who(purchaseLimitsDoc.updatedBy), d: String(purchaseLimitsDoc.updatedAt || '').slice(0, 10) }))}` : ''}</span>
+        ${canEditLimits() ? `<button id="limitsBtn" class="btn btn-secondary btn-sm" onclick="openLimits()">${icon('edit')}${L('limChange')}</button>` : ''}
+      </div>
+    </section>`;
 }
 
 // ── New request sheet ────────────────────────────────────────
@@ -539,4 +571,70 @@ function receivePR(id) {
   closePRSheet();
   renderApp();
   showNotification('✅ ' + Lf('prReceivedMsg', { id }), { detail: s ? `${s.name}: ${fmtQty(s.qty)} ${s.unit}` : '' });
+}
+
+// ── Changing the limits ──────────────────────────────────────
+function openLimits() {
+  if (!canEditLimits()) return;
+  document.getElementById('limitsSheet')?.remove();
+  const lim = purchaseLimits();
+  const owner = canEditCeiling();
+  const f = (id, label, v, hint, locked) => `<label class="field"><span class="field-label">${label}</span>
+      <input id="${id}" class="input tnum" type="number" inputmode="numeric" min="0" step="100" value="${esc(v)}" ${locked ? 'disabled aria-describedby="' + id + '_h"' : ''}>
+      ${hint ? `<span id="${id}_h" class="cell-sub">${esc(hint)}</span>` : ''}</label>`;
+  document.body.insertAdjacentHTML('beforeend', `
+  <div id="limitsSheet" class="scrim" onclick="if(event.target.id==='limitsSheet')closeLimits()">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="limTitle" style="max-width:480px;">
+      <div class="sheet-head"><div id="limTitle" class="h">${L('limitsTitle')}</div>
+        <button class="sheet-x" onclick="closeLimits()" aria-label="${L('close')}">${icon('x', '')}</button></div>
+      <form class="sheet-body" onsubmit="event.preventDefault();saveLimits()">
+        <div class="notice">${esc(L('limitsNote'))}</div>
+        ${f('lim_auto', L('limAuto'), lim.autoApprove, L('limAutoHint'))}
+        ${f('lim_tech', L('limTech'), lim.techMonthly, L('limTechHint'))}
+        ${f('lim_mgr', L('limMgr'), lim.managerMax, owner ? L('limMgrHint') : L('limMgrLocked'), !owner)}
+        <div id="lim_err" class="alert-err hidden" role="alert"></div>
+        <div class="dialog-foot">
+          <button type="button" class="btn btn-secondary" onclick="closeLimits()">${L('cancel')}</button>
+          <button type="submit" class="btn btn-primary">${L('saveChanges')}</button>
+        </div>
+      </form>
+    </div>
+  </div>`);
+  document.addEventListener('keydown', limitsKey);
+  document.getElementById('lim_auto').focus();
+}
+function limitsKey(e) { if (e.key === 'Escape') closeLimits(); }
+function closeLimits() {
+  document.getElementById('limitsSheet')?.remove();
+  document.removeEventListener('keydown', limitsKey);
+  document.getElementById('limitsBtn')?.focus();
+}
+
+async function saveLimits() {
+  if (!canEditLimits()) return;
+  const now = purchaseLimits();
+  const num = id => {
+    const raw = String((document.getElementById(id) || {}).value || '').trim();
+    const n = Number(raw);
+    return raw !== '' && Number.isFinite(n) && n >= 0 ? Math.round(n) : NaN;
+  };
+  const lim = {
+    autoApprove: num('lim_auto'),
+    techMonthly: num('lim_tech'),
+    managerMax: canEditCeiling() ? num('lim_mgr') : now.managerMax,   // a Manager can never change their own ceiling
+  };
+  const err = document.getElementById('lim_err');
+  const fail = msg => { err.textContent = msg; err.classList.remove('hidden'); };
+  if ([lim.autoApprove, lim.techMonthly, lim.managerMax].some(Number.isNaN)) return fail(L('limitsNumber'));
+  if (lim.managerMax <= lim.autoApprove) return fail(L('limitsError'));
+  const doc = { ...lim, updatedBy: myEmail(), updatedAt: new Date().toISOString() };
+  if (typeof isFirebaseEnabled !== 'undefined' && isFirebaseEnabled) {
+    try { await database.ref('purchaseLimits').set(doc); }
+    catch (e) { return fail(L('limitsDenied')); }
+  }
+  purchaseLimitsDoc = doc;
+  try { localStorage.setItem('purchaseLimits', JSON.stringify(doc)); } catch (e) {}
+  closeLimits();
+  renderApp();
+  showNotification('✅ ' + L('limitsSaved'), { detail: Lf('limitsSavedDetail', { a: money0(lim.autoApprove), t: money0(lim.techMonthly), m: money0(lim.managerMax) }) });
 }

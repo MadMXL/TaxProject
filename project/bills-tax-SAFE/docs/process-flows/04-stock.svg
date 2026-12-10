@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="876" viewBox="0 0 512 876" font-family="'Segoe UI', 'Leelawadee UI', Tahoma, Arial, sans-serif" role="img" aria-labelledby="t-04-stock">
+<title id="t-04-stock">4. Stock and low-stock alert — swimlane activity diagram</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="arrEx" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">4. Stock and low-stock alert</text>
+<text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Stock</tspan> (สต็อกวัสดุ) · <tspan font-weight="700">Purchase</tspan> <tspan font-weight="700">Requests</tspan> (ขอซื้อวัสดุ)</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">Staff record what comes in and goes out. When an item drops to its safety stock, the</text>
+<text x="16" y="92" font-size="12.5" fill="#5B6472">app asks to buy more.</text>
+<rect x="16" y="106" width="240" height="724" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
+<rect x="16" y="106" width="240" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="136" y="136" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Technician / Manager</text>
+<rect x="256" y="106" width="240" height="724" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
+<rect x="256" y="106" width="240" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
+<text x="376" y="136" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
+<polyline points="136,198 136,229" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="212.5,249 376,249 376,299" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="311,327 136,327 136,269" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrEx)"/>
+<polyline points="376,355 376,385" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="376,425 376,455" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="301,483 149,483" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="376,511 376,541" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="376,581 376,611" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="301,645.5 149,645.5" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrEx)"/>
+<polyline points="376,680 376,710" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polyline points="376,750 376,780" fill="none" stroke="#374151" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="136" cy="187" r="10" fill="#1F2937"/>
+<rect x="59.5" y="229" width="153" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="136" y="253.55" font-size="13" fill="#1F2937" text-anchor="middle">Receive, Use or Count</text>
+<polygon points="376,299 441,327 376,355 311,327" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="376" y="331.2" font-size="12" fill="#1F2937" text-anchor="middle">Quantity OK?</text>
+<rect x="324" y="385" width="104" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="376" y="409.55" font-size="13" fill="#1F2937" text-anchor="middle">Update stock</text>
+<polygon points="376,455 451,483 376,511 301,483" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="376" y="487.2" font-size="12" fill="#1F2937" text-anchor="middle">At safety stock?</text>
+<circle cx="136" cy="483" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="136" cy="483" r="7" fill="#1F2937"/>
+<rect x="328" y="541" width="96" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="376" y="565.55" font-size="13" fill="#1F2937" text-anchor="middle">Warn staff</text>
+<polygon points="376,611 451,645.5 376,680 301,645.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+<text x="376" y="642.2" font-size="12" fill="#1F2937" text-anchor="middle">Request</text>
+<text x="376" y="657.2" font-size="12" fill="#1F2937" text-anchor="middle">already open?</text>
+<circle cx="136" cy="645.5" r="12" fill="#fff" stroke="#B45309" stroke-width="2"/><circle cx="136" cy="645.5" r="7" fill="#B45309"/>
+<rect x="276" y="710" width="200" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="376" y="734.55" font-size="13" fill="#1F2937" text-anchor="middle">Purchase request (see 5)</text>
+<circle cx="376" cy="793" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="376" cy="793" r="7" fill="#1F2937"/>
+<text x="304" y="321" font-size="11.5" fill="#B45309" font-weight="600" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no] more than on hand</text>
+<text x="383" y="370" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+<text x="294" y="477" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+<text x="383" y="526" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
+<text x="294" y="639.5" font-size="11.5" fill="#B45309" font-weight="600" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes] no second request</text>
+<text x="383" y="695" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no]</text>
+<line x1="16" y1="846" x2="50" y2="846" stroke="#374151" stroke-width="1.4" marker-end="url(#arr)"/>
+      <text x="58" y="850" font-size="11.5" fill="#1F2937">Normal flow</text>
+      <line x1="146" y1="846" x2="180" y2="846" stroke="#B45309" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arrEx)"/>
+      <text x="188" y="850" font-size="11.5" fill="#B45309" font-weight="600">⚠ Exception: the user does something unexpected</text>
+</svg>

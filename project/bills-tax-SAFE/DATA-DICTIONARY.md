@@ -27,6 +27,7 @@ Live nodes are also cached in the browser's `localStorage` under the same key so
 | `stockMoves` | array | Every stock change (receive / use / count) | Yes |
 | `purchaseRequests` | array | Requests to buy stock, their approval and delivery | Yes |
 | `companyInfo` | object | Seller details printed on every document | Yes |
+| `purchaseLimits` | object | Purchase approval limits | Yes |
 | `users/{uid}` | object per user | Name, email and role of each account | Admin pages only |
 | `userPhotos/{uid}` | string per user | Profile photo | Own photo only; the Team page loads all |
 | `stockImages/{itemId}` | string per item | Picture of a stock item | Yes, except Sales |
@@ -41,12 +42,12 @@ Live nodes are also cached in the browser's `localStorage` under the same key so
 | `id` | string | Y | `DOC-2026-0913` | Primary key. `DOC-YYYY-NNNN`; documents converted from a PO use `QTYYYYMMDDNNN`. |
 | `date` | string (date) | Y | `2026-09-15` | Document date. Used by the date-range filter, grouping and archiving. |
 | `docType` | enum | Y | `tax-invoice` | `quotation` \| `bill` \| `invoice` \| `tax-invoice`. A quotation is a price offer: never counted as revenue and never owed. |
-| `customer` | string | Y | `บริษัท ศิริวัฒน์ก่อสร้าง จำกัด` | Customer name (copied, not a foreign key). Used by the customer filter. |
-| `customerEmail` | string | N | `contact@siriwat.co.th` | |
+| `customer` | string | Y | `บริษัท ตัวอย่างก่อสร้าง จำกัด` | Customer name (copied, not a foreign key). Used by the customer filter. |
+| `customerEmail` | string | N | `contact@construction.example.com` | |
 | `customerAddress` | string | N | | |
-| `taxId` | string | N | `0-1055-48012-34-5` | 13-digit Thai tax ID. Required in the form when `docType = tax-invoice`. |
+| `taxId` | string | N | `0-0000-00000-01-1` | 13-digit Thai tax ID. Required in the form when `docType = tax-invoice`. |
 | `items` | array of Item | Y | | At least 1 line; see 1a. |
-| `subtotal` | number | Y | `45000` | Σ qty × price. |
+| `subtotal` | number | Y | `45000` | Σ qty × price, rounded to 2 decimals (`docTotals()` in functions.js; jobs use the same rule). |
 | `vat` | boolean | N | `true` | Whether 7% VAT is charged. Older records may lack it. |
 | `tax` | number | Y | `3150` | `round2(subtotal × 0.07)` when `vat`, else 0. |
 | `total` | number | Y | `48150` | `subtotal + tax`. |
@@ -59,7 +60,8 @@ Live nodes are also cached in the browser's `localStorage` under the same key so
 | `rejectedBy` / `rejectedAt` | string | N | | Set on rejection. |
 | `rejectionReason` | string | N | `ราคาไม่ตรงกับใบเสนอราคา` | Required when rejecting. |
 | `redoAt` | string (timestamp) | N | | Sent back to Sales for revision. |
-| `resubmittedAt` | string (timestamp) | N | | Fixed and resubmitted. |
+| `resubmittedBy` / `resubmittedAt` | string | N | | Fixed and resubmitted with **Resubmit** (Sales, Manager or Admin): status `rejected` → `pending`. |
+| `previousRejection` | object | N | `{reason, rejectedBy, rejectedAt}` | Copy of the last rejection, kept when the document is resubmitted. |
 | `fromPO` | string | N | `PO20260915001` | Source purchase order when converted. Foreign key → `purchaseOrders.id`. |
 | `dueDate` | string (date) | N | `2026-10-13` | Invoices and tax invoices only (empty for a bill). Defaults to `date` + 30 days in the form; older records without it use the same rule. Must not be before `date`. |
 | `validUntil` | string (date) | N | `2026-12-12` | Quotations only. Defaults to `date` + 30 days; must not be before `date`. After it passes with no answer the quotation shows as expired (it can still be accepted). |
@@ -112,7 +114,7 @@ Rules: `amount + wht` must be > 0 and may not exceed the balance (no over-paymen
 | `subtotal`, `tax`, `total` | number | Y | | Same rules as documents. |
 | `notes` | string | N | | |
 | `status` | enum | Y | `open` | `open` → `in-progress` → `completed`. |
-| `linkedInvoiceId` | string \| null | N | `QT20261015015` | Set when converted. Foreign key → `quotations.id`. |
+| `linkedInvoiceId` | string \| null | N | `QT20261015015` | Set when converted. Foreign key → `quotations.id`. Cleared (and the job set back to `in-progress`) when that invoice is deleted; set again if it is restored. |
 | `fromQuotation` | string | N | `DOC-2026-1101` | Set when the job was opened by accepting a quotation (same items and totals). Foreign key → `quotations.id`. When converted, the invoice copies the quotation's tax ID, email, address and VAT setting. |
 | `createdBy` / `createdAt` | string | Y | | |
 
@@ -172,7 +174,7 @@ Rules: `amount + wht` must be > 0 and may not exceed the balance (no over-paymen
 | `qty` | number | Y | `0` | On hand, ≥ 0, 2 dp. Changed only by a stock move (or the opening balance when the item is created). |
 | `minQty` | number | Y | `3` | Safety stock (the reorder level; shown as "Safety stock" in the app), ≥ 0. **Low** when `qty ≤ minQty`; **Out** when `qty ≤ 0`. Low/out items raise the Stock badge, the Overview/Stock banner and the sign-in warning. |
 | `maxQty` | number \| null | N | `20` | Full level. A purchase request tops the item up to it; when empty, twice `minQty`. |
-| `supplier` | string | N | `บจก. ภูเก็ตเหล็กไทย` | Usual supplier; updated when goods are received. |
+| `supplier` | string | N | `บจก. ตัวอย่างเหล็กไทย` | Usual supplier; updated when goods are received. |
 | `unitCost` | number \| null | N | `520` | Last price paid per unit (THB); updated when goods are received. |
 | `updatedBy` / `updatedAt` | string | N | | Last change to the item or its quantity. |
 
@@ -199,7 +201,7 @@ Rules: `amount + wht` must be > 0 and may not exceed the balance (no over-paymen
 | `date` | string (date) | Y | `2026-11-07` | Request date. The technician monthly limit counts requests by this date. |
 | `itemId` / `itemName` / `unit` | string | Y | `STK-002` | Foreign key → `stockItems.id`, with the name and unit copied at request time. |
 | `qty` | number | Y | `4` | > 0. Suggested as `maxQty − qty` of the item. |
-| `supplier` | string | N | `ร้านเจริญการไฟฟ้า` | Cheapest in `materialPrices` for this item name, else the item's usual supplier. |
+| `supplier` | string | N | `ร้านตัวอย่างการไฟฟ้า` | Cheapest in `materialPrices` for this item name, else the item's usual supplier. |
 | `unitPrice` / `total` | number | Y | `2850` / `11400` | THB. `total = round2(qty × unitPrice)`. `0` = price not known yet: the requester may leave it empty (it is pre-filled when Supplier Prices or the item's last cost knows it); such a request goes to a Manager, who adds the price before approving. |
 | `pricedBy` / `pricedAt` | string | N | | Set when an approver added the price. If the priced total is above `managerMax`, `approvalLevel` becomes `owner` and the request stays `pending` for the Owner. |
 | `jobId` | string | N | `PO20261015001` | Optional job. Foreign key → `purchaseOrders.id`. |
@@ -219,7 +221,18 @@ Approval rules: nobody approves their own request except Admin (the owner); a Ma
 
 ## 7. `companyInfo` (single object, Admin-only write)
 
-`name`, `address`, `phone`, `email`, `taxId`, `website` (strings), plus `_seed` (number, a version marker for the default values) and `purchaseLimits` (object, THB: `autoApprove` default 3,000, `managerMax` default 30,000, `techMonthly` default 10,000; edited in Admin → Company).
+`name`, `address`, `phone`, `email`, `taxId`, `website` (strings), plus `_seed` (number, a version marker for the default values). An older `purchaseLimits` copy may still be here; it is read only when the `purchaseLimits` node below is missing.
+
+## 7a. `purchaseLimits` (single object)
+
+| Field | Type | Req | Example | Description |
+|---|---|---|---|---|
+| `autoApprove` | number | Y | `3000` | THB. Requests up to this total are approved automatically. Must be below `managerMax`. |
+| `techMonthly` | number | Y | `10000` | THB. A technician whose approved requests this month would go over this needs a Manager. `0` = always. |
+| `managerMax` | number | Y | `30000` | THB. A Manager approves up to this; above it the Owner (Admin). |
+| `updatedBy` / `updatedAt` | string | N | | Who last changed the limits, and when. |
+
+Changed on Purchase Requests → **Change limits**. Admin changes all three; a Manager changes `autoApprove` and `techMonthly` only. The database rules refuse a Manager's write that changes `managerMax`, and any extra field. Defaults when nothing is stored: 3,000 / 10,000 / 30,000.
 
 ## 8. `users/{uid}` (Admin / Manager write)
 
@@ -227,8 +240,12 @@ Approval rules: nobody approves their own request except Admin (the owner); a Ma
 |---|---|---|
 | `name` | string | Display name. |
 | `email` | string | Sign-in email (Firebase Authentication). |
-| `role` | enum | `admin` \| `manager` \| `sales` \| `technician`. Validated by the database rules. |
+| `role` | enum | `admin` (shown in the app as **Director**) \| `manager` \| `sales` \| `technician`. Validated by the database rules. **No role = no access**: the app signs the person out and the rules refuse every list. |
 | `createdAt` | string (timestamp) | |
+| `removedRole` | enum | Set by **Remove access** (Director only), which clears `role`: the role they had, put back by **Restore access**. |
+| `removedAt` / `removedBy` | string (timestamp) / string | When access was removed, and the Director's email. Cleared on restore. |
+
+Removing access does not delete the Firebase login; only the Firebase Console (Authentication → Users) can.
 
 ## 8a. Pictures: `userPhotos/{uid}` and `stockImages/{itemId}`
 
