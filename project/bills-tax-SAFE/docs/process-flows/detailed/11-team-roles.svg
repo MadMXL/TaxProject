@@ -5,10 +5,10 @@
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">Add a team member</text>
 <text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Team</tspan> <tspan font-weight="700">&amp;</tspan> <tspan font-weight="700">Roles</tspan> (ทีมงานและสิทธิ์)</text>
-<text x="16" y="74" font-size="12.5" fill="#5B6472">The Admin (or a Manager, for Sales and Technician only) creates a sign-in account with a role.</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">The Director (or a Manager, for Sales and Technician only) creates a sign-in account with a role.</text>
 <rect x="16" y="88" width="250" height="830" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
 <rect x="16" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
-<text x="141" y="118" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Admin or Manager</text>
+<text x="141" y="118" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Director or Manager</text>
 <rect x="266" y="88" width="250" height="830" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
 <rect x="266" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
 <text x="391" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>

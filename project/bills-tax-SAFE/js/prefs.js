@@ -20,13 +20,13 @@ Object.assign(LANG.en, {
   a11yMotion: 'Less movement', a11yMotionHint: 'Turns animations off',
   a11yReset: 'Reset to standard', a11yPreview: 'Preview', a11ySaved: 'Saved on this device for your account',
   photo: 'Photo', photoAdd: 'Add photo', photoChange: 'Change photo', photoRemove: 'Remove photo', myPhoto: 'Your photo',
-  photoHint: 'Your photo shows at the top of the app. Managers and Admins see it on the Team page.',
+  photoHint: 'Your photo shows at the top of the app. Managers and the Director see it on the Team page.',
   photoSaved: 'Photo saved', photoRemoved: 'Photo removed',
   imgAdd: 'Add picture', imgChange: 'Change picture', imgRemove: 'Remove', itemPicture: 'Picture',
   imgHint: 'Any photo works. It is resized to the same square size for every item.',
   imgBadType: 'Choose a photo (JPG, PNG or WebP).', imgTooBig: 'That file is larger than 12 MB. Choose a smaller photo.',
   imgUnreadable: 'This photo could not be read. Try another one.',
-  imgNotSaved: 'Picture not saved', imgNotSavedHint: 'No permission or no connection. If it keeps happening, ask the Admin to publish the database rules.',
+  imgNotSaved: 'Picture not saved', imgNotSavedHint: 'No permission or no connection. If it keeps happening, ask the Director to publish the database rules.',
   noPicture: 'No picture',
 });
 Object.assign(LANG.th, {
@@ -40,13 +40,13 @@ Object.assign(LANG.th, {
   a11yMotion: 'ลดการเคลื่อนไหว', a11yMotionHint: 'ปิดภาพเคลื่อนไหว',
   a11yReset: 'กลับเป็นค่ามาตรฐาน', a11yPreview: 'ตัวอย่าง', a11ySaved: 'บันทึกในเครื่องนี้สำหรับบัญชีของคุณ',
   photo: 'รูปภาพ', photoAdd: 'เพิ่มรูป', photoChange: 'เปลี่ยนรูป', photoRemove: 'ลบรูป', myPhoto: 'รูปของคุณ',
-  photoHint: 'รูปของคุณแสดงที่มุมขวาบนของระบบ ผู้จัดการและผู้ดูแลเห็นรูปในหน้าทีมงาน',
+  photoHint: 'รูปของคุณแสดงที่มุมขวาบนของระบบ ผู้จัดการและผู้อำนวยการเห็นรูปในหน้าทีมงาน',
   photoSaved: 'บันทึกรูปแล้ว', photoRemoved: 'ลบรูปแล้ว',
   imgAdd: 'เพิ่มรูป', imgChange: 'เปลี่ยนรูป', imgRemove: 'ลบรูป', itemPicture: 'รูปวัสดุ',
   imgHint: 'ใช้รูปใดก็ได้ ระบบปรับเป็นสี่เหลี่ยมจัตุรัสขนาดเท่ากันทุกรายการ',
   imgBadType: 'กรุณาเลือกไฟล์รูป (JPG, PNG หรือ WebP)', imgTooBig: 'ไฟล์ใหญ่เกิน 12 MB กรุณาเลือกรูปที่เล็กกว่า',
   imgUnreadable: 'อ่านรูปนี้ไม่ได้ กรุณาลองรูปอื่น',
-  imgNotSaved: 'บันทึกรูปไม่สำเร็จ', imgNotSavedHint: 'ไม่มีสิทธิ์หรือไม่มีอินเทอร์เน็ต หากเกิดซ้ำ ให้ผู้ดูแลเผยแพร่กฎฐานข้อมูล',
+  imgNotSaved: 'บันทึกรูปไม่สำเร็จ', imgNotSavedHint: 'ไม่มีสิทธิ์หรือไม่มีอินเทอร์เน็ต หากเกิดซ้ำ ให้ผู้อำนวยการเผยแพร่กฎฐานข้อมูล',
   noPicture: 'ไม่มีรูป',
 });
 Object.assign(IC, {

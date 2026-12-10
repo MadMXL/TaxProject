@@ -30,7 +30,7 @@ const DETAILED = [
   id: '01-document-approval', title: 'Document approval',
   tabs: ['New Document', 'Bills & Invoices'],
   summary: 'A document is written as a draft, submitted, and approved or rejected. A rejected document is fixed and sent again.',
-  lanes: [{ key: 'A', name: 'Sales', sub: 'also Manager, Admin' }, APP, { key: 'P', name: 'Approver', sub: 'Technician, Manager, Admin' }],
+  lanes: [{ key: 'A', name: 'Sales', sub: 'also Manager, Director' }, APP, { key: 'P', name: 'Approver', sub: 'Technician, Manager, Director' }],
   nodes: [
     ['s0', 'A', 0, 'start'],
     ['a1', 'A', 1, 'act', '**New Document**: choose the type, customer and items, then press **Save**'],
@@ -63,7 +63,7 @@ const DETAILED = [
   id: '02-quotation-answer', title: 'Quotation and the customer’s answer',
   tabs: ['New Document', 'Bills & Invoices', 'Jobs & Costs'],
   summary: 'An approved quotation is emailed to the customer. The customer answers by email only; staff record the answer. Accepting opens a job.',
-  lanes: [{ key: 'A', name: 'Sales', sub: 'also Manager, Admin' }, APP, { key: 'C', name: 'Customer', sub: 'by email only' }],
+  lanes: [{ key: 'A', name: 'Sales', sub: 'also Manager, Director' }, APP, { key: 'C', name: 'Customer', sub: 'by email only' }],
   nodes: [
     ['s0', 'A', 0, 'start'],
     ['a1', 'A', 1, 'link', 'Write a **Quotation** and get it approved (diagram 1)'],
@@ -91,7 +91,7 @@ const DETAILED = [
   id: '03-job-to-invoice', title: 'Job, costs and invoice',
   tabs: ['Jobs & Costs', 'Stock', 'Bills & Invoices'],
   summary: 'A job is started, its costs are recorded while the work is done, and the finished job becomes a draft invoice.',
-  lanes: [{ key: 'O', name: 'Office', sub: 'Sales, Manager, Admin' }, { key: 'T', name: 'Technician', sub: 'on site' }, APP],
+  lanes: [{ key: 'O', name: 'Office', sub: 'Sales, Manager, Director' }, { key: 'T', name: 'Technician', sub: 'on site' }, APP],
   nodes: [
     ['s0', 'O', 0, 'start'],
     ['a1', 'O', 1, 'act', 'A job opens on **Jobs & Costs**: from an accepted quotation, or **New job**'],
@@ -114,7 +114,7 @@ const DETAILED = [
   id: '04-payment', title: 'Payment of an invoice',
   tabs: ['Bills & Invoices', 'Overview'],
   summary: 'An approved invoice or tax invoice is owed until paid. Payments may include tax withheld by the customer.',
-  lanes: [{ key: 'C', name: 'Customer' }, { key: 'A', name: 'Sales', sub: 'also Manager, Admin' }, APP],
+  lanes: [{ key: 'C', name: 'Customer' }, { key: 'A', name: 'Sales', sub: 'also Manager, Director' }, APP],
   nodes: [
     ['s0', 'S', 0, 'start'],
     ['a1', 'S', 1, 'act', 'Invoice approved: due date = document date + 30 days; shown as **Unpaid**'],
@@ -126,7 +126,7 @@ const DETAILED = [
     ['a5', 'S', 7, 'act', 'Status → **Paid**'],
     ['e1', 'S', 8, 'end'],
     ['a6', 'A', 7, 'act', '**Part paid**. After the due date: **Overdue** filter, Overview card and a sign-in notice'],
-    ['n1', 'A', 9.2, 'note', 'Manager or Admin can **Void** a wrong payment with a reason; the balance comes back.'],
+    ['n1', 'A', 9.2, 'note', 'Manager or Director can **Void** a wrong payment with a reason; the balance comes back.'],
     ['n2', 'C', 9.2, 'note', 'A **bill** is a receipt: paid when issued, no due date.'],
   ],
   edges: [
@@ -143,7 +143,7 @@ const DETAILED = [
   tabs: ['Stock', 'Purchase Requests'],
   summary: 'Every change to stock is a movement. When an item reaches its safety stock the app warns and makes a purchase request by itself.',
   lw: 300,
-  lanes: [{ key: 'U', name: 'Staff', sub: 'Technician, Manager, Admin' }, APP],
+  lanes: [{ key: 'U', name: 'Staff', sub: 'Technician, Manager, Director' }, APP],
   nodes: [
     ['s0', 'U', 0, 'start'],
     ['a1', 'U', 1, 'act', '**Stock**: find the item; press **Receive**, **Use** or **Count**'],
@@ -158,7 +158,7 @@ const DETAILED = [
     ['a6', 'S', 8, 'act', 'Make a purchase request: top up to the full level, cheapest known supplier'],
     ['a7', 'S', 9, 'link', 'Continues on **Purchase Requests** (diagram 6)'],
     ['e3', 'S', 10, 'end'],
-    ['n1', 'U', 9.2, 'note', 'Sales does not see Stock. Only Manager and Admin add or edit items and their pictures.'],
+    ['n1', 'U', 9.2, 'note', 'Sales does not see Stock. Only Manager and Director add or edit items and their pictures.'],
   ],
   edges: [
     ['s0', 'a1'], ['a1', 'a2'], ['a2', 'd1', { exit: 'r' }],
@@ -175,12 +175,12 @@ const DETAILED = [
   tabs: ['Purchase Requests', 'Stock', 'Supplier Prices', 'Jobs & Costs'],
   summary: 'Who approves a request depends on its total. Receiving the goods updates stock, the job’s costs and the supplier prices.',
   lw: 240,
-  lanes: [{ key: 'R', name: 'Requester', sub: 'Technician, Manager, Admin' }, APP, { key: 'M', name: 'Manager' }, { key: 'O', name: 'Owner', sub: 'Admin' }],
+  lanes: [{ key: 'R', name: 'Requester', sub: 'Technician, Manager, Director' }, APP, { key: 'M', name: 'Manager' }, { key: 'O', name: 'Director' }],
   nodes: [
     ['s0', 'R', 0, 'start'],
     ['a1', 'R', 1, 'act', '**Purchase Requests**: new request with item, quantity, supplier, price'],
     ['n0', 'R', 3.2, 'note', 'The app also makes a request by itself when stock reaches safety stock (diagram 5).'],
-    ['n2', 'M', 1.3, 'note', 'No price given: a Manager adds it first; above the Manager limit it then goes to the Owner.'],
+    ['n2', 'M', 1.3, 'note', 'No price given: a Manager adds it first; above the Manager limit it then goes to the Director.'],
     ['d2', 'S', 2, 'dec', 'Total ≤ auto-approve limit? (technician: monthly limit too)', { w: 196 }],
     ['d3', 'S', 3.4, 'dec', 'Total ≤ Manager limit?'],
     ['m1', 'M', 3.4, 'act', 'Check the request (never their own)'],
@@ -190,7 +190,7 @@ const DETAILED = [
     ['od', 'O', 7, 'dec', 'Approve?', { w: 120 }],
     ['eo', 'O', 7, 'end', '', { dx: 102 }],
     ['ok', 'S', 8, 'act', 'Status → **Approved**'],
-    ['ord', 'M', 9, 'act', 'Mark **Ordered** from the supplier (Manager, Admin)'],
+    ['ord', 'M', 9, 'act', 'Mark **Ordered** from the supplier (Manager, Director)'],
     ['rc', 'R', 10, 'act', 'Goods arrive: press **Receive**; enter quantity and price'],
     ['sr', 'S', 11, 'act', 'Add to **Stock**; add the cost to the job; save the price in **Supplier Prices**'],
     ['e1', 'S', 12, 'end'],
@@ -214,16 +214,16 @@ const DETAILED = [
 {
   id: '07-change-limits', title: 'Change the purchase limits',
   tabs: ['Purchase Requests'],
-  summary: 'The Admin changes all three limits. A Manager changes the two for the roles below them, never their own.',
-  lanes: [{ key: 'U', name: 'Admin or Manager' }, APP, { key: 'D', name: 'Database rules', sub: 'Firebase' }],
+  summary: 'The Director changes all three limits. A Manager changes the two for the roles below them, never their own.',
+  lanes: [{ key: 'U', name: 'Director or Manager' }, APP, { key: 'D', name: 'Database rules', sub: 'Firebase' }],
   nodes: [
     ['s0', 'U', 0, 'start'],
     ['a1', 'U', 1, 'act', '**Purchase Requests**: press **Change limits**'],
-    ['a2', 'S', 2, 'act', 'Open the form. Admin: all three limits. Manager: the **Manager limit** is locked'],
+    ['a2', 'S', 2, 'act', 'Open the form. Director: all three limits. Manager: the **Manager limit** is locked'],
     ['a3', 'U', 3, 'act', 'Type the new limits; press **Save**'],
     ['d1', 'S', 4, 'dec', 'Numbers ≥ 0 and auto-approve below the Manager limit?'],
     ['a4', 'S', 5, 'act', 'If a Manager: keep the stored Manager limit'],
-    ['d2', 'D', 6, 'dec', 'Admin, or a Manager who kept the Manager limit?', { w: 190 }],
+    ['d2', 'D', 6, 'dec', 'Director, or a Manager who kept the Manager limit?', { w: 190 }],
     ['a5', 'S', 7, 'act', 'Show “permission denied”; nothing changes'],
     ['e1', 'S', 8, 'end'],
     ['a6', 'D', 8, 'act', 'Save **purchaseLimits** with who changed them and when'],
@@ -242,9 +242,9 @@ const DETAILED = [
 {
   id: '08-monthly-report', title: 'Monthly report',
   tabs: ['Monthly Report', 'Overview'],
-  summary: 'The owner reads one month’s revenue and can email it or save it as a PDF.',
+  summary: 'The Director reads one month’s revenue and can email it or save it as a PDF.',
   lw: 300,
-  lanes: [{ key: 'M', name: 'Manager or Admin' }, APP],
+  lanes: [{ key: 'M', name: 'Manager or Director' }, APP],
   nodes: [
     ['s0', 'M', 0, 'start'],
     ['a1', 'M', 1, 'act', 'Open **Monthly Report** (early in a month, a notice says last month is ready)'],
@@ -267,8 +267,8 @@ const DETAILED = [
 {
   id: '09-delete-restore', title: 'Delete and restore (Archive)',
   tabs: ['Archive', 'Bills & Invoices', 'Customers & Products', 'Jobs & Costs', 'Stock'],
-  summary: 'Nothing is erased. A deleted record moves to the Archive and can be put back by Undo or by the Admin.',
-  lanes: [{ key: 'U', name: 'User', sub: 'Sales, Manager, Admin' }, APP, { key: 'A', name: 'Admin' }],
+  summary: 'Nothing is erased. A deleted record moves to the Archive and can be put back by Undo or by the Director.',
+  lanes: [{ key: 'U', name: 'User', sub: 'Sales, Manager, Director' }, APP, { key: 'A', name: 'Director' }],
   nodes: [
     ['s0', 'U', 0, 'start'],
     ['a1', 'U', 1, 'act', 'Press **Delete** on a document, customer, product, job, cost, price or stock item'],
@@ -281,7 +281,7 @@ const DETAILED = [
     ['e2', 'A', 7, 'end', '', { dx: 104 }],
     ['a5', 'S', 8, 'act', 'Put the record back in its list'],
     ['e3', 'S', 9, 'end'],
-    ['n1', 'U', 8.2, 'note', 'The Admin can also archive old records in one step. Nothing is ever erased.'],
+    ['n1', 'U', 8.2, 'note', 'The Director can also archive old records in one step. Nothing is ever erased.'],
   ],
   edges: [
     ['s0', 'a1'], ['a1', 'a2', { exit: 'r' }], ['a2', 'd1'],
@@ -303,7 +303,7 @@ const DETAILED = [
     ['d1', 'F', 3, 'dec', 'Correct?'],
     ['a3', 'S', 3, 'act', 'Show the error'],
     ['a4', 'F', 4, 'act', 'Read the role from **users/{uid}/role**'],
-    ['a5', 'S', 5, 'act', 'Open the role’s home page: Admin, Manager → **Overview**; Sales, Technician → **Bills & Invoices**'],
+    ['a5', 'S', 5, 'act', 'Open the role’s home page: Director, Manager → **Overview**; Sales, Technician → **Bills & Invoices**'],
     ['a6', 'U', 6, 'act', 'Start with **Waiting for you**: the items that need this person'],
     ['e1', 'U', 7, 'end'],
   ],
@@ -317,8 +317,8 @@ const DETAILED = [
 {
   id: '11-team-roles', title: 'Add a team member',
   tabs: ['Team & Roles'],
-  summary: 'The Admin (or a Manager, for Sales and Technician only) creates a sign-in account with a role.',
-  lanes: [{ key: 'A', name: 'Admin or Manager' }, APP, { key: 'F', name: 'Firebase', sub: 'Auth and Database' }],
+  summary: 'The Director (or a Manager, for Sales and Technician only) creates a sign-in account with a role.',
+  lanes: [{ key: 'A', name: 'Director or Manager' }, APP, { key: 'F', name: 'Firebase', sub: 'Auth and Database' }],
   nodes: [
     ['s0', 'A', 0, 'start'],
     ['a1', 'A', 1, 'act', '**Team & Roles**: enter name, email, password and role'],
@@ -341,7 +341,7 @@ const DETAILED = [
   tabs: ['Customers & Products', 'New Document'],
   summary: 'Saved customers and products fill in a new document, so names, tax IDs and prices are typed once.',
   lw: 300,
-  lanes: [{ key: 'A', name: 'Sales', sub: 'also Manager, Admin' }, APP],
+  lanes: [{ key: 'A', name: 'Sales', sub: 'also Manager, Director' }, APP],
   nodes: [
     ['s0', 'A', 0, 'start'],
     ['a1', 'A', 1, 'act', '**Customers & Products**: **Add customer** (person or company) or **Add product**'],
@@ -362,7 +362,7 @@ const DETAILED = [
   tabs: ['Supplier Prices', 'Purchase Requests'],
   summary: 'Prices paid to each supplier are kept so the cheapest source is easy to find and is used for new requests.',
   lw: 300,
-  lanes: [{ key: 'M', name: 'Staff', sub: 'Technician, Manager, Admin' }, APP],
+  lanes: [{ key: 'M', name: 'Staff', sub: 'Technician, Manager, Director' }, APP],
   nodes: [
     ['s0', 'M', 0, 'start'],
     ['a1', 'M', 1, 'act', '**Supplier Prices**: add a price (material, supplier, price per unit)'],
@@ -504,13 +504,13 @@ const MAIN = [
 {
   id: '05-purchase-request', title: '5. Purchase request',
   tabs: ['Purchase Requests', 'Stock', 'Supplier Prices'],
-  summary: 'Who approves depends on the total (default limits shown; the Owner can change them). Received goods go into stock.',
+  summary: 'Who approves depends on the total (default limits shown; the Director can change them). Received goods go into stock.',
   lw: 200, rh: 62, gap: 30, fit: true,
-  lanes: [{ key: 'R', name: 'Technician' }, { key: 'S', name: 'SmartLedger' }, { key: 'M', name: 'Manager' }, { key: 'O', name: 'Owner' }],
+  lanes: [{ key: 'R', name: 'Technician' }, { key: 'S', name: 'SmartLedger' }, { key: 'M', name: 'Manager' }, { key: 'O', name: 'Director' }],
   nodes: [
     ['s0', 'R', 0, 'start'],
     ['a1', 'R', 1, 'act', 'Request items'],
-    ['n1', 'O', 1, 'note', 'Also sent up: no price → Manager adds it; technician over the monthly limit → Manager; Manager’s own request → Owner.', { ex: true, w: 186 }],
+    ['n1', 'O', 1, 'note', 'Also sent up: no price → Manager adds it; technician over the monthly limit → Manager; Manager’s own request → Director.', { ex: true, w: 186 }],
     ['d1', 'S', 2, 'dec', 'Total?', { w: 100 }],
     ['md', 'M', 2, 'dec', 'Approve?', { w: 104 }],
     ['em', 'M', 2, 'end', '', { dx: 82 }],
@@ -541,9 +541,9 @@ const MAIN = [
 {
   id: '06-monthly-report', title: '6. Monthly report',
   tabs: ['Monthly Report'],
-  summary: 'The owner sees one month’s sales and can email the summary or save it as a PDF. Quotations are never counted.',
+  summary: 'The Director sees one month’s sales and can email the summary or save it as a PDF. Quotations are never counted.',
   lw: 250, rh: 62, gap: 30, fit: true,
-  lanes: [{ key: 'M', name: 'Owner / Manager' }, { key: 'S', name: 'SmartLedger' }],
+  lanes: [{ key: 'M', name: 'Director / Manager' }, { key: 'S', name: 'SmartLedger' }],
   nodes: [
     ['s0', 'M', 0, 'start'],
     ['a1', 'M', 1, 'act', 'Open Monthly Report'],

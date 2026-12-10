@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1322">
+  <meta name="description" content="Baigamgab SmartLedger: quotations, jobs, tax invoices, stock and the monthly report for one Thai contractor, in Thai and English.">
+  <title>Baigamgab SmartLedger</title>
+  <script>
+    // Already signed in → straight into the app. A QR link (?doc=) → sign in, then open that document.
+    (function () {
+      try {
+        var doc = new URLSearchParams(location.search).get('doc');
+        if (sessionStorage.getItem('userRole') && sessionStorage.getItem('userEmail')) { location.replace('index.html' + (doc ? '?doc=' + encodeURIComponent(doc) : '')); return; }
+        if (doc) location.replace('login.html?doc=' + encodeURIComponent(doc));
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/welcome.css">
+  <script src="js/a11y.js"></script>
+  <script src="js/brand.js"></script>
+</head>
+<body class="welcome">
+<a class="w-skip" href="#main" data-t="skip">Skip to content</a>
+
+<header class="w-top">
+  <a class="w-brand" href="welcome.html" aria-label="Baigamgab SmartLedger">
+    <span class="w-mark" data-brand></span>
+    <span><b>Baigamgab</b> <span class="w-brand-sub">SmartLedger</span></span>
+  </a>
+  <nav class="w-nav" aria-label="Page">
+    <a href="#how" data-t="navHow">How a job runs</a>
+    <a href="#roles" data-t="navRoles">Who does what</a>
+    <a href="#details" data-t="navDetails">Details</a>
+  </nav>
+  <div class="w-top-end">
+    <div class="w-lang" role="group" aria-label="Language / ภาษา">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="th" aria-pressed="false" lang="th">ไทย</button>
+    </div>
+    <a class="w-btn w-btn-light w-btn-sm" href="login.html" data-t="signIn">Sign in</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="w-hero" aria-labelledby="heroTitle">
+    <div class="w-hero-copy">
+      <h1 id="heroTitle"><span data-t="h1a">From quotation to tax invoice,</span> <span data-t="h1b">in one shared ledger</span></h1>
+      <p class="w-lede" data-t="lede">Sales drafts the document, a technician or manager approves it, and a Thai tax invoice with a QR code goes out. Jobs, stock and the month's revenue live in the same place, in Thai and English.</p>
+      <div class="w-ctas">
+        <a class="w-btn w-btn-light" href="login.html" data-t="signIn">Sign in</a>
+        <a class="w-btn w-btn-ghost" href="#how"><span data-t="seeHow">See how a job runs</span> <i data-ic="arrowD"></i></a>
+      </div>
+    </div>
+
+    <!-- The product at work: one tax invoice being approved (sample data). -->
+    <figure class="w-stage">
+      <svg class="w-seal-ring" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+        <defs><path id="ringPath" d="M500 500m-428 0a428 428 0 1 1 856 0a428 428 0 1 1 -856 0"/></defs>
+        <circle cx="500" cy="500" r="470" fill="none" stroke-width="3"/>
+        <circle cx="500" cy="500" r="388" fill="none" stroke-width="1.5"/>
+        <text><textPath href="#ringPath" textLength="2680">BAIGAMGAB · SMARTLEDGER · ใบกำกับภาษี · APPROVED · อนุมัติแล้ว · BAIGAMGAB · SMARTLEDGER · ใบกำกับภาษี · APPROVED · อนุมัติแล้ว ·</textPath></text>
+      </svg>
+      <div class="win" id="win" data-state="approved">
+        <aside class="win-side" aria-hidden="true">
+          <div class="win-brand"><span class="w-mark w-mark-sm" data-brand></span><b>SmartLedger</b></div>
+          <span class="win-nav"><i data-ic="dashboard"></i><span data-t="nOverview">Overview</span></span>
+          <span class="win-nav is-on"><i data-ic="bills"></i><span data-t="nBills">Bills &amp; Invoices</span></span>
+          <span class="win-nav"><i data-ic="po"></i><span data-t="nJobs">Jobs &amp; Costs</span></span>
+          <span class="win-nav"><i data-ic="stock"></i><span data-t="nStock">Stock</span><em class="win-badge">1</em></span>
+          <span class="win-nav"><i data-ic="cart"></i><span data-t="nPr">Purchase Requests</span></span>
+          <span class="win-nav"><i data-ic="chart"></i><span data-t="nReport">Monthly Report</span></span>
+        </aside>
+
+        <div class="win-main">
+          <div class="win-head">
+            <div>
+              <h2 data-t="nBills">Bills &amp; Invoices</h2>
+              <p data-t="winSub">Manager · what is waiting for you comes first</p>
+            </div>
+          </div>
+
+          <div class="win-cols">
+            <article class="doc" aria-label="Sample tax invoice">
+              <header class="doc-head">
+                <div>
+                  <p class="doc-type"><span data-t="taxInvoice">Tax invoice</span> <span class="doc-type-alt" data-alt="taxInvoice">ใบกำกับภาษี</span></p>
+                  <p class="doc-id">DOC-2026-1204</p>
+                </div>
+                <span class="pill-w" id="docPill"><i data-ic="check"></i><span id="docPillText" data-t="stApproved">Approved</span></span>
+              </header>
+
+              <ol class="doc-trail" aria-label="Status">
+                <li data-step="draft" data-t="stDraft">Draft</li>
+                <li data-step="pending" data-t="stPending">Pending</li>
+                <li data-step="approved" data-t="stApproved">Approved</li>
+              </ol>
+
+              <div class="doc-parties">
+                <div><span data-t="from">From</span><b lang="th">บริษัท ภูธการช่าง จำกัด</b></div>
+                <div><span data-t="billTo">Bill to</span><b data-t="customer">Sample Customer Co., Ltd.</b></div>
+                <div class="doc-dates"><span data-t="date">Date</span><b>2026-12-04</b><span data-t="due">Due</span><b>2027-01-03</b></div>
+              </div>
+
+              <table class="doc-lines">
+                <thead><tr><th data-t="item">Item</th><th class="num c-qty" data-t="qty">Qty</th><th class="num c-price" data-t="price">Price</th><th class="num" data-t="amount">Amount</th></tr></thead>
+                <tbody>
+                  <tr><td data-t="l1">Electrical installation, warehouse B</td><td class="num c-qty" data-t="q1">1 job</td><td class="num c-price">48,000.00</td><td class="num">48,000.00</td></tr>
+                  <tr><td data-t="l2">Cable THW 2.5 mm²</td><td class="num c-qty" data-t="q2">12 rolls</td><td class="num c-price">1,250.00</td><td class="num">15,000.00</td></tr>
+                  <tr><td data-t="l3">Breaker panel, 12-way</td><td class="num c-qty" data-t="q3">2 sets</td><td class="num c-price">4,800.00</td><td class="num">9,600.00</td></tr>
+                </tbody>
+              </table>
+
+              <div class="doc-foot">
+                <div class="doc-qr" aria-hidden="true">
+                  <svg id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>
+                </div>
+                <div class="doc-stamp" aria-hidden="true">
+                  <svg viewBox="0 0 120 120">
+                    <defs><path id="stampPath" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1 -94 0"/></defs>
+                    <circle cx="60" cy="60" r="56" fill="none" stroke-width="3"/>
+                    <circle cx="60" cy="60" r="38" fill="none" stroke-width="1.6"/>
+                    <text><textPath href="#stampPath" textLength="290">APPROVED · อนุมัติแล้ว · 2026-12-04 ·</textPath></text>
+                    <g transform="translate(60 60) scale(1.05) translate(-32 -32)"><path d="M25.5 19.5h8a6.4 6.4 0 0 1 0 12.8h-8zM25.5 32.3h9a7.1 7.1 0 0 1 0 14.2h-9z" fill="none" stroke-width="4.2" stroke-linejoin="round"/></g>
+                  </svg>
+                </div>
+                <dl class="doc-total">
+                  <div><dt data-t="subtotal">Subtotal</dt><dd>72,600.00</dd></div>
+                  <div><dt data-t="vat">VAT 7%</dt><dd>5,082.00</dd></div>
+                  <div class="is-grand"><dt data-t="total">Total</dt><dd>฿77,682.00</dd></div>
+                </dl>
+              </div>
+
+              <div class="doc-actions" aria-hidden="true">
+                <span class="wb wb-danger" data-t="reject">Reject</span>
+                <span class="wb">PDF</span>
+                <span class="wb wb-primary" id="approveBtn"><i data-ic="check"></i><span data-t="approve">Approve</span></span>
+              </div>
+            </article>
+
+            <section class="todo" aria-label="Waiting for you">
+              <header class="todo-head"><b data-t="todoTitle">Waiting for you</b><span id="todoCount">2 to do</span></header>
+              <ul>
+                <li class="todo-row is-done" id="todoApprove">
+                  <i class="todo-ico" data-ic="check"></i>
+                  <div><b><span data-t="tApprove">Approve</span> DOC-2026-1204</b><span id="todoApproveMeta" data-t="tApprovedNow">Approved just now</span></div>
+                </li>
+                <li class="todo-row is-warn">
+                  <i class="todo-ico" data-ic="alert"></i>
+                  <div><b data-t="tLow">Low stock: Cable THW 2.5 mm²</b><span data-t="tLowMeta">4 rolls left · minimum 10</span></div>
+                </li>
+                <li class="todo-row is-late">
+                  <i class="todo-ico" data-ic="clock"></i>
+                  <div><b><span data-t="tOverdue">Overdue:</span> DOC-2026-1118</b><span data-t="tOverdueMeta">12 days late · ฿18,190.00</span></div>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+      <figcaption class="w-caption">
+        <span data-t="caption">Sample data. A manager approves a tax invoice; the stamp and QR code go on the PDF.</span>
+        <button type="button" class="w-replay" id="replay"><i data-ic="replay"></i><span data-t="replay">Play again</span></button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="w-sec" id="how" aria-labelledby="howTitle">
+    <div class="w-sec-head">
+      <h2 id="howTitle" data-t="howH">How a job runs</h2>
+      <p data-t="howSub">Four steps, one record. Each step starts from the one before, so nothing is typed twice.</p>
+    </div>
+    <ol class="w-flow">
+      <li>
+        <span class="w-flow-dot" aria-hidden="true"></span>
+        <h3><span data-t="s1">Quotation</span> <small data-alt="s1">ใบเสนอราคา</small></h3>
+        <p data-t="s1p">Approved like any document and valid for 30 days. The customer accepts it, or declines with a reason.</p>
+      </li>
+      <li>
+        <span class="w-flow-dot" aria-hidden="true"></span>
+        <h3><span data-t="s2">Job</span> <small data-alt="s2">งาน</small></h3>
+        <p data-t="s2p">Opens with the quotation's items. Costs and materials are recorded against it, so the profit is known before VAT.</p>
+      </li>
+      <li>
+        <span class="w-flow-dot" aria-hidden="true"></span>
+        <h3><span data-t="s3">Tax invoice</span> <small data-alt="s3">ใบกำกับภาษี</small></h3>
+        <p data-t="s3p">A finished job becomes an invoice or tax invoice: 7% VAT, approved, then a PDF with a QR code that opens it again.</p>
+      </li>
+      <li>
+        <span class="w-flow-dot" aria-hidden="true"></span>
+        <h3><span data-t="s4">Payment</span> <small data-alt="s4">รับชำระเงิน</small></h3>
+        <p data-t="s4p">Due in 30 days. A payment can carry 3% withholding tax, and anything late is marked overdue.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="w-sec" id="roles" aria-labelledby="rolesTitle">
+    <div class="w-sec-head">
+      <h2 id="rolesTitle" data-t="rolesH">Each person sees their own work</h2>
+      <p data-t="rolesSub">After signing in, the first thing on the page is what is waiting for you, most urgent first.</p>
+    </div>
+    <table class="w-roles">
+      <thead><tr><th scope="col" data-t="colRole">Role</th><th scope="col" data-t="colWhere">Works</th><th scope="col" data-t="colWait">What waits for them</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span data-t="rSales">Sales</span><small data-alt="rSales">ฝ่ายขาย</small></th><td data-t="rSalesW">At a desk</td><td data-t="rSalesD">Writes quotations, bills, invoices and tax invoices, fixes the ones sent back, and records payments.</td></tr>
+        <tr><th scope="row"><span data-t="rTech">Technician</span><small data-alt="rTech">ช่าง</small></th><td data-t="rTechW">On site, on a phone</td><td data-t="rTechD">Checks and approves documents, records job costs, and takes materials out of stock or puts them back.</td></tr>
+        <tr><th scope="row"><span data-t="rMgr">Manager</span><small data-alt="rMgr">ผู้จัดการ</small></th><td data-t="rMgrW">Office and phone</td><td data-t="rMgrD">Approves documents and purchase requests, watches revenue and low stock, and adds staff accounts.</td></tr>
+        <tr><th scope="row"><span data-t="rAdmin">Director</span><small data-alt="rAdmin">ผู้อำนวยการ</small></th><td data-t="rAdminW">Anywhere</td><td data-t="rAdminD">Everything a manager does, plus company and tax details, purchase limits, the activity log and the archive.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="w-sec" id="details" aria-labelledby="detTitle">
+    <div class="w-sec-head">
+      <h2 id="detTitle" data-t="detH">Made for this office</h2>
+    </div>
+    <dl class="w-facts">
+      <div><dt data-t="d1">Thai and English, equal</dt><dd data-t="d1p">Every label is in both languages and you can switch at any time. Thai PDFs use the Sarabun font.</dd></div>
+      <div><dt data-t="d2">Works on a phone</dt><dd data-t="d2p">Install it on the home screen. On a small screen every table turns into cards with large buttons.</dd></div>
+      <div><dt data-t="d3">Warns before it hurts</dt><dd data-t="d3p">Low stock, overdue payments and rejected documents appear for the person who has to act on them.</dd></div>
+      <div><dt data-t="d4">Nothing is lost</dt><dd data-t="d4p">A delete can be undone, and the Director can restore anything from the archive.</dd></div>
+      <div><dt data-t="d5">Money is exact</dt><dd data-t="d5p">7% VAT and withholding tax are rounded the same way everywhere, and the PDF matches the screen.</dd></div>
+      <div><dt data-t="d6">Easy to read</dt><dd data-t="d6p">Larger text, colour-blind safe colours and a symbol on every status, kept for each person.</dd></div>
+    </dl>
+  </section>
+
+  <section class="w-close" aria-labelledby="closeTitle">
+    <div>
+      <h2 id="closeTitle" data-t="closeH">Staff: sign in with the account the Director made for you.</h2>
+      <p data-t="closeNote">No account yet? Ask the Director to add you.</p>
+    </div>
+    <a class="w-btn w-btn-light" href="login.html" data-t="signIn">Sign in</a>
+  </section>
+</main>
+
+<footer class="w-foot">
+  <span class="w-mark w-mark-sm" data-brand></span>
+  <span><b>Baigamgab SmartLedger</b> · <span lang="th">บริษัท ภูธการช่าง จำกัด</span>, <span data-t="phuket">Phuket</span></span>
+  <span class="w-foot-note" data-t="footNote">A PSU student project. Names and figures on this page are samples.</span>
+</footer>
+
+<script>
+(function () {
+  // ── Words, in both languages ─────────────────────────────────
+  const T = {
+    en: {
+      skip: 'Skip to content', navHow: 'How a job runs', navRoles: 'Who does what', navDetails: 'Details', signIn: 'Sign in',
+      h1a: 'From quotation to tax invoice,', h1b: 'in one shared ledger',
+      lede: "Sales drafts the document, a technician or manager approves it, and a Thai tax invoice with a QR code goes out. Jobs, stock and the month's revenue live in the same place, in Thai and English.",
+      seeHow: 'See how a job runs',
+      nOverview: 'Overview', nBills: 'Bills & Invoices', nJobs: 'Jobs & Costs', nStock: 'Stock', nPr: 'Purchase Requests', nReport: 'Monthly Report',
+      winSub: 'Manager · what is waiting for you comes first',
+      taxInvoice: 'Tax invoice', stDraft: 'Draft', stPending: 'Pending', stApproved: 'Approved',
+      from: 'From', billTo: 'Bill to', customer: 'Sample Customer Co., Ltd.', date: 'Date', due: 'Due',
+      item: 'Item', qty: 'Qty', price: 'Price', amount: 'Amount',
+      l1: 'Electrical installation, warehouse B', l2: 'Cable THW 2.5 mm²', l3: 'Breaker panel, 12-way',
+      q1: '1 job', q2: '12 rolls', q3: '2 sets',
+      subtotal: 'Subtotal', vat: 'VAT 7%', total: 'Total', reject: 'Reject', approve: 'Approve',
+      todoTitle: 'Waiting for you', todoCount: '{n} to do',
+      tApprove: 'Approve', tApproveMeta: '฿77,682.00 · Sample Customer', tApprovedNow: 'Approved just now',
+      tLow: 'Low stock: Cable THW 2.5 mm²', tLowMeta: '4 rolls left · minimum 10',
+      tOverdue: 'Overdue:', tOverdueMeta: '12 days late · ฿18,190.00',
+      caption: 'Sample data. A manager approves a tax invoice; the stamp and QR code go on the PDF.', replay: 'Play again',
+      howH: 'How a job runs', howSub: 'Four steps, one record. Each step starts from the one before, so nothing is typed twice.',
+      s1: 'Quotation', s1p: 'Approved like any document and valid for 30 days. The customer accepts it, or declines with a reason.',
+      s2: 'Job', s2p: "Opens with the quotation's items. Costs and materials are recorded against it, so the profit is known before VAT.",
+      s3: 'Tax invoice', s3p: 'A finished job becomes an invoice or tax invoice: 7% VAT, approved, then a PDF with a QR code that opens it again.',
+      s4: 'Payment', s4p: 'Due in 30 days. A payment can carry 3% withholding tax, and anything late is marked overdue.',
+      rolesH: 'Each person sees their own work', rolesSub: 'After signing in, the first thing on the page is what is waiting for you, most urgent first.',
+      colRole: 'Role', colWhere: 'Works', colWait: 'What waits for them',
+      rSales: 'Sales', rSalesW: 'At a desk', rSalesD: 'Writes quotations, bills, invoices and tax invoices, fixes the ones sent back, and records payments.',
+      rTech: 'Technician', rTechW: 'On site, on a phone', rTechD: 'Checks and approves documents, records job costs, and takes materials out of stock or puts them back.',
+      rMgr: 'Manager', rMgrW: 'Office and phone', rMgrD: 'Approves documents and purchase requests, watches revenue and low stock, and adds staff accounts.',
+      rAdmin: 'Director', rAdminW: 'Anywhere', rAdminD: 'Everything a manager does, plus company and tax details, purchase limits, the activity log and the archive.',
+      detH: 'Made for this office',
+      d1: 'Thai and English, equal', d1p: 'Every label is in both languages and you can switch at any time. Thai PDFs use the Sarabun font.',
+      d2: 'Works on a phone', d2p: 'Install it on the home screen. On a small screen every table turns into cards with large buttons.',
+      d3: 'Warns before it hurts', d3p: 'Low stock, overdue payments and rejected documents appear for the person who has to act on them.',
+      d4: 'Nothing is lost', d4p: 'A delete can be undone, and the Director can restore anything from the archive.',
+      d5: 'Money is exact', d5p: '7% VAT and withholding tax are rounded the same way everywhere, and the PDF matches the screen.',
+      d6: 'Easy to read', d6p: 'Larger text, colour-blind safe colours and a symbol on every status, kept for each person.',
+      closeH: 'Staff: sign in with the account the Director made for you.', closeNote: 'No account yet? Ask the Director to add you.',
+      phuket: 'Phuket', footNote: 'A PSU student project. Names and figures on this page are samples.',
+    },
+    th: {
+      skip: 'ข้ามไปที่เนื้อหา', navHow: 'ขั้นตอนการทำงาน', navRoles: 'ใครทำอะไร', navDetails: 'รายละเอียด', signIn: 'เข้าสู่ระบบ',
+      h1a: 'จากใบเสนอราคาถึงใบกำกับภาษี', h1b: 'ในสมุดบัญชีเล่มเดียว',
+      lede: 'ฝ่ายขายร่างเอกสาร ช่างหรือผู้จัดการอนุมัติ แล้วออกใบกำกับภาษีพร้อม QR code งาน สต็อก และรายได้ประจำเดือนอยู่ในที่เดียวกัน ใช้ได้ทั้งภาษาไทยและอังกฤษ',
+      seeHow: 'ดูขั้นตอนการทำงาน',
+      nOverview: 'ภาพรวม', nBills: 'บิลและใบแจ้งหนี้', nJobs: 'งานและต้นทุน', nStock: 'สต็อกวัสดุ', nPr: 'ขอซื้อวัสดุ', nReport: 'รายงานรายเดือน',
+      winSub: 'ผู้จัดการ · งานที่รอคุณแสดงก่อนเสมอ',
+      taxInvoice: 'ใบกำกับภาษี', stDraft: 'ร่าง', stPending: 'รออนุมัติ', stApproved: 'อนุมัติแล้ว',
+      from: 'ผู้ออก', billTo: 'ลูกค้า', customer: 'บริษัท ลูกค้าตัวอย่าง จำกัด', date: 'วันที่', due: 'ครบกำหนด',
+      item: 'รายการ', qty: 'จำนวน', price: 'ราคา', amount: 'จำนวนเงิน',
+      l1: 'ติดตั้งระบบไฟฟ้า โกดัง B', l2: 'สายไฟ THW 2.5 ตร.มม.', l3: 'ตู้เบรกเกอร์ 12 ช่อง',
+      q1: '1 งาน', q2: '12 ม้วน', q3: '2 ชุด',
+      subtotal: 'รวมเป็นเงิน', vat: 'ภาษีมูลค่าเพิ่ม 7%', total: 'ยอดรวมทั้งสิ้น', reject: 'ปฏิเสธ', approve: 'อนุมัติ',
+      todoTitle: 'งานที่รอคุณ', todoCount: '{n} รายการ',
+      tApprove: 'อนุมัติ', tApproveMeta: '฿77,682.00 · ลูกค้าตัวอย่าง', tApprovedNow: 'อนุมัติเมื่อสักครู่',
+      tLow: 'สต็อกต่ำ: สายไฟ THW 2.5 ตร.มม.', tLowMeta: 'เหลือ 4 ม้วน · ขั้นต่ำ 10',
+      tOverdue: 'เกินกำหนด:', tOverdueMeta: 'เกิน 12 วัน · ฿18,190.00',
+      caption: 'ข้อมูลตัวอย่าง ผู้จัดการอนุมัติใบกำกับภาษี แล้วตราประทับและ QR code จะอยู่บน PDF', replay: 'เล่นอีกครั้ง',
+      howH: 'งานหนึ่งงานเดินอย่างไร', howSub: 'สี่ขั้นตอนในเรื่องเดียว แต่ละขั้นต่อจากขั้นก่อน จึงไม่ต้องพิมพ์ซ้ำ',
+      s1: 'ใบเสนอราคา', s1p: 'อนุมัติเหมือนเอกสารอื่น ใช้ได้ 30 วัน ลูกค้าตอบรับ หรือปฏิเสธพร้อมเหตุผล',
+      s2: 'งาน', s2p: 'เปิดพร้อมรายการจากใบเสนอราคา บันทึกต้นทุนและวัสดุไว้กับงาน จึงรู้กำไรก่อน VAT',
+      s3: 'ใบกำกับภาษี', s3p: 'งานที่เสร็จแล้วออกเป็นใบแจ้งหนี้หรือใบกำกับภาษี คิด VAT 7% อนุมัติ แล้วได้ PDF พร้อม QR code ที่เปิดเอกสารกลับมาได้',
+      s4: 'รับชำระเงิน', s4p: 'ครบกำหนดใน 30 วัน บันทึกการรับเงินพร้อมภาษีหัก ณ ที่จ่าย 3% ได้ และรายการที่เลยกำหนดจะขึ้นว่าเกินกำหนด',
+      rolesH: 'แต่ละคนเห็นงานของตัวเอง', rolesSub: 'เข้าสู่ระบบแล้ว สิ่งแรกที่เห็นคืองานที่รอคุณ เรียงจากเรื่องด่วนที่สุด',
+      colRole: 'บทบาท', colWhere: 'ทำงานที่', colWait: 'งานที่รอ',
+      rSales: 'ฝ่ายขาย', rSalesW: 'ที่โต๊ะทำงาน', rSalesD: 'ออกใบเสนอราคา ใบเสร็จ ใบแจ้งหนี้ และใบกำกับภาษี แก้เอกสารที่ถูกส่งกลับ และบันทึกการรับเงิน',
+      rTech: 'ช่าง', rTechW: 'หน้างาน ผ่านโทรศัพท์', rTechD: 'ตรวจและอนุมัติเอกสาร บันทึกต้นทุนงาน และเบิกวัสดุออกจากสต็อกหรือคืนเข้า',
+      rMgr: 'ผู้จัดการ', rMgrW: 'สำนักงานและโทรศัพท์', rMgrD: 'อนุมัติเอกสารและคำขอซื้อ ดูรายได้และสต็อกที่ใกล้หมด และเพิ่มบัญชีพนักงาน',
+      rAdmin: 'ผู้อำนวยการ', rAdminW: 'ได้ทุกที่', rAdminD: 'ทำได้ทุกอย่างที่ผู้จัดการทำ รวมถึงข้อมูลบริษัทและภาษี วงเงินการซื้อ บันทึกการใช้งาน และคลังข้อมูลเก่า',
+      detH: 'ทำมาเพื่อสำนักงานนี้',
+      d1: 'ไทยและอังกฤษเท่ากัน', d1p: 'ทุกข้อความมีทั้งสองภาษา สลับได้ทุกเมื่อ และ PDF ภาษาไทยใช้ฟอนต์ Sarabun',
+      d2: 'ใช้บนโทรศัพท์ได้', d2p: 'ติดตั้งไว้ที่หน้าจอหลักได้ บนจอเล็กทุกตารางจะเปลี่ยนเป็นการ์ดพร้อมปุ่มขนาดใหญ่',
+      d3: 'เตือนก่อนเกิดปัญหา', d3p: 'สต็อกใกล้หมด ยอดค้างชำระเกินกำหนด และเอกสารที่ถูกปฏิเสธ จะแสดงให้คนที่ต้องจัดการเห็น',
+      d4: 'ข้อมูลไม่หาย', d4p: 'การลบกดย้อนกลับได้ และผู้อำนวยการกู้คืนทุกอย่างจากคลังข้อมูลเก่าได้',
+      d5: 'ตัวเลขถูกต้อง', d5p: 'VAT 7% และภาษีหัก ณ ที่จ่ายปัดเศษแบบเดียวกันทุกที่ และ PDF ตรงกับหน้าจอ',
+      d6: 'อ่านง่าย', d6p: 'ขยายตัวอักษร ใช้สีสำหรับผู้ที่ตาบอดสี และมีสัญลักษณ์บนทุกสถานะ ตั้งค่าแยกตามผู้ใช้',
+      closeH: 'พนักงาน: เข้าสู่ระบบด้วยบัญชีที่ผู้อำนวยการสร้างให้', closeNote: 'ยังไม่มีบัญชี? ขอให้ผู้อำนวยการ เพิ่มให้',
+      phuket: 'ภูเก็ต', footNote: 'โครงงานนักศึกษา ม.อ. ชื่อและตัวเลขในหน้านี้เป็นข้อมูลตัวอย่าง',
+    },
+  };
+
+  // ── Icons (same strokes as the app's IC set) ──────────────────
+  const IC = {
+    dashboard: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+    bills: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    po: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/>',
+    stock: '<path d="M4 20V9l8-5 8 5v11"/><path d="M8 20v-6h8v6M8 17h8"/>',
+    cart: '<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+    chart: '<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+    check: '<path d="M5 13l4 4L19 7"/>',
+    alert: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.3v.2"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    arrowD: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    replay: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',
+    dot: '<circle cx="12" cy="12" r="4"/>',
+  };
+  const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
+  document.querySelectorAll('[data-ic]').forEach(el => { el.innerHTML = svg(IC[el.dataset.ic] || ''); });
+  document.querySelectorAll('[data-brand]').forEach(el => { el.innerHTML = brandSvg(); });
+
+  // ── A QR-style code for the sample invoice (decoration, not a real link) ──
+  (function drawQr() {
+    const n = 29, cells = [];
+    const finder = (x, y) => { for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) {
+      const edge = i === 0 || i === 6 || j === 0 || j === 6, core = i >= 2 && i <= 4 && j >= 2 && j <= 4;
+      if (edge || core) cells.push([x + i, y + j]);
+    } };
+    finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+    let s = 1204;
+    const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
+      const inFinder = (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+      if (!inFinder && rnd() > .52) cells.push([x, y]);
+    }
+    document.getElementById('qr').innerHTML = cells.map(([x, y]) => `<rect x="${x}" y="${y}" width="1" height="1"/>`).join('');
+  })();
+
+  // ── Language ─────────────────────────────────────────────────
+  let lang = 'en';
+  try { lang = localStorage.getItem('appLang') === 'th' ? 'th' : 'en'; } catch (e) {}
+  const t = (k, l = lang) => (T[l] && T[l][k]) || T.en[k] || k;
+
+  function applyLang(l) {
+    lang = l;
+    const other = l === 'th' ? 'en' : 'th';
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('[data-alt]').forEach(el => { el.textContent = t(el.dataset.alt, other); el.lang = other; });
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    document.title = l === 'th' ? 'Baigamgab SmartLedger · สมุดบัญชีและใบกำกับภาษี' : 'Baigamgab SmartLedger · Billing and tax invoices';
+    paint(win.dataset.state);
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+    try { localStorage.setItem('appLang', b.dataset.lang); } catch (e) {}
+    applyLang(b.dataset.lang);
+  }));
+
+  // ── The stamp: Draft → Pending → Approved ────────────────────
+  const win = document.getElementById('win');
+  const pillText = document.getElementById('docPillText');
+  const count = document.getElementById('todoCount');
+  const approveRow = document.getElementById('todoApprove');
+  const approveMeta = document.getElementById('todoApproveMeta');
+  const PILL = { draft: 'stDraft', pending: 'stPending', approved: 'stApproved' };
+
+  function paint(state) {
+    win.dataset.state = state;
+    pillText.dataset.t = PILL[state];
+    pillText.textContent = t(PILL[state]);
+    const done = state === 'approved';
+    approveRow.classList.toggle('is-done', done);
+    approveMeta.dataset.t = done ? 'tApprovedNow' : 'tApproveMeta';
+    approveMeta.textContent = t(approveMeta.dataset.t);
+    count.textContent = t('todoCount').replace('{n}', done ? 2 : 3);
+  }
+
+  const still = () => document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    win.classList.remove('is-pressing');
+    if (still()) { paint('approved'); return; }
+    paint('draft');
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    at(900, () => paint('pending'));
+    at(2100, () => win.classList.add('is-pressing'));
+    at(2450, () => { win.classList.remove('is-pressing'); paint('approved'); });
+  }
+
+  applyLang(lang);
+  document.getElementById('replay').addEventListener('click', play);
+
+  // Play once, when the window is on screen.
+  if ('IntersectionObserver' in window && !still()) {
+    paint('draft');
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(play, 250); }
+    }, { threshold: 0.3 });
+    io.observe(win);
+  }
+})();
+</script>
+</body>
+</html>

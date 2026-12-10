@@ -188,6 +188,7 @@ function setupRealtimeSync() {
       if (data && Array.isArray(data)) {
         setter(data);
         localStorage.setItem(path, JSON.stringify(data));
+        scrubSeedRecords();   // a copy written by an old build still shows only sample values
         debouncedRender();
       }
     });

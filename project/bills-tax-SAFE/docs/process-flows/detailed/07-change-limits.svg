@@ -5,10 +5,10 @@
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="16" y="34" font-size="19" font-weight="700" fill="#1F2937">Change the purchase limits</text>
 <text x="16" y="56" font-size="12.5" fill="#1F2937">Tabs: <tspan font-weight="700">Purchase</tspan> <tspan font-weight="700">Requests</tspan> (ขอซื้อวัสดุ)</text>
-<text x="16" y="74" font-size="12.5" fill="#5B6472">The Admin changes all three limits. A Manager changes the two for the roles below them, never their own.</text>
+<text x="16" y="74" font-size="12.5" fill="#5B6472">The Director changes all three limits. A Manager changes the two for the roles below them, never their own.</text>
 <rect x="16" y="88" width="250" height="1222" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
 <rect x="16" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
-<text x="141" y="118" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Admin or Manager</text>
+<text x="141" y="118" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Director or Manager</text>
 <rect x="266" y="88" width="250" height="1222" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
 <rect x="266" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
 <text x="391" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
@@ -34,9 +34,9 @@
 <text x="141" y="266.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Purchase</tspan> <tspan font-weight="700">Requests</tspan>: press</text>
 <text x="141" y="283.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Change</tspan> <tspan font-weight="700">limits</tspan></text>
 <rect x="288" y="341" width="206" height="67" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
-<text x="391" y="362.05" font-size="13" fill="#1F2937" text-anchor="middle">Open the form. Admin: all three</text>
-<text x="391" y="379.05" font-size="13" fill="#1F2937" text-anchor="middle">limits. Manager: the <tspan font-weight="700">Manager</tspan></text>
-<text x="391" y="396.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">limit</tspan> is locked</text>
+<text x="391" y="362.05" font-size="13" fill="#1F2937" text-anchor="middle">Open the form. Director: all</text>
+<text x="391" y="379.05" font-size="13" fill="#1F2937" text-anchor="middle">three limits. Manager: the</text>
+<text x="391" y="396.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Manager</tspan> <tspan font-weight="700">limit</tspan> is locked</text>
 <rect x="38" y="454" width="206" height="40" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
 <text x="141" y="478.55" font-size="13" fill="#1F2937" text-anchor="middle">Type the new limits; press <tspan font-weight="700">Save</tspan></text>
 <polygon points="391,540 476,608.5 391,677 306,608.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
@@ -48,7 +48,7 @@
 <text x="391" y="744.05" font-size="13" fill="#1F2937" text-anchor="middle">If a Manager: keep the stored</text>
 <text x="391" y="761.05" font-size="13" fill="#1F2937" text-anchor="middle">Manager limit</text>
 <polygon points="641,819 736,870.5 641,922 546,870.5" fill="#fff" stroke="#374151" stroke-width="1.5"/>
-<text x="641" y="859.7" font-size="12" fill="#1F2937" text-anchor="middle">Admin, or a</text>
+<text x="641" y="859.7" font-size="12" fill="#1F2937" text-anchor="middle">Director, or a</text>
 <text x="641" y="874.7" font-size="12" fill="#1F2937" text-anchor="middle">Manager who kept</text>
 <text x="641" y="889.7" font-size="12" fill="#1F2937" text-anchor="middle">the Manager limit?</text>
 <rect x="288" y="968" width="206" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>

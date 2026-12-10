@@ -10,7 +10,7 @@
 <rect x="16" y="106" width="300" height="1200" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
 <rect x="16" y="106" width="300" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
 <text x="166" y="128" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Staff</text>
-<text x="166" y="145" font-size="11.5" fill="#D6DAE0" text-anchor="middle">Technician, Manager, Admin</text>
+<text x="166" y="145" font-size="11.5" fill="#D6DAE0" text-anchor="middle">Technician, Manager, Director</text>
 <rect x="316" y="106" width="300" height="1200" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
 <rect x="316" y="106" width="300" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
 <text x="466" y="128" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
@@ -63,7 +63,7 @@
 <circle cx="466" cy="1269" r="12" fill="#fff" stroke="#1F2937" stroke-width="2"/><circle cx="466" cy="1269" r="7" fill="#1F2937"/>
 <path d="M38,1175.6 H284 L294,1185.6 V1221.6 H38 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M284,1175.6 V1185.6 H294" fill="none" stroke="#B79A3B" stroke-width="1"/>
 <text x="166" y="1195.125" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">Sales does not see Stock. Only Manager and</text>
-<text x="166" y="1210.125" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">Admin add or edit items and their pictures.</text>
+<text x="166" y="1210.125" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">Director add or edit items and their pictures.</text>
 <text x="374" y="500.5" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no] show the problem</text>
 <text x="473" y="573" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
 <text x="374" y="745.5" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no] “Saved”</text>

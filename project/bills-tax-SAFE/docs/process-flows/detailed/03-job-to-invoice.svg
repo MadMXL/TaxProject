@@ -9,7 +9,7 @@
 <rect x="16" y="88" width="250" height="1023" fill="#F6F7F9" stroke="#8C95A3" stroke-width="1"/>
 <rect x="16" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
 <text x="141" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Office</text>
-<text x="141" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">Sales, Manager, Admin</text>
+<text x="141" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">Sales, Manager, Director</text>
 <rect x="266" y="88" width="250" height="1023" fill="#FFFFFF" stroke="#8C95A3" stroke-width="1"/>
 <rect x="266" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
 <text x="391" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Technician</text>

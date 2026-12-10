@@ -64,9 +64,14 @@ test('IT-01 Document approval: Sales → Approver → rejected → resubmitted �
   assert.equal(await statusOf(d.id), 'pending');
   assert.equal(await app.ev(`return quotations.find(q=>q.id==='${d.id}').previousRejection.reason`), 'Price per unit is wrong');
 
+  // Approve from inside the document, where the items can be read first.
   await app.as('technician');
-  await app.press(`approveQuotation('${d.id}')`); await app.confirm();
+  await app.press(`viewQuotation('${d.id}')`);
+  await app.press(`decideInView('${d.id}', true)`);
+  assert.match(await app.ev(`return document.getElementById('cfMsg').textContent`), /1 item/, 'the confirm says how many items');
+  await app.confirm();
   assert.equal(await statusOf(d.id), 'approved');
+  assert.equal(await app.ev(`return !!document.getElementById('viewModal')`), false, 'the document view closes once approved');
   noErrors();
 });
 
@@ -318,4 +323,48 @@ test('IT-10 Phone: each row is a card with its main actions on screen and 44px o
   await app.dims(1280, 800); await sleep(200);
   assert.equal(await app.ev(`return getComputedStyle(document.querySelector('.phone-cards')).display`), 'table');
   noErrors();
+});
+
+test('IT-11 Largest text on a laptop: no table runs off the side, every row button can be seen', async () => {
+  await app.as('admin');
+  await app.ev(`setA11y({ text: 150 })`);
+  const bad = [];
+  for (const w of [1024, 1220, 1366]) {
+    await app.dims(w, 800);
+    for (const v of await app.ev(`return allowedViews()`)) {
+      await app.view(v); await sleep(100);
+      const r = await app.ev(`return [...document.querySelectorAll('.table-wrap')].filter(x=>x.offsetParent).map(x=>{const box=x.getBoundingClientRect();
+        const cut=[...x.querySelectorAll('td button')].filter(b=>b.offsetParent).some(b=>b.getBoundingClientRect().right>box.right+1);
+        return x.scrollWidth>x.clientWidth+1||cut})`);
+      if (r.some(Boolean)) bad.push(`${v} at ${w}px`);
+    }
+  }
+  assert.deepEqual(bad, [], 'every table fits its card (rows turn into cards when it would not)');
+  await app.dims(1280, 800);
+  noErrors();
+});
+
+test('IT-12 Front page: visitors see it first, QR links and signed-in users skip it, both languages fit a phone', async () => {
+  await app.goto(app.base + 'index.html', `return location.pathname.endsWith('welcome.html') && document.readyState==='complete'`);
+  assert.match(await app.ev(`return location.pathname`), /welcome\.html$/, 'not signed in → front page');
+  assert.equal(await app.ev(`return [...document.querySelectorAll('a.w-btn-light')].every(a => a.getAttribute('href') === 'login.html')`), true,
+    'every Sign in button goes to the sign-in page');
+  // Thai: the switch changes the words and is remembered for the app.
+  await app.ev(`document.querySelector('[data-lang="th"]').click()`);
+  assert.equal(await app.ev(`return document.documentElement.lang + '|' + localStorage.getItem('appLang') + '|' + document.querySelector('a.w-btn-light').textContent`),
+    'th|th|เข้าสู่ระบบ');
+  for (const w of [390, 900]) {
+    await app.dims(w, 844); await sleep(150);
+    assert.equal(await app.ev(`return document.documentElement.scrollWidth <= innerWidth`), true, `no sideways scrolling at ${w}px`);
+  }
+  await app.dims(1280, 800);
+  // The sample invoice plays once and ends approved.
+  assert.equal(await app.waitFor(`return document.getElementById('win').dataset.state === 'approved'`, 6000), true, 'the sample ends approved');
+  noErrors();
+  // A QR link still opens sign-in with the document; a signed-in user goes straight into the app.
+  await app.goto(app.base + 'welcome.html?doc=DOC-2026-0910', `return location.pathname.endsWith('login.html')`);
+  assert.equal(await app.ev(`return location.pathname + location.search`), '/login.html?doc=DOC-2026-0910');
+  await app.ev(`sessionStorage.setItem('userRole','sales');sessionStorage.setItem('userEmail','sales@example.com');`);
+  await app.goto(app.base + 'welcome.html', `return location.pathname.endsWith('index.html')`);
+  assert.match(await app.ev(`return location.pathname`), /index\.html$/);
 });

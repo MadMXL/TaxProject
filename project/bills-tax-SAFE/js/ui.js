@@ -23,7 +23,7 @@ const LANG = {
     materials:'Supplier Prices', customers:'Customers & Products',
     report:'Monthly Report', stock:'Stock', team:'Team',
     teamRoles:'Team & Roles', companyTab:'Company', activityLog:'Activity Log', archiveTab:'Archive',
-    grpBusiness:'Business', grpDocs:'Documents', grpOps:'Operations', grpAdmin:'Admin', more:'More',
+    grpBusiness:'Business', grpDocs:'Documents', grpOps:'Operations', grpAdmin:'Management', more:'More',
     shortCustomers:'Customers', shortBills:'Bills', shortJobs:'Jobs', shortPrices:'Prices', shortReport:'Report',
     billsSub:'{n} documents', approvalsSub:'{n} waiting for your review · {all} documents in total',
     poSub:'Customer orders: track progress and costs, then turn them into an invoice',
@@ -62,21 +62,21 @@ const LANG = {
     purchases:'Purchase Requests', shortPurchases:'Requests', systemUser:'System',
     prSub:'{wait} waiting for approval · {open} open', newRequest:'New Request', requestTitle:'Request to buy', sendRequest:'Send request',
     prRuleAuto:'Up to {a}', prRuleMgr:'{a} to {b}', prRuleOwner:'Above {b}',
-    roleManager:'Manager', roleOwner:'Owner', approvedAuto:'Approved automatically', approvedBy:'Approved by',
+    roleManager:'Manager', roleOwner:'Director', approvedAuto:'Approved automatically', approvedBy:'Approved by',
     prMyMonth:'Your orders this month', prMonthLimit:'{used} of {limit}',
     prSuggest:'Suggested orders', prSuggestSub:'At or below safety stock, with no request yet. Quantity tops each item up to its full level.',
     requestAll:'Request the {n} not on order', request:'Request', suggestedQty:'Suggested qty', estCost:'Est. cost', noPriceYet:'no price yet',
     prOpen:'Open', prWaiting:'Waiting approval', prToOrder:'To order', prOrdered:'Ordered', prReceived:'Received', prClosed:'Rejected / cancelled',
     stWaitingFor:'Waiting for {who}', stApprovedToOrder:'Approved, to order', stCancelled:'Cancelled',
-    markOrdered:'Mark ordered', cancelRequest:'Cancel request', keepRequest:'Keep it', noOwnApprove:'Your own request needs the Owner',
+    markOrdered:'Mark ordered', cancelRequest:'Cancel request', keepRequest:'Keep it', noOwnApprove:'Your own request needs the Director',
     noRequests:'No purchase requests', noRequestsHint:'Requests appear here when stock reaches its safety stock level or someone asks to buy.',
     fullLevelShort:'full', alreadyOpen:'{id} is already open for this item',
-    outcomeAuto:'Approved automatically when you send it', outcomeMgr:'Goes to a Manager for approval', outcomeOwner:'Goes to the Owner for approval',
+    outcomeAuto:'Approved automatically when you send it', outcomeMgr:'Goes to a Manager for approval', outcomeOwner:'Goes to the Director for approval',
     outcomeMonthly:'Goes to a Manager: this passes your monthly limit ({used} of {limit} used)', outcomeNoPrice:'No price yet: a Manager adds the price, then approves',
     estPrice:'Estimated price per unit (optional)', priceKnown:'Last known price{s}', priceUnknown:'Leave empty if you don\'t know. The Manager adds the price.',
     addPrice:'Add price', addPriceTitle:'Add the price for {id}', priceNeeded:'Enter the price per unit.',
-    priceYouApprove:'You approve it when you save', priceToOwner:'Above {b}: it goes to the Owner to approve',
-    saveApprove:'Save and approve', sendToOwner:'Save and send to Owner', prPricedOwner:'{id} priced and sent to the Owner',
+    priceYouApprove:'You approve it when you save', priceToOwner:'Above {b}: it goes to the Director to approve',
+    saveApprove:'Save and approve', sendToOwner:'Save and send to Director', prPricedOwner:'{id} priced and sent to the Director',
     prCreatedAuto:'{id} approved automatically', prCreatedWait:'{id} sent to the {who} for approval',
     prBatchMade:'{n} purchase requests created', prBatchDetail:'{auto} approved automatically · {wait} waiting for approval',
     autoPrCreated:'Purchase request {id} created automatically',
@@ -87,13 +87,13 @@ const LANG = {
     prReceivedMsg:'{id} received, stock updated', onOrder:'On order: {id}',
     waitingForYou:'{n} purchase requests are waiting for your approval', openPurchases:'Open requests',
     fullLevel:'Full level (reorder up to)', usualSupplier:'Usual supplier', lastPrice:'Last price per unit (THB)',
-    limitsTitle:'Purchase approval limits', limitsNote:'Requests up to the first amount are approved automatically. Above it a Manager approves, and above the second amount the Owner approves. A technician stops getting automatic approval once their orders this month reach the monthly limit.',
+    limitsTitle:'Purchase approval limits', limitsNote:'Requests up to the first amount are approved automatically. Above it a Manager approves, and above the second amount the Director approves. A technician stops getting automatic approval once their orders this month reach the monthly limit.',
     limAuto:'Approved automatically up to (THB)', limMgr:'Manager approves up to (THB)', limTech:'Monthly limit per technician (THB)',
     limitsSaved:'Approval limits saved', limitsError:'The Manager limit must be higher than the automatic limit',
     limChange:'Change limits', limTechLine:'Monthly limit per technician: {n}', limChangedBy:'changed by {who} on {d}',
     limAutoHint:'Requests up to this total need no approval.', limTechHint:'A technician over this amount in a month always needs a Manager.',
-    limMgrHint:'Above this, the Owner approves.', limMgrLocked:'Only the Owner (Admin) can change this.',
-    limitsNumber:'Enter whole amounts of 0 or more.', limitsDenied:'Not saved: no permission or no connection. Ask the Admin to publish the database rules.',
+    limMgrHint:'Above this, the Director approves.', limMgrLocked:'Only the Director can change this.',
+    limitsNumber:'Enter whole amounts of 0 or more.', limitsDenied:'Not saved: no permission or no connection. Ask the Director to publish the database rules.',
     limitsSavedDetail:'Auto {a} · technician {t} a month · Manager up to {m}', limitsMoved:'Approval limits are now changed on the Purchase Requests page. Managers can change the limits for technicians there.', limGoTo:'Open Purchase Requests',
     purchasesMonth:'Materials received (purchases)',
     evRequested:'requested', evApproved:'approved', evAutoApproved:'approved automatically', evOrdered:'ordered', evReceived:'received', evCancelled:'cancelled',
@@ -112,6 +112,9 @@ const LANG = {
     createUser:'Create User', saveDocument:'Save Document', saveDocument2:'Save',
     overview:'Overview', activitySummary:'Revenue, approvals and stock at a glance',
     totalRevenue:'Total Revenue', vatCollected:'VAT Collected',
+    kpiRevenueSub:'from {n} approved bills & invoices', kpiThisMonth:'This Month', kpiLastMonth:'last month ฿{amt}',
+    kpiVatSub:'output VAT 7%', kpiRate:'Approval Rate', kpiRateSub:'{a} approved of {d} decided', kpiRateNone:'nothing decided yet',
+    noRevenue:'No revenue recorded yet.',
     grandTotal:'Grand Total', subtotal:'Subtotal',
     taxSummary:'Tax Summary', monthlyRevenue:'Monthly Revenue',
     recentDocs:'Recent Documents', viewAll:'View all',
@@ -160,10 +163,10 @@ const LANG = {
     archiveFailed:'Could not move the record to the archive, so it was kept. Check that the database rules are deployed.',
     restoreClash:'A live record with this ID already exists', nothingToArchive:'No closed records are older than the cut-off',
     archiveTitle:'Archive old records?', archiveBtn:'Archive',
-    archiveMsg:'{n} closed records dated before {date} will be moved to the archive. They are not deleted and can be restored any time from Admin → Archive.',
+    archiveMsg:'{n} closed records dated before {date} will be moved to the archive. They are not deleted and can be restored any time from Management → Archive.',
     archivedMsg:'{n} records archived',
     docCreated:'Document created', docUpdated:'Document updated', docDeleted:'Document deleted',
-    customerDeleted:'Customer deleted', productDeleted:'Product deleted', poDeleted:'Purchase order deleted',
+    customerDeleted:'Customer deleted', productDeleted:'Product deleted', poDeleted:'Purchase order deleted', jobReopened:'Job {id} is back in progress',
     costDeleted:'Cost entry deleted', entryDeleted:'Price entry deleted',
     discardTitle:'Discard this document?', discardMsg:'You have unsaved changes. They will be lost if you leave this page.',
     discard:'Discard', keepEditing:'Keep editing',
@@ -192,7 +195,7 @@ const LANG = {
     materials:'เทียบราคาผู้ขาย', customers:'ลูกค้าและสินค้า',
     report:'รายงานรายเดือน', stock:'สต็อกวัสดุ', team:'ทีมงาน',
     teamRoles:'ทีมงานและสิทธิ์', companyTab:'ข้อมูลบริษัท', activityLog:'บันทึกการใช้งาน', archiveTab:'คลังข้อมูลเก่า',
-    grpBusiness:'ธุรกิจ', grpDocs:'เอกสาร', grpOps:'งานปฏิบัติการ', grpAdmin:'ผู้ดูแลระบบ', more:'เพิ่มเติม',
+    grpBusiness:'ธุรกิจ', grpDocs:'เอกสาร', grpOps:'งานปฏิบัติการ', grpAdmin:'การบริหาร', more:'เพิ่มเติม',
     shortCustomers:'ลูกค้า', shortBills:'บิล', shortJobs:'งาน', shortPrices:'ราคา', shortReport:'รายงาน',
     billsSub:'{n} เอกสาร', approvalsSub:'รอคุณตรวจ {n} รายการ · เอกสารทั้งหมด {all} รายการ',
     poSub:'ใบสั่งซื้อจากลูกค้า: ติดตามความคืบหน้าและต้นทุน แล้วแปลงเป็นใบแจ้งหนี้',
@@ -231,21 +234,21 @@ const LANG = {
     purchases:'ขอซื้อวัสดุ', shortPurchases:'ขอซื้อ', systemUser:'ระบบ',
     prSub:'รออนุมัติ {wait} รายการ · ยังไม่ปิด {open} รายการ', newRequest:'ขอซื้อใหม่', requestTitle:'ขอซื้อวัสดุ', sendRequest:'ส่งคำขอ',
     prRuleAuto:'ไม่เกิน {a}', prRuleMgr:'{a} ถึง {b}', prRuleOwner:'เกิน {b}',
-    roleManager:'ผู้จัดการ', roleOwner:'เจ้าของ', approvedAuto:'อนุมัติอัตโนมัติ', approvedBy:'อนุมัติโดย',
+    roleManager:'ผู้จัดการ', roleOwner:'ผู้อำนวยการ', approvedAuto:'อนุมัติอัตโนมัติ', approvedBy:'อนุมัติโดย',
     prMyMonth:'ยอดสั่งซื้อของคุณเดือนนี้', prMonthLimit:'{used} จาก {limit}',
     prSuggest:'รายการที่ควรสั่งซื้อ', prSuggestSub:'ถึงหรือต่ำกว่าสต็อกสำรองและยังไม่มีคำขอ จำนวนที่แนะนำคือเติมให้ถึงระดับเต็ม',
     requestAll:'ขอซื้อ {n} รายการที่ยังไม่ได้สั่ง', request:'ขอซื้อ', suggestedQty:'จำนวนแนะนำ', estCost:'ราคาโดยประมาณ', noPriceYet:'ยังไม่มีราคา',
     prOpen:'ยังไม่ปิด', prWaiting:'รออนุมัติ', prToOrder:'รอสั่งซื้อ', prOrdered:'สั่งแล้ว', prReceived:'รับของแล้ว', prClosed:'ไม่อนุมัติ / ยกเลิก',
     stWaitingFor:'รอ{who}อนุมัติ', stApprovedToOrder:'อนุมัติแล้ว รอสั่ง', stCancelled:'ยกเลิก',
-    markOrdered:'สั่งซื้อแล้ว', cancelRequest:'ยกเลิกคำขอ', keepRequest:'เก็บไว้', noOwnApprove:'คำขอของคุณเองต้องให้เจ้าของอนุมัติ',
+    markOrdered:'สั่งซื้อแล้ว', cancelRequest:'ยกเลิกคำขอ', keepRequest:'เก็บไว้', noOwnApprove:'คำขอของคุณเองต้องให้ผู้อำนวยการอนุมัติ',
     noRequests:'ยังไม่มีคำขอซื้อ', noRequestsHint:'คำขอจะแสดงที่นี่เมื่อสต็อกถึงระดับสต็อกสำรอง หรือมีผู้ขอซื้อ',
     fullLevelShort:'ระดับเต็ม', alreadyOpen:'มีคำขอ {id} สำหรับรายการนี้อยู่แล้ว',
-    outcomeAuto:'อนุมัติอัตโนมัติทันทีที่ส่ง', outcomeMgr:'ส่งให้ผู้จัดการอนุมัติ', outcomeOwner:'ส่งให้เจ้าของอนุมัติ',
+    outcomeAuto:'อนุมัติอัตโนมัติทันทีที่ส่ง', outcomeMgr:'ส่งให้ผู้จัดการอนุมัติ', outcomeOwner:'ส่งให้ผู้อำนวยการอนุมัติ',
     outcomeMonthly:'ส่งให้ผู้จัดการ: เกินวงเงินรายเดือนของคุณ (ใช้ไป {used} จาก {limit})', outcomeNoPrice:'ยังไม่มีราคา: ผู้จัดการจะใส่ราคาแล้วอนุมัติ',
     estPrice:'ราคาต่อหน่วยโดยประมาณ (ถ้าทราบ)', priceKnown:'ราคาล่าสุดที่ทราบ{s}', priceUnknown:'ไม่ทราบราคาให้เว้นว่างไว้ ผู้จัดการจะใส่ราคาให้',
     addPrice:'ใส่ราคา', addPriceTitle:'ใส่ราคาสำหรับ {id}', priceNeeded:'กรอกราคาต่อหน่วย',
-    priceYouApprove:'บันทึกแล้วอนุมัติทันที', priceToOwner:'เกิน {b}: ส่งให้เจ้าของอนุมัติ',
-    saveApprove:'บันทึกและอนุมัติ', sendToOwner:'บันทึกและส่งให้เจ้าของ', prPricedOwner:'ใส่ราคา {id} แล้ว ส่งให้เจ้าของอนุมัติ',
+    priceYouApprove:'บันทึกแล้วอนุมัติทันที', priceToOwner:'เกิน {b}: ส่งให้ผู้อำนวยการอนุมัติ',
+    saveApprove:'บันทึกและอนุมัติ', sendToOwner:'บันทึกและส่งให้ผู้อำนวยการ', prPricedOwner:'ใส่ราคา {id} แล้ว ส่งให้ผู้อำนวยการอนุมัติ',
     prCreatedAuto:'{id} อนุมัติอัตโนมัติแล้ว', prCreatedWait:'ส่ง {id} ให้{who}อนุมัติแล้ว',
     prBatchMade:'สร้างคำขอซื้อ {n} รายการ', prBatchDetail:'อนุมัติอัตโนมัติ {auto} · รออนุมัติ {wait}',
     autoPrCreated:'สร้างคำขอซื้อ {id} อัตโนมัติแล้ว',
@@ -256,12 +259,12 @@ const LANG = {
     prReceivedMsg:'รับของ {id} แล้ว สต็อกอัปเดตแล้ว', onOrder:'สั่งซื้อแล้ว: {id}',
     waitingForYou:'มีคำขอซื้อ {n} รายการรอคุณอนุมัติ', openPurchases:'เปิดคำขอซื้อ',
     fullLevel:'ระดับเต็ม (สั่งเติมให้ถึง)', usualSupplier:'ผู้ขายประจำ', lastPrice:'ราคาล่าสุดต่อหน่วย (บาท)',
-    limitsTitle:'วงเงินอนุมัติการสั่งซื้อ', limitsNote:'คำขอไม่เกินวงเงินแรกอนุมัติอัตโนมัติ เกินจากนั้นผู้จัดการอนุมัติ และเกินวงเงินที่สองเจ้าของอนุมัติ ช่างจะไม่ได้รับการอนุมัติอัตโนมัติเมื่อยอดสั่งซื้อของเดือนถึงวงเงินรายเดือน',
+    limitsTitle:'วงเงินอนุมัติการสั่งซื้อ', limitsNote:'คำขอไม่เกินวงเงินแรกอนุมัติอัตโนมัติ เกินจากนั้นผู้จัดการอนุมัติ และเกินวงเงินที่สองผู้อำนวยการอนุมัติ ช่างจะไม่ได้รับการอนุมัติอัตโนมัติเมื่อยอดสั่งซื้อของเดือนถึงวงเงินรายเดือน',
     limAuto:'อนุมัติอัตโนมัติไม่เกิน (บาท)', limMgr:'ผู้จัดการอนุมัติไม่เกิน (บาท)', limTech:'วงเงินรายเดือนต่อช่าง (บาท)',
     limChange:'เปลี่ยนวงเงิน', limTechLine:'วงเงินต่อเดือนของช่างเทคนิค: {n}', limChangedBy:'แก้ไขโดย {who} เมื่อ {d}',
     limAutoHint:'คำขอที่ยอดไม่เกินนี้ไม่ต้องรออนุมัติ', limTechHint:'ช่างที่ใช้เกินยอดนี้ในเดือนเดียวกันต้องให้ผู้จัดการอนุมัติทุกครั้ง',
-    limMgrHint:'เกินยอดนี้ให้เจ้าของอนุมัติ', limMgrLocked:'เฉพาะเจ้าของ (ผู้ดูแล) เปลี่ยนได้',
-    limitsNumber:'กรุณาใส่จำนวนเต็มตั้งแต่ 0 ขึ้นไป', limitsDenied:'บันทึกไม่สำเร็จ: ไม่มีสิทธิ์หรือไม่มีอินเทอร์เน็ต ให้ผู้ดูแลเผยแพร่กฎฐานข้อมูล',
+    limMgrHint:'เกินยอดนี้ให้ผู้อำนวยการอนุมัติ', limMgrLocked:'เฉพาะผู้อำนวยการเปลี่ยนได้',
+    limitsNumber:'กรุณาใส่จำนวนเต็มตั้งแต่ 0 ขึ้นไป', limitsDenied:'บันทึกไม่สำเร็จ: ไม่มีสิทธิ์หรือไม่มีอินเทอร์เน็ต ให้ผู้อำนวยการเผยแพร่กฎฐานข้อมูล',
     limitsSavedDetail:'อัตโนมัติ {a} · ช่าง {t} ต่อเดือน · ผู้จัดการไม่เกิน {m}', limitsMoved:'ตอนนี้เปลี่ยนวงเงินอนุมัติได้ที่หน้าขอซื้อวัสดุ ผู้จัดการเปลี่ยนวงเงินของช่างได้ที่นั่น', limGoTo:'ไปที่หน้าขอซื้อวัสดุ',
     limitsSaved:'บันทึกวงเงินอนุมัติแล้ว', limitsError:'วงเงินผู้จัดการต้องสูงกว่าวงเงินอนุมัติอัตโนมัติ',
     purchasesMonth:'วัสดุที่รับเข้า (ซื้อ)',
@@ -281,6 +284,9 @@ const LANG = {
     createUser:'สร้างผู้ใช้', saveDocument:'บันทึกเอกสาร', saveDocument2:'บันทึก',
     overview:'ภาพรวม', activitySummary:'รายได้ การอนุมัติ และสต็อกในหน้าเดียว',
     totalRevenue:'รายได้รวม', vatCollected:'ภาษีที่เก็บได้',
+    kpiRevenueSub:'จากบิลและใบแจ้งหนี้ที่อนุมัติ {n} รายการ', kpiThisMonth:'เดือนนี้', kpiLastMonth:'เดือนก่อน ฿{amt}',
+    kpiVatSub:'ภาษีขาย 7%', kpiRate:'อัตราอนุมัติ', kpiRateSub:'อนุมัติ {a} จาก {d} ฉบับที่ตรวจแล้ว', kpiRateNone:'ยังไม่มีเอกสารที่ตรวจแล้ว',
+    noRevenue:'ยังไม่มีข้อมูลรายได้',
     grandTotal:'ยอดรวมทั้งสิ้น', subtotal:'ยอดก่อนภาษี',
     taxSummary:'สรุปภาษี', monthlyRevenue:'รายได้รายเดือน',
     recentDocs:'เอกสารล่าสุด', viewAll:'ดูทั้งหมด',
@@ -329,10 +335,10 @@ const LANG = {
     archiveFailed:'ย้ายรายการเข้าคลังไม่สำเร็จ ระบบจึงเก็บรายการไว้ตามเดิม กรุณาตรวจสอบว่าได้ deploy กฎฐานข้อมูลแล้ว',
     restoreClash:'มีรายการที่ใช้รหัสนี้อยู่แล้ว', nothingToArchive:'ไม่มีรายการที่ปิดแล้วซึ่งเก่ากว่าที่กำหนด',
     archiveTitle:'เก็บข้อมูลเก่าเข้าคลัง?', archiveBtn:'เก็บเข้าคลัง',
-    archiveMsg:'รายการที่ปิดแล้ว {n} รายการ ซึ่งลงวันที่ก่อน {date} จะถูกย้ายเข้าคลัง ข้อมูลไม่ถูกลบ และกู้คืนได้ทุกเมื่อที่ ผู้ดูแลระบบ → คลังข้อมูลเก่า',
+    archiveMsg:'รายการที่ปิดแล้ว {n} รายการ ซึ่งลงวันที่ก่อน {date} จะถูกย้ายเข้าคลัง ข้อมูลไม่ถูกลบ และกู้คืนได้ทุกเมื่อที่ การบริหาร → คลังข้อมูลเก่า',
     archivedMsg:'เก็บเข้าคลังแล้ว {n} รายการ',
     docCreated:'สร้างเอกสารแล้ว', docUpdated:'บันทึกการแก้ไขแล้ว', docDeleted:'ลบเอกสารแล้ว',
-    customerDeleted:'ลบลูกค้าแล้ว', productDeleted:'ลบสินค้าแล้ว', poDeleted:'ลบใบสั่งซื้อแล้ว',
+    customerDeleted:'ลบลูกค้าแล้ว', productDeleted:'ลบสินค้าแล้ว', poDeleted:'ลบใบสั่งซื้อแล้ว', jobReopened:'งาน {id} กลับเป็นกำลังดำเนินการ',
     costDeleted:'ลบรายการค่าใช้จ่ายแล้ว', entryDeleted:'ลบรายการราคาแล้ว',
     discardTitle:'ทิ้งเอกสารนี้?', discardMsg:'มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก หากออกจากหน้านี้ข้อมูลจะหายไป',
     discard:'ทิ้งการเปลี่ยนแปลง', keepEditing:'แก้ไขต่อ',
@@ -714,18 +720,13 @@ function renderDashboard() {
   const approvedDocs = quotations.filter(isSale);   // quotations are offers, not revenue
   const total = approvedDocs.reduce((s, q) => s + (q.total || 0), 0);
   const vat   = approvedDocs.reduce((s, q) => s + (q.tax || 0), 0);
-  const c = {
-    draft:    quotations.filter(q => q.status === 'draft').length,
-    pending:  quotations.filter(q => q.status === 'pending').length,
-    approved: quotations.filter(q => q.status === 'approved').length,
-    rejected: quotations.filter(q => q.status === 'rejected').length,
-  };
-  const totalDocs = quotations.length;
-  const submitted = c.pending + c.approved + c.rejected;
-  const decided   = c.approved + c.rejected;
-  const approvalRate = decided ? Math.round(c.approved / decided * 100) : 0;
+  // One approval figure, and it says what it divides by: approved out of everything
+  // an approver has answered. What is still waiting is in "Waiting for you" above.
+  const approved = quotations.filter(q => q.status === 'approved').length;
+  const decided  = approved + quotations.filter(q => q.status === 'rejected').length;
 
   const byMonth = revenueByMonth(approvedDocs);
+  const now = byMonth[byMonth.length - 1], prev = byMonth[byMonth.length - 2];
   const months = byMonth.some(m => m.value > 0) ? byMonth.map(m => ({ label: monthLabel(m.ym, th), value: m.value })) : [];
 
   return `
@@ -736,62 +737,38 @@ function renderDashboard() {
     ${tasksPanel()}
 
     <div class="kpi-grid">
-      ${kpi(L('totalRevenue'), baht(total), 'var(--brand)', th ? `จากบิลและใบแจ้งหนี้ที่อนุมัติ ${approvedDocs.length} รายการ` : `from ${approvedDocs.length} approved bills & invoices`)}
-      ${kpi(L('pendingCount'), c.pending, 'var(--st-pending)', th ? 'รอตรวจสอบ' : 'awaiting review', 'flat')}
-      ${kpi(L('approvedCount'), c.approved, 'var(--st-approved)', (th ? 'อัตราอนุมัติ ' : 'approval rate ') + approvalRate + '%')}
-      ${kpi(L('vatCollected'), baht(vat), 'var(--accent)', th ? 'ภาษีขาย 7%' : 'output VAT 7%')}
+      ${kpi(L('totalRevenue'), baht(total), 'var(--brand)', Lf('kpiRevenueSub', { n: approvedDocs.length }))}
+      ${kpi(L('kpiThisMonth') + ' · ' + monthLabel(now.ym, th), baht(now.value), 'var(--brand)', Lf('kpiLastMonth', { amt: fmt(prev.value) }))}
+      ${kpi(L('vatCollected'), baht(vat), 'var(--accent)', L('kpiVatSub'))}
+      ${kpi(L('kpiRate'), decided ? Math.round(approved / decided * 100) + '%' : '–', 'var(--st-approved)',
+            decided ? Lf('kpiRateSub', { a: approved, d: decided }) : L('kpiRateNone'))}
     </div>
 
     ${receivablesCard()}
 
-    <div class="grid-2">
+    <div class="grid-2 ov-split">
       <div class="card">
         <div class="card-head"><span class="card-title">${L('monthlyRevenue')}</span>
           <button class="act act-primary" onclick="switchView('report')">${L('report')} ${icon('arrowR','')}</button></div>
-        <div class="card-pad">${months.length ? barChartSVG(months) : `<p class="muted" style="font-size:var(--t-meta);">${th ? 'ยังไม่มีข้อมูลรายได้' : 'No revenue recorded yet.'}</p>`}</div>
+        <div class="card-pad">${months.length ? barChartSVG(months) : `<p class="muted" style="font-size:var(--t-meta);">${L('noRevenue')}</p>`}</div>
       </div>
-      <div class="card">
-        <div class="card-head"><span class="card-title">${th ? 'สถานะเอกสาร' : 'Document status'}</span><span class="cell-sub">${totalDocs}</span></div>
-        <div class="card-pad">${donutChartSVG([
-          { label: L('approved'), value: c.approved, color: 'var(--st-approved)' },
-          { label: L('pending'),  value: c.pending,  color: 'var(--st-pending)' },
-          { label: L('draft'),    value: c.draft,    color: 'var(--st-draft)' },
-          { label: L('rejected'), value: c.rejected, color: 'var(--st-rejected)' },
-        ], totalDocs, th ? 'เอกสาร' : 'docs')}</div>
-      </div>
-    </div>
 
-    <div class="grid-2">
       <div class="card">
         <div class="card-head">
           <span class="card-title">${L('recentDocs')}</span>
           <button class="act act-primary" onclick="switchView('bills')">${L('viewAll')} ${icon('arrowR','')}</button>
         </div>
         <div class="table-wrap">
-          <table class="table phone-cards" style="min-width:520px;">
-            <thead><tr><th>${L('docCol')}</th><th>${L('customer2')}</th><th class="num">${L('total')}</th><th>${L('statusCol')}</th></tr></thead>
-            <tbody>${quotations.slice(0, 6).map(q => `
-              <tr onclick="viewQuotation('${q.id}')" style="cursor:pointer;">
-                <td class="c-sub" style="white-space:nowrap;"><div class="cell-strong">${esc(q.id)}</div><div class="cell-sub">${esc(q.date)}</div></td>
-                <td class="muted c-main">${esc(q.customer)}</td>
+          <table class="table phone-cards recent-docs">
+            <thead><tr><th>${L('docCol')}</th><th class="num">${L('total')}</th><th>${L('statusCol')}</th></tr></thead>
+            <tbody>${quotations.slice(0, 5).map(q => `
+              <tr>
+                <td class="c-main"><button type="button" class="row-link" onclick="viewQuotation('${q.id}')">${esc(q.customer)}</button>
+                  <div class="cell-sub tnum">${esc(q.id)} · ${esc(q.date)}</div></td>
                 <td class="num cell-strong tnum c-val">${baht(q.total)}</td>
                 <td class="c-status">${getStatusPill(q.status)}</td>
-              </tr>`).join('') || `<tr><td colspan="4">${emptyBody(L('noDocuments'), '')}</td></tr>`}</tbody>
+              </tr>`).join('') || `<tr><td colspan="3">${emptyBody(L('noDocuments'), '')}</td></tr>`}</tbody>
           </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="card-title">${th ? 'ช่องทางการอนุมัติ' : 'Approval funnel'}</span></div>
-        <div class="card-pad">
-          <div class="funnel">
-            ${funnelRow(th ? 'สร้างเอกสาร' : 'Created', totalDocs, totalDocs)}
-            ${funnelRow(th ? 'ส่งตรวจสอบ' : 'Submitted', submitted, totalDocs)}
-            ${funnelRow(th ? 'อนุมัติแล้ว' : 'Approved', c.approved, totalDocs, 'var(--st-approved)')}
-          </div>
-          <p class="muted" style="font-size:var(--t-micro);margin-top:12px;">
-            ${th ? `ปฏิเสธ ${c.rejected} · ร่าง ${c.draft}` : `${c.rejected} rejected · ${c.draft} draft`}
-          </p>
         </div>
       </div>
     </div>`;
@@ -855,39 +832,6 @@ function barChartSVG(data) {
     <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="var(--line-3)" stroke-width="1"/>
     ${bars}
   </svg>`;
-}
-
-function donutChartSVG(segments, total, centerLabel) {
-  const r = 52, sw = 20, cx = 80, cy = 80;
-  const circ = 2 * Math.PI * r;
-  const sum = segments.reduce((s, x) => s + x.value, 0) || 1;
-  let acc = 0;
-  const arcs = segments.filter(s => s.value > 0).map(s => {
-    const len = s.value / sum * circ;
-    const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${sw}" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}"/>`;
-    acc += len;
-    return seg;
-  }).join('');
-  const legend = segments.map(s => `
-    <div class="li"><span class="dot" style="background:${s.color};"></span>${esc(s.label)}
-      <b class="tnum">${s.value}</b><span class="pct">${Math.round(s.value / sum * 100)}%</span></div>`).join('');
-  return `<div class="donut-wrap">
-    <svg class="donut-svg" viewBox="0 0 160 160" role="img" aria-label="${getLang() === 'th' ? 'สัดส่วนสถานะเอกสาร' : 'Document status breakdown'}">
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--surface-3)" stroke-width="${sw}"/>
-      <g transform="rotate(-90 ${cx} ${cy})">${arcs}</g>
-      <text x="${cx}" y="${cy - 1}" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)">${total}</text>
-      <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="10" fill="var(--ink-3)">${esc(centerLabel)}</text>
-    </svg>
-    <div class="donut-legend">${legend}</div>
-  </div>`;
-}
-
-function funnelRow(label, value, base, color) {
-  const pct = base ? (value / base * 100) : 0;
-  return `<div>
-    <div class="fn-top"><span>${esc(label)}</span><b>${value}</b></div>
-    <div class="fn-bar" style="width:${Math.max(pct, 6).toFixed(1)}%;${color ? `background:${color};` : ''}">${Math.round(pct)}%</div>
-  </div>`;
 }
 
 function stat(label, value, accent, sub) {
@@ -1227,20 +1171,20 @@ function renderCustomersView() {
     ${!customers.length ? emptyState(L('noCustomers'), L('addFirstCustomer'), 'users') : `
     <div class="card">
       <div class="table-wrap">
-        <table class="table" style="min-width:600px;">
+        <table class="table phone-cards" style="min-width:600px;">
           <thead><tr>
             <th>${L('name')}</th><th>${L('type')}</th><th>${L('email')}</th><th>${L('phone')}</th><th>${L('taxId')}</th><th>${L('actions')}</th>
           </tr></thead>
           <tbody>${customers.map(c => `
             <tr>
-              <td><div class="cell-strong">${esc(c.name)}</div><div class="cell-sub">${esc(c.id)}</div></td>
-              <td>${c.type === 'company'
+              <td class="c-main"><div class="cell-strong">${esc(c.name)}</div><div class="cell-sub">${esc(c.id)}</div></td>
+              <td class="c-sub">${c.type === 'company'
                 ? `<span class="pill pill-plain pill-neutral">${L('company')}</span>`
                 : `<span class="pill pill-plain pill-brand">${L('individual')}</span>`}</td>
-              <td class="muted">${esc(c.email) || '—'}</td>
-              <td class="muted">${esc(c.phone) || '—'}</td>
-              <td class="muted tnum">${esc(c.taxId) || '—'}</td>
-              <td style="white-space:nowrap;">
+              <td class="muted c-sub">${esc(c.email) || '—'}</td>
+              <td class="muted c-sub">${esc(c.phone) || '—'}</td>
+              <td class="muted tnum c-sub">${esc(c.taxId) || '—'}</td>
+              <td class="c-act" style="white-space:nowrap;">
                 <button class="act act-primary" onclick="viewCustomer('${c.id}')">${L('view')}</button>
                 <button class="act act-warn" onclick="editCustomer('${c.id}')">${L('edit')}</button>
                 <button class="act act-danger" onclick="deleteCustomer('${c.id}')">${L('delete')}</button>
@@ -1430,7 +1374,7 @@ function renderUsersView() {
   <div style="max-width:960px;margin:0 auto;width:100%;" class="stack">
     <div class="view-head">
       <div>
-        <h1>${th ? 'ผู้ดูแลระบบ' : 'Admin'}</h1>
+        <h1>${L('grpAdmin')}</h1>
         <p>${th ? 'จัดการทีมงาน สิทธิ์ ข้อมูลบริษัท บันทึกการใช้งาน และคลังข้อมูลเก่า' : 'Team, roles, company profile, activity log and archive'}</p>
       </div>
     </div>
@@ -1455,7 +1399,7 @@ function renderTeamPanel(showRoleBar) {
       <div class="rc"><div class="n">–</div><div class="l">Sales</div></div>
       <div class="rc"><div class="n">–</div><div class="l">Technician</div></div>
       <div class="rc"><div class="n">–</div><div class="l">Manager</div></div>
-      <div class="rc"><div class="n">–</div><div class="l">Admin</div></div>
+      <div class="rc"><div class="n">–</div><div class="l">Director</div></div>
     </div>` : ''}
 
     <div class="card card-pad stack">
@@ -1471,7 +1415,7 @@ function renderTeamPanel(showRoleBar) {
           <select id="au_role" class="select">
             <option value="sales">Sales</option>
             <option value="technician">Technician</option>
-            ${!isManager ? '<option value="manager">Manager</option><option value="admin">Admin</option>' : ''}
+            ${!isManager ? '<option value="manager">Manager</option><option value="admin">Director</option>' : ''}
           </select>
         </div>
       </div>
@@ -1689,7 +1633,7 @@ function adminLoadUsers() {
             <select class="select" style="width:auto;padding:5px 8px;font-size:var(--t-micro);" data-uid="${esc(uid)}" data-role="${esc(u.role)}" onchange="adminSaveRole(this.dataset.uid,this.dataset.role,this)">
               <option value="sales" ${u.role === 'sales' ? 'selected' : ''}>Sales</option>
               <option value="technician" ${u.role === 'technician' ? 'selected' : ''}>Technician</option>
-              ${!isManager ? `<option value="manager" ${u.role === 'manager' ? 'selected' : ''}>Manager</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>` : ''}
+              ${!isManager ? `<option value="manager" ${u.role === 'manager' ? 'selected' : ''}>Manager</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Director</option>` : ''}
             </select>
           </td>
         </tr>`).join('');
@@ -1707,7 +1651,7 @@ function adminLoadUsers() {
           <div class="rc"><div class="n">${k.sales}</div><div class="l">Sales</div></div>
           <div class="rc"><div class="n">${k.technician}</div><div class="l">Technician</div></div>
           <div class="rc"><div class="n">${k.manager}</div><div class="l">Manager</div></div>
-          <div class="rc"><div class="n">${k.admin}</div><div class="l">Admin</div></div>`;
+          <div class="rc"><div class="n">${k.admin}</div><div class="l">Director</div></div>`;
       }
     }).catch(err => {
       container.innerHTML = `<p class="alert-err">Error: ${esc(err.message)}</p>`;
@@ -1719,7 +1663,7 @@ function adminSaveRole(uid, currentRole, sel) {
   const newRole = sel.value;
   const isManager = sessionStorage.getItem('userRole') === 'manager';
   if (isManager && (newRole === 'admin' || newRole === 'manager')) {
-    showNotification('⚠️ Managers cannot assign Admin or Manager roles');
+    showNotification('⚠️ Managers cannot assign Director or Manager roles');
     sel.value = currentRole; return;
   }
   database.ref('users/' + uid + '/role').set(newRole)
@@ -1799,7 +1743,7 @@ function poResultsHTML() {
       <td class="muted c-hide">${itemsText(po.items.length)}</td>
       <td class="num cell-strong tnum c-val">${baht(po.total)}</td>
       <td class="c-status">${`<span class="pill ${poPill[po.status] || 'pill-neutral'}">${poLbl[po.status] || po.status}</span>`}
-        ${po.linkedInvoiceId ? `<div style="margin-top:3px;"><button class="act act-primary" onclick="currentView='bills';renderApp()">→ ${esc(po.linkedInvoiceId)}</button></div>` : ''}</td>
+        ${po.linkedInvoiceId ? `<div style="margin-top:3px;"><button class="act act-primary" onclick="viewQuotation('${esc(po.linkedInvoiceId)}')">→ ${esc(po.linkedInvoiceId)}</button></div>` : ''}</td>
       <td class="c-act" style="white-space:nowrap;">${orderActions(actions.join(''))}</td>
     </tr>`;
   }).join('');
@@ -2007,7 +1951,7 @@ function getDocTypeBadge(docType) {
 // "3 items" / "3 รายการ"
 function itemsText(n) { return getLang() === 'th' ? `${n} รายการ` : `${n} item${n === 1 ? '' : 's'}`; }
 function getRoleLabel(role) {
-  return { admin:'Admin', manager:'Manager', sales:'Sales', technician:'Technician' }[role] || 'Sales';
+  return { admin:'Director', manager:'Manager', sales:'Sales', technician:'Technician' }[role] || 'Sales';
 }
 
 // One order for row buttons everywhere, whatever the role: the main action first,
@@ -2038,7 +1982,7 @@ function getActionButtons(q) {
       if (q.status === 'rejected') b.push(mk(L('resubmit'), `fixAndResubmit('${q.id}')`, 'act-primary act-strong'));
     }
   }
-  if (role === 'technician' && q.status === 'pending') {
+  if (role === 'technician' && canDecide(q)) {
     b.push(mk(L('approve'), `approveQuotation('${q.id}')`, 'act-pos act-strong'));
     b.push(mk(L('reject'), `rejectQuotation('${q.id}')`, 'act-danger act-strong'));
   }
@@ -2050,7 +1994,7 @@ function getActionButtons(q) {
         : mk(L('submit'), `submitForApproval('${q.id}')`, 'act-primary act-strong'));
       b.push(mk(L('del'), `deleteQuotation('${q.id}')`, 'act-danger'));
     }
-    if (q.status === 'pending') {
+    if (canDecide(q)) {
       b.push(mk(L('edit'), `editQuotation('${q.id}')`, 'act-warn'));
       b.push(mk(L('approve'), `approveQuotation('${q.id}')`, 'act-pos act-strong'));
       b.push(mk(L('reject'), `rejectQuotation('${q.id}')`, 'act-danger act-strong'));
@@ -2202,17 +2146,17 @@ function renderProductsPanel() {
     ${!products.length ? emptyState(L('noProducts'), L('productsHint'), 'box') : `
     <div class="card">
       <div class="table-wrap">
-        <table class="table" style="min-width:560px;">
+        <table class="table phone-cards" style="min-width:560px;">
           <thead><tr>
             <th>${L('name')}</th><th>${L('descriptionLbl')}</th><th>${L('unit')}</th><th class="num">${L('priceCol')}</th><th>${L('actions')}</th>
           </tr></thead>
           <tbody>${products.map(p => `
             <tr>
-              <td class="cell-strong">${esc(p.name)}</td>
-              <td class="muted">${esc(p.description) || '—'}</td>
-              <td class="muted">${esc(p.unit) || '—'}</td>
-              <td class="num cell-strong tnum">${baht(p.price)}</td>
-              <td style="white-space:nowrap;">
+              <td class="cell-strong c-main">${esc(p.name)}</td>
+              <td class="muted c-sub">${esc(p.description) || '—'}</td>
+              <td class="muted c-sub">${esc(p.unit) || '—'}</td>
+              <td class="num cell-strong tnum c-val">${baht(p.price)}</td>
+              <td class="c-act" style="white-space:nowrap;">
                 <button class="act act-warn" onclick="editProduct('${p.id}')">${L('edit')}</button>
                 <button class="act act-danger" onclick="deleteProduct('${p.id}')">${L('delete')}</button>
               </td>

@@ -55,8 +55,11 @@
     const _email = sessionStorage.getItem('userEmail');
 
     if (!_role || !_email) {
+      // Not signed in: a QR link (?doc=) or the installed app goes straight to sign-in;
+      // anyone else gets the front page first.
       const _doc = new URLSearchParams(window.location.search).get('doc');
-      window.location.href = 'login.html' + (_doc ? '?doc=' + _doc : '');
+      const _installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+      window.location.href = _doc ? 'login.html?doc=' + encodeURIComponent(_doc) : (_installed ? 'login.html' : 'welcome.html');
     }
 
     window.logout = async function() {
@@ -71,7 +74,7 @@
 
     // Role is assigned by Admin in Firebase only — read-only in the app.
     window.toggleRole = function() {
-      alert('Role switching is disabled. Your role is assigned by the Admin.');
+      alert('Role switching is disabled. Your role is assigned by the Director.');
     };
   </script>
 </body>

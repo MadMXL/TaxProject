@@ -12,7 +12,7 @@ Serve `project/bills-tax-SAFE/` as the web root (the service worker registers at
 
 ```bash
 cd project/bills-tax-SAFE && python -m http.server 8000
-# http://localhost:8000/login.html
+# http://localhost:8000/  (front page) or /login.html
 ```
 
 VS Code Live Server or `npx serve` also work. Login requires a real Firebase Auth account; the role comes from `users/{uid}/role` in the database.
@@ -45,13 +45,14 @@ Test cases and their link to the process diagrams are in `tests/TEST-CASES.md`; 
 - `js/report.js` — Monthly Report: revenue from approved documents per month, email (mailto) and PDF export.
 - `js/tasks.js` — "Waiting for you": `myTasks(role)` lists what is waiting for that role (documents to approve, rejected to fix, requests to approve/order/receive, overdue, low stock…), most urgent first; `tasksPanel()` is shown at the top of each role's home page (Overview, or Bills & Invoices). Its EN/TH strings are merged into `LANG` at the top of the file.
 - `js/app.js` — bootstrap on `DOMContentLoaded` (localStorage → Firebase → render → realtime listeners), localStorage persistence, `?doc=` QR deep-link handler.
+- `welcome.html` + `css/welcome.css` — the front page for visitors who are not signed in (`index.html` sends them here; a `?doc=` QR link or the installed app goes straight to `login.html`, and a signed-in user straight to the app). Static and bilingual with its own EN/TH strings, sharing `appLang` with the app; the sample invoice in it is illustration only.
 - `login.html` — has its own inline copy of the Firebase config; signs in and writes `userId/userEmail/userRole/userName` to `sessionStorage`. `index.html` redirects back to login if they're missing. `admin.html` is just a redirect (admin tools are now in-app).
 
 **Data flow.** Each list is a JS array that is written whole: mutate the array → persist to localStorage → `database.ref('<list>').set(array)`. Realtime `on('value')` listeners replace the arrays and call `debouncedRender()`, which skips re-rendering while `currentView === 'new'` so typing isn't lost. `renderApp()` also snapshots/restores the document form (`captureDocForm` / `fillDocForm`). When adding a new list, wire it into `SYNCED_ARRAYS`, `DATA_LISTS` (functions.js), `ARCHIVE_LISTS`, localStorage save/load, and `database.rules.json`.
 
 **Soft delete.** Nothing is erased: `removeWithUndo()` moves records to `archive/<list>/<id>` with `inactiveAt/inactiveBy/inactiveReason` (`deleted` | `archived`); the Admin → Archive tab restores them. The archive is fetched only on demand.
 
-**Roles** (`admin`, `manager`, `sales`, `technician`) are read from `sessionStorage.userRole`. `navModel(role)` in ui.js is the single source for which pages each role sees (sidebar, phone tab bar + More sheet, command palette); `allowedViews()` guards `switchView`/`renderApp`. This is client-side only; the real enforcement is `database.rules.json`, which must be deployed manually in the Firebase Console (see `SECURITY.md`).
+**Roles** (`admin`, `manager`, `sales`, `technician`) are read from `sessionStorage.userRole`. The `admin` role is shown to users as **Director** (ผู้อำนวยการ), and its sidebar section as **Management**; the stored key stays `admin`. `navModel(role)` in ui.js is the single source for which pages each role sees (sidebar, phone tab bar + More sheet, command palette); `allowedViews()` guards `switchView`/`renderApp`. This is client-side only; the real enforcement is `database.rules.json`, which must be deployed manually in the Firebase Console (see `SECURITY.md`).
 
 **Documents** (`quotations` node) have `docType` `quotation` | `bill` | `invoice` | `tax-invoice` and status flow `draft → pending → approved | rejected`. A quotation is never revenue (use `isSale(q)` when summing income); once approved the customer accepts it (opens a job, `jobId` ↔ `fromQuotation`) or declines it. VAT is a flat 7% (`tax = round2(subtotal × 0.07)` when `vat`); money is THB to 2 decimals; `date` is local `YYYY-MM-DD`, `…At` is ISO UTC, `…By` is the user's email. Full schema: `DATA-DICTIONARY.md` — keep it in sync with any field change.
 

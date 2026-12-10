@@ -335,8 +335,27 @@ function editQuotation(id) {
     window.scrollTo(0, 0);
 }
 
+// Deleting the invoice a job was converted into puts that job back to In progress,
+// so it can be converted again or deleted (a completed job has no Delete button).
+// Undo, or a restore from the Archive tab, links them again (relinkJob).
 function deleteQuotation(id) {
-    removeWithUndo('quotations', id, L('docDeleted'));
+    const q = quotations.find(x => x.id === id);
+    const job = q && q.fromPO && purchaseOrders.find(p => p.id === q.fromPO && p.linkedInvoiceId === id);
+    if (job) {
+        job.status = 'in-progress';
+        job.linkedInvoiceId = null;
+        DATA_LISTS.purchaseOrders.persist();
+    }
+    removeWithUndo('quotations', id, L('docDeleted'), renderApp, job ? Lf('jobReopened', { id: job.id }) : '');
+}
+
+// A restored invoice goes back onto its job, unless the job has since been converted again or deleted.
+function relinkJob(q) {
+    const job = q && q.fromPO && purchaseOrders.find(p => p.id === q.fromPO);
+    if (!job || job.linkedInvoiceId) return;
+    job.status = 'completed';
+    job.linkedInvoiceId = q.id;
+    DATA_LISTS.purchaseOrders.persist();
 }
 
 // ── Delete with Undo (soft delete) ────────────────────────────
@@ -354,7 +373,7 @@ const DATA_LISTS = {
     stockItems:     { get: () => stockItems,     set: v => { stockItems = v; },     persist: () => persistStock() },
 };
 
-function removeWithUndo(listName, id, message, refresh = renderApp) {
+function removeWithUndo(listName, id, message, refresh = renderApp, detail = '') {
     const list = DATA_LISTS[listName];
     const current = list.get();
     const index = current.findIndex(x => x.id === id);
@@ -366,6 +385,7 @@ function removeWithUndo(listName, id, message, refresh = renderApp) {
     refresh();
 
     showNotification('✅ ' + message, {
+        ...(detail ? { detail } : {}),
         action: {
             label: L('undo'),
             onClick: () => {
@@ -375,6 +395,89 @@ function removeWithUndo(listName, id, message, refresh = renderApp) {
                 }
             },
         },
+    });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SAMPLE DATA ONLY
+// ═══════════════════════════════════════════════════════════════
+// Older builds shipped real customer and supplier details in the seed, and copies
+// live on in localStorage, Firebase and the archive. Seed records keep their ids
+// (CUST001, DOC-2026-0912, STK-001 …), so each one is put back to the sample values
+// in SEED by id. A value it replaces (an old customer name, email, tax ID or supplier)
+// is then replaced wherever another record copied it exactly, e.g. a newer invoice for
+// that customer or a supplier price. Only those text fields change; nothing is removed.
+// The old values are never written in this file, so the public code holds none of them.
+const SEED_FIELDS = {
+    customers:        ['name', 'email', 'phone', 'address', 'taxId'],
+    quotations:       ['customer', 'customerEmail', 'taxId'],
+    stockItems:       ['supplier'],
+    stockMoves:       ['note'],
+    purchaseRequests: ['supplier', 'note'],
+};
+const SWAP_FIELDS = new Set(['name', 'email', 'phone', 'address', 'taxId', 'customer', 'customerEmail', 'customerAddress', 'supplier']);
+const seedSwaps = new Map();   // old value → sample value, gathered this session
+
+// Scrubs the given lists ({ listName: array }) in place; returns the names of the lists it changed.
+function scrubRecords(lists) {
+    const changed = new Set();
+    for (const [name, fields] of Object.entries(SEED_FIELDS)) {
+        if (!lists[name]) continue;
+        const seedById = new Map(SEED[name].map(r => [r.id, r]));
+        lists[name].forEach(r => {
+            const s = r && seedById.get(r.id);
+            if (!s) return;
+            fields.forEach(f => {
+                if (!(f in s) || typeof r[f] !== 'string' || r[f] === s[f]) return;
+                if (r[f] && f !== 'note') seedSwaps.set(r[f], s[f]);
+                r[f] = s[f];
+                changed.add(name);
+            });
+        });
+    }
+    if (seedSwaps.size) {
+        for (const [name, list] of Object.entries(lists)) {
+            list.forEach(r => {
+                if (!r || typeof r !== 'object') return;
+                for (const f of SWAP_FIELDS) {
+                    if (typeof r[f] === 'string' && seedSwaps.has(r[f])) { r[f] = seedSwaps.get(r[f]); changed.add(name); }
+                }
+            });
+        }
+    }
+    return changed;
+}
+
+const SCRUB_LISTS = ['quotations', 'customers', 'purchaseOrders', 'poCosts', 'materialPrices', 'stockItems', 'stockMoves', 'purchaseRequests'];
+const SCRUB_PERSIST = {
+    stockMoves: () => persistStock(),
+    purchaseRequests: () => persistPurchases(),
+};
+
+// The live lists: scrub, then save and sync whatever changed. Safe to call on every load.
+// (A role the database rules don't let write a list just sees the samples; the next
+// Sales / Manager / Admin sign-in writes them back.)
+function scrubSeedRecords() {
+    const get = { stockMoves: () => stockMoves, purchaseRequests: () => purchaseRequests };
+    const lists = {};
+    SCRUB_LISTS.forEach(n => { const v = DATA_LISTS[n] ? DATA_LISTS[n].get() : get[n](); if (Array.isArray(v)) lists[n] = v; });
+    const changed = scrubRecords(lists);
+    changed.forEach(n => (SCRUB_PERSIST[n] || DATA_LISTS[n].persist)());
+    return changed;
+}
+
+// The archive (Admin → Archive) is fetched on demand; scrub what was fetched and write back changed records.
+function scrubArchive() {
+    ARCHIVE_LISTS.forEach(listName => {
+        const bucket = archive[listName];
+        if (!bucket) return;
+        const recs = Object.values(bucket);
+        const before = recs.map(r => JSON.stringify(r));
+        if (!scrubRecords({ [listName]: recs }).size) return;
+        const updates = {};
+        recs.forEach((r, i) => { if (JSON.stringify(r) !== before[i]) updates[r.id] = r; });
+        saveArchiveLocal();
+        if (isFirebaseEnabled) database.ref('archive/' + listName).update(updates).catch(e => console.warn('archive scrub failed', e));
     });
 }
 
@@ -438,6 +541,7 @@ function restoreRecord(listName, id, index, quiet = false) {
     next.splice(Math.min(at, next.length), 0, item);
     list.set(next);
     list.persist();
+    if (listName === 'quotations') relinkJob(item);
     delete archive[listName][id];
     saveArchiveLocal();
     if (isFirebaseEnabled && !quiet) database.ref('archive/' + listName + '/' + id).remove().catch(e => console.warn('archive remove failed', e));
@@ -460,13 +564,14 @@ function loadArchive(force = false) {
         try { archive = JSON.parse(localStorage.getItem('archive') || '{}') || {}; } catch (e) { archive = {}; }
         Object.keys(archive).forEach(l => { archive[l] = safeArchiveList(archive[l]); });
         archiveLoaded = true;
+        scrubArchive();
         return Promise.resolve();
     }
     return Promise.all(ARCHIVE_LISTS.map(listName =>
         database.ref('archive/' + listName).orderByChild('inactiveAt').limitToLast(ARCHIVE_PAGE).once('value')
             .then(snap => { archive[listName] = safeArchiveList(snap.val()); })  // includes this session's pending writes
             .catch(e => console.warn('archive load failed', listName, e))
-    )).then(() => { archiveLoaded = true; });
+    )).then(() => { archiveLoaded = true; scrubArchive(); });
 }
 
 // The "dead data" query: closed records dated before the cut-off — approved or
@@ -559,12 +664,12 @@ function viewQuotation(id) {
 
     const modal = `
     <div id="viewModal" class="scrim" onclick="if(event.target.id==='viewModal')closeViewModal()">
-      <div class="sheet">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
         <div class="sheet-head">
-          <div><div class="k">${typeLabel}</div><div class="h tnum">${esc(q.id)}</div></div>
+          <div><div class="k">${typeLabel}</div><div id="viewTitle" class="h tnum">${esc(q.id)}</div></div>
           <div style="display:flex;align-items:center;gap:8px;">
             ${getStatusPill(q.status)}
-            <button class="sheet-x" onclick="closeViewModal()">${icon('x','')}</button>
+            <button class="sheet-x" onclick="closeViewModal()" aria-label="${L('close')}">${icon('x','')}</button>
           </div>
         </div>
         <div class="sheet-body">
@@ -594,10 +699,16 @@ function viewQuotation(id) {
             </div>
           </div>
         </div>
+        ${canDecide(q) ? `
+        <div class="sheet-foot sheet-foot-decide">
+          <button class="btn btn-danger" onclick="decideInView('${q.id}', false)">${icon('x')}${L('reject')}</button>
+          <button class="btn btn-secondary foot-push" onclick="generatePDF('${q.id}')">${icon('download')}${L('pdf')}</button>
+          <button class="btn btn-primary foot-main" onclick="decideInView('${q.id}', true)">${icon('check')}${L('approve')}</button>
+        </div>` : `
         <div class="sheet-foot">
           <button class="btn btn-primary btn-block" onclick="generatePDF('${q.id}')">${icon('download')}${L('exportPDF')}</button>
           <button class="btn btn-secondary" onclick="closeViewModal()">${L('close')}</button>
-        </div>
+        </div>`}
       </div>
     </div>`;
 
@@ -669,31 +780,47 @@ async function submitForApproval(quotationId) {
     commitWorkflow('✅ ' + L('submittedMsg'));
 }
 
+// Who may approve or reject: a Technician, Manager or Admin, while the document is pending.
+// The list row (getActionButtons) and the document view both ask this.
+function canDecide(q) {
+    return !!q && q.status === 'pending' && ['technician', 'manager', 'admin'].includes(currentRole());
+}
+
+// Both resolve true once the status has changed, false if the user cancelled.
 async function approveQuotation(quotationId) {
     const quotation = quotations.find(q => q.id === quotationId);
-    if (!quotation) { showNotification('❌ ' + L('notFound')); return; }
-    if (!(await confirmDialog({ title: L('approveTitle'), message: `${quotation.id} · ${quotation.customer} · ฿${fmt(quotation.total)}`, confirmLabel: L('approve') }))) return;
+    if (!quotation) { showNotification('❌ ' + L('notFound')); return false; }
+    const what = `${quotation.id} · ${quotation.customer} · ${itemsText((quotation.items || []).length)} · ฿${fmt(quotation.total)}`;
+    if (!(await confirmDialog({ title: L('approveTitle'), message: what, confirmLabel: L('approve') }))) return false;
 
     quotation.status = 'approved';
     quotation.approvedAt = new Date().toISOString();
     quotation.approvedBy = sessionStorage.getItem('userEmail');
     commitWorkflow('✅ ' + L('approvedMsg'));
+    return true;
 }
 
 async function rejectQuotation(quotationId) {
     const quotation = quotations.find(q => q.id === quotationId);
-    if (!quotation) { showNotification('❌ ' + L('notFound')); return; }
+    if (!quotation) { showNotification('❌ ' + L('notFound')); return false; }
     const reason = await confirmDialog({
         title: L('rejectTitle'), message: `${quotation.id} · ${quotation.customer}`,
         confirmLabel: L('reject'), danger: true, input: { label: L('rejectReason') },
     });
-    if (!reason) return;
+    if (!reason) return false;
 
     quotation.status = 'rejected';
     quotation.rejectedAt = new Date().toISOString();
     quotation.rejectedBy = sessionStorage.getItem('userEmail');
     quotation.rejectionReason = reason;
     commitWorkflow('❌ ' + L('rejectedMsg'));
+    return true;
+}
+
+// Approve / Reject pressed inside the document view: the confirm dialog opens over the
+// document, and the view closes only once the answer is saved (Cancel leaves it open).
+async function decideInView(id, approve) {
+    if (await (approve ? approveQuotation(id) : rejectQuotation(id))) closeViewModal();
 }
 
 async function redoQuotation(quotationId) {
@@ -1311,11 +1438,14 @@ async function convertPOToInvoice(id) {
     if (!po) return;
     if (!(await confirmDialog({ title: L('convertTitle'), message: `${po.id} · ${po.customer} — ${L('convertMsg')}`, confirmLabel: L('convertInvoice') }))) return;
 
-    // Create invoice from PO
+    // Create invoice from PO. The number must not repeat a deleted (archived) one,
+    // or restoring that one later would clash, so the archive is checked too.
+    await loadArchive();
     const now = new Date();
     const date = now.toISOString().slice(0,10).replace(/-/g,'');
-    const seq = String(quotations.length + 1).padStart(3, '0');
-    const invoiceId = `QT${date}${seq}`;
+    const taken = id => quotations.some(q => q.id === id) || !!(archive.quotations && archive.quotations[id]);
+    let n = quotations.length + 1, invoiceId;
+    do { invoiceId = `QT${date}${String(n++).padStart(3, '0')}`; } while (taken(invoiceId));
 
     // A job opened from a quotation carries the customer's details through to the invoice.
     const src = po.fromQuotation ? quotations.find(q => q.id === po.fromQuotation) : null;

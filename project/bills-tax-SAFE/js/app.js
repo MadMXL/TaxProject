@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     loadFromLocalStorage();
     
     await loadFromFirebase();
+    scrubSeedRecords();   // old builds' real seed details → sample values (functions.js)
     
     console.log('📊 Loaded ' + quotations.length + ' quotations');
     
@@ -101,7 +102,7 @@ function checkQRParam() {
                     .then(snap => {
                         const r = snap.val();
                         showNotification(r ? `⚠️ ${docId} was ${r.inactiveReason} on ${String(r.inactiveAt).slice(0, 10)}` : 'Document not found: ' + docId,
-                            r ? { detail: 'Admin → Archive to restore it' } : {});
+                            r ? { detail: 'Management → Archive to restore it' } : {});
                     })
                     .catch(() => showNotification('Document not found: ' + docId));
             } else {

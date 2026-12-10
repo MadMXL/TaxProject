@@ -12,7 +12,7 @@
 <rect x="266" y="88" width="250" height="1107" fill="#FFFFFF" stroke="#8C95A3" stroke-width="1"/>
 <rect x="266" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
 <text x="391" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">Sales</text>
-<text x="391" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">also Manager, Admin</text>
+<text x="391" y="127" font-size="11.5" fill="#D6DAE0" text-anchor="middle">also Manager, Director</text>
 <rect x="516" y="88" width="250" height="1107" fill="#EEF3FB" stroke="#8C95A3" stroke-width="1"/>
 <rect x="516" y="88" width="250" height="50" fill="#1F2937" stroke="#8C95A3" stroke-width="1"/>
 <text x="641" y="110" font-size="14.5" font-weight="700" fill="#fff" text-anchor="middle">SmartLedger</text>
@@ -57,7 +57,7 @@
 <text x="391" y="946.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Overdue</tspan> filter, Overview card</text>
 <text x="391" y="963.05" font-size="13" fill="#1F2937" text-anchor="middle">and a sign-in notice</text>
 <path d="M288,1109.1 H484 L494,1119.1 V1170.1 H288 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M484,1109.1 V1119.1 H494" fill="none" stroke="#B79A3B" stroke-width="1"/>
-<text x="391" y="1128.625" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">Manager or Admin can <tspan font-weight="700">Void</tspan> a</text>
+<text x="391" y="1128.625" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">Manager or Director can <tspan font-weight="700">Void</tspan> a</text>
 <text x="391" y="1143.625" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">wrong payment with a reason; the</text>
 <text x="391" y="1158.625" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">balance comes back.</text>
 <path d="M38,1116.6 H234 L244,1126.6 V1162.6 H38 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M234,1116.6 V1126.6 H244" fill="none" stroke="#B79A3B" stroke-width="1"/>

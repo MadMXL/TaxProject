@@ -1,9 +1,11 @@
-const CACHE_NAME = 'baigamgab-v12';
+const CACHE_NAME = 'baigamgab-v14';
 const urlsToCache = [
   '/index.html',
   '/login.html',
+  '/welcome.html',
   '/admin.html',
   '/css/styles.css',
+  '/css/welcome.css',
   '/js/brand.js',
   '/js/data.js',
   '/js/firebase-config.js',

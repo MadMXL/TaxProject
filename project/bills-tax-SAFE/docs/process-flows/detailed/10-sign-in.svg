@@ -43,7 +43,7 @@
 <text x="641" y="578.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">users/{uid}/role</tspan></text>
 <rect x="288" y="636" width="206" height="84" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>
 <text x="391" y="657.05" font-size="13" fill="#1F2937" text-anchor="middle">Open the role’s home page:</text>
-<text x="391" y="674.05" font-size="13" fill="#1F2937" text-anchor="middle">Admin, Manager → <tspan font-weight="700">Overview</tspan>;</text>
+<text x="391" y="674.05" font-size="13" fill="#1F2937" text-anchor="middle">Director, Manager → <tspan font-weight="700">Overview</tspan>;</text>
 <text x="391" y="691.05" font-size="13" fill="#1F2937" text-anchor="middle">Sales, Technician → <tspan font-weight="700">Bills</tspan> <tspan font-weight="700">&amp;</tspan></text>
 <text x="391" y="708.05" font-size="13" fill="#1F2937" text-anchor="middle"><tspan font-weight="700">Invoices</tspan></text>
 <rect x="38" y="766" width="206" height="50" rx="10" fill="#fff" stroke="#374151" stroke-width="1.5"/>

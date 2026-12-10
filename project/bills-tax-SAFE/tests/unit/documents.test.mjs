@@ -146,3 +146,61 @@ test('UT-D15 row buttons: same order for every role — main action, View, PDF, 
   assert.deepEqual(order('technician', { status: 'pending' }), ['approveQuotation', 'viewQuotation', 'generatePDF', 'rejectQuotation']);
   assert.deepEqual(order('sales', { status: 'rejected' }), ['fixAndResubmit', 'viewQuotation', 'generatePDF', 'editQuotation', 'deleteQuotation']);
 });
+
+test('UT-D16 who may approve or reject (list row and document view): Technician, Manager, Admin, only while pending', () => {
+  const can = (role, status) => setup({ role }).run(`canDecide(${JSON.stringify(doc({ status }))})`);
+  for (const role of ['technician', 'manager', 'admin']) {
+    assert.equal(can(role, 'pending'), true, role + ' decides a pending document');
+    for (const status of ['draft', 'approved', 'rejected']) assert.equal(can(role, status), false, `${role} · ${status}`);
+  }
+  assert.equal(can('sales', 'pending'), false, 'Sales never approves');
+});
+
+test('UT-D17 deleting a job\'s invoice puts the job back in progress; Undo links them again; a new invoice gets a new number', async () => {
+  const app = setup({ role: 'admin', data: {
+    purchaseOrders: [{ id: 'PO20261120001', date: '2026-11-20', customer: 'ACME Co., Ltd.', items: [{ name: 'Service', qty: 1, price: 1000 }],
+      subtotal: 1000, tax: 70, total: 1070, status: 'in-progress' }],
+  } });
+  await app.run(`convertPOToInvoice('PO20261120001')`);
+  const first = app.get('quotations[0].id');
+
+  app.run(`deleteQuotation('${first}')`);
+  assert.equal(app.get('quotations.length'), 0);
+  assert.deepEqual([app.get('purchaseOrders[0].status'), app.get('purchaseOrders[0].linkedInvoiceId')], ['in-progress', null]);
+  assert.match(app.notes.at(-1).opts.detail, /PO20261120001 is back in progress/);
+
+  app.notes.at(-1).opts.action.onClick();   // Undo
+  assert.equal(app.get('quotations[0].id'), first);
+  assert.deepEqual([app.get('purchaseOrders[0].status'), app.get('purchaseOrders[0].linkedInvoiceId')], ['completed', first]);
+
+  app.run(`deleteQuotation('${first}')`);
+  await app.run(`convertPOToInvoice('PO20261120001')`);
+  const second = app.get('quotations[0].id');
+  assert.notEqual(second, first, 'the deleted invoice keeps its number');
+  assert.equal(app.get('purchaseOrders[0].linkedInvoiceId'), second);
+  assert.equal(app.run(`restoreRecord('quotations', '${first}')`), true, 'the old one can still be restored');
+  assert.equal(app.get('purchaseOrders[0].linkedInvoiceId'), second, '…without taking the job from the new invoice');
+});
+
+test('UT-D18 records from an old seed are put back to the sample details, and copies of the old values too; nothing else changes', () => {
+  const OLD = { name: 'Old Co.', email: 'old@old.test', tax: '9-9999-99999-99-9', sup: 'Old Supplier' };
+  const app = setup({ data: {
+    customers: [{ id: 'CUST001', name: OLD.name, email: OLD.email, phone: '01', address: 'old', taxId: OLD.tax, type: 'company' },
+                { id: 'CUST1700000000000', name: 'max', email: 'max@x.test', phone: '', address: '', taxId: '', type: 'individual' }],
+    quotations: [doc({ id: 'DOC-2026-0912', customer: OLD.name, customerEmail: OLD.email, taxId: OLD.tax, total: 48150 }),
+                 doc({ id: 'QT20261203017', customer: OLD.name, taxId: OLD.tax, total: 999 }),
+                 doc({ id: 'QT20261203018', customer: 'max', taxId: '' })],
+    stockItems: [{ id: 'STK-001', name: 'x', supplier: OLD.sup, qty: 1, minQty: 0 }],
+    materialPrices: [{ id: 'MAT-1', materialName: 'x', supplier: OLD.sup, pricePerUnit: 10 }],
+  } });
+  const seedCust = app.get('SEED.customers[0]');
+  assert.deepEqual(app.get('[...scrubSeedRecords()].sort()'), ['customers', 'materialPrices', 'quotations', 'stockItems']);
+  assert.equal(app.get('customers[0].name'), seedCust.name);
+  assert.equal(app.get('customers[0].taxId'), seedCust.taxId);
+  assert.deepEqual(app.get('quotations.map(q => [q.customer, q.taxId, q.total])'),
+    [[seedCust.name, seedCust.taxId, 48150], [seedCust.name, seedCust.taxId, 999], ['max', '', 1070]], 'copies swapped, amounts kept, other customers untouched');
+  assert.equal(app.get('customers[1].name'), 'max');
+  assert.equal(app.get('materialPrices[0].supplier'), app.get('SEED.stockItems[0].supplier'));
+  assert.deepEqual(app.get('[...scrubSeedRecords()]'), [], 'a second run changes nothing');
+  assert.ok(!JSON.stringify(app.get('[quotations, customers, stockItems, materialPrices]')).includes('Old'), 'no old value is left');
+});
