@@ -329,6 +329,7 @@ const DETAILED = [
     ['a5', 'A', 6, 'act', 'Give the email and password to the new user'],
     ['e1', 'A', 7, 'end'],
     ['n1', 'A', 3.4, 'note', 'A Manager can create only Sales and Technician accounts.'],
+    ['n2', 'F', 6, 'note', 'To take someone out: the Director presses **Remove access**. They are signed out, their documents stay, and **Restore access** undoes it.'],
   ],
   edges: [
     ['s0', 'a1'], ['a1', 'd1', { exit: 'r' }],

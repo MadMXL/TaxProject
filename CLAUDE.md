@@ -29,9 +29,10 @@ Test cases and their link to the process diagrams are in `tests/TEST-CASES.md`; 
 
 ## Architecture
 
-**Global-script app.** `index.html` loads plain `<script>` tags in a fixed order — `brand.js` → `data.js` → `firebase-config.js` → `functions.js` → `ui.js` → `prefs.js` → `stock.js` → `purchasing.js` → `payments.js` → `quotes.js` → `report.js` → `tasks.js` → `app.js` — and every file shares one global scope. There are no modules/imports; functions are called from inline `onclick="..."` attributes in generated HTML, so renaming a function means grepping the template strings too.
+**Global-script app.** `index.html` loads plain `<script>` tags in a fixed order — `brand.js` → `access.js` → `data.js` → `firebase-config.js` → `functions.js` → `ui.js` → `prefs.js` → `stock.js` → `purchasing.js` → `payments.js` → `quotes.js` → `report.js` → `tasks.js` → `app.js` — and every file shares one global scope. There are no modules/imports; functions are called from inline `onclick="..."` attributes in generated HTML, so renaming a function means grepping the template strings too.
 
 - `js/brand.js` — the logo (a B in a round company seal): `brandSvg()` for the sidebar, phone top bar and sign-in page, `brandLogo` (icons/logo-128.png) for the PDF header. The favicon and home-screen icons in `icons/` are drawn from it by `node icons/make-icons.mjs`; rerun that after changing the mark.
+- `js/access.js` — who may use the app (`hasAccess()`: a role in `users/{uid}`); also loaded by `login.html`. Remove access clears the role and keeps `removedRole/removedAt/removedBy`; `watchMyAccess()` (firebase-config.js) signs a removed person out live.
 - `js/data.js` — seed data and all mutable global state (`quotations`, `purchaseOrders`, `poCosts`, `materialPrices`, `customers`, `products`, `companyInfo`, plus view/filter state like `currentView`, `listFilters`).
 - `js/firebase-config.js` — Firebase init, `showNotification()` (the "island" toast), and sync: `SYNCED_ARRAYS`, `loadFromFirebase()`, `setupRealtimeSync()`.
 - `js/functions.js` — actions/business logic: document form, approval workflow, soft delete/archive, customers, products, POs and costs, PDF generation (`generatePDF`).

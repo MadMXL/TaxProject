@@ -9,7 +9,7 @@ import vm from 'node:vm';
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // index.html order, without firebase-config.js (needs the Firebase SDK) and app.js (boots the page).
-const SCRIPTS = ['a11y', 'brand', 'data', 'functions', 'ui', 'prefs', 'stock', 'purchasing', 'payments', 'quotes', 'report', 'tasks'];
+const SCRIPTS = ['a11y', 'brand', 'access', 'data', 'functions', 'ui', 'prefs', 'stock', 'purchasing', 'payments', 'quotes', 'report', 'tasks'];
 
 function storage() {
   const m = new Map();

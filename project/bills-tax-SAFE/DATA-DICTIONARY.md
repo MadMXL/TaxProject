@@ -240,8 +240,12 @@ Changed on Purchase Requests → **Change limits**. Admin changes all three; a M
 |---|---|---|
 | `name` | string | Display name. |
 | `email` | string | Sign-in email (Firebase Authentication). |
-| `role` | enum | `admin` (shown in the app as **Director**) \| `manager` \| `sales` \| `technician`. Validated by the database rules. |
+| `role` | enum | `admin` (shown in the app as **Director**) \| `manager` \| `sales` \| `technician`. Validated by the database rules. **No role = no access**: the app signs the person out and the rules refuse every list. |
 | `createdAt` | string (timestamp) | |
+| `removedRole` | enum | Set by **Remove access** (Director only), which clears `role`: the role they had, put back by **Restore access**. |
+| `removedAt` / `removedBy` | string (timestamp) / string | When access was removed, and the Director's email. Cleared on restore. |
+
+Removing access does not delete the Firebase login; only the Firebase Console (Authentication → Users) can.
 
 ## 8a. Pictures: `userPhotos/{uid}` and `stockImages/{itemId}`
 

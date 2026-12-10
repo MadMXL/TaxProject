@@ -48,6 +48,11 @@
 <path d="M38,522.2 H234 L244,532.2 V568.2 H38 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M234,522.2 V532.2 H244" fill="none" stroke="#B79A3B" stroke-width="1"/>
 <text x="141" y="541.725" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">A Manager can create only Sales</text>
 <text x="141" y="556.725" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">and Technician accounts.</text>
+<path d="M538,755 H734 L744,765 V831 H538 Z" fill="#FFF9E6" stroke="#B79A3B" stroke-width="1"/><path d="M734,755 V765 H744" fill="none" stroke="#B79A3B" stroke-width="1"/>
+<text x="641" y="774.525" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">To take someone out: the Director</text>
+<text x="641" y="789.525" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">presses <tspan font-weight="700">Remove</tspan> <tspan font-weight="700">access</tspan>. They are</text>
+<text x="641" y="804.525" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">signed out, their documents stay,</text>
+<text x="641" y="819.525" font-size="11.5" fill="#4A4030" text-anchor="middle" font-style="italic">and <tspan font-weight="700">Restore</tspan> <tspan font-weight="700">access</tspan> undoes it.</text>
 <text x="299" y="386.5" font-size="11.5" fill="#1F2937" text-anchor="end" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[no] show why</text>
 <text x="398" y="459" font-size="11.5" fill="#1F2937" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[yes]</text>
 </svg>

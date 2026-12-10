@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
     
     setupRealtimeSync();
+    watchMyAccess();
     
     console.log('✅ App initialized with Firebase!');
     // Firebase connected
@@ -78,6 +79,7 @@ function loadFromLocalStorage() {
 }
 
 window.addEventListener('beforeunload', (e) => {
+    if (accessBlocked) return;   // access removed: keep nothing, send nothing
     saveToLocalStorage();
     syncToFirebase();
     // Browser's own "Leave site?" prompt for an unsaved document form

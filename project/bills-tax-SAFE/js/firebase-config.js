@@ -198,4 +198,21 @@ function setupRealtimeSync() {
   });
 }
 
+// Signed in here when the Director removes access: leave at once and drop the copy on this device.
+let accessBlocked = false;
+async function blockAccess() {
+  if (accessBlocked) return;
+  accessBlocked = true;            // stops the save on leaving the page (app.js)
+  try { await auth.signOut(); } catch (e) {}
+  clearLocalData();
+  window.location.replace('login.html?access=none');
+}
+function watchMyAccess() {
+  if (!isFirebaseEnabled) return;
+  auth.onAuthStateChanged(user => {
+    if (!user) return;
+    database.ref('users/' + user.uid).on('value', snap => { if (!hasAccess(snap.val())) blockAccess(); }, () => {});
+  });
+}
+
 window.addEventListener('online', () => { if (isFirebaseEnabled) syncToFirebase(); });

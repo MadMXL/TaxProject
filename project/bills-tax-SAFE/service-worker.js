@@ -1,4 +1,4 @@
-const CACHE_NAME = 'baigamgab-v14';
+const CACHE_NAME = 'baigamgab-v15';
 const urlsToCache = [
   '/index.html',
   '/login.html',
@@ -7,6 +7,7 @@ const urlsToCache = [
   '/css/styles.css',
   '/css/welcome.css',
   '/js/brand.js',
+  '/js/access.js',
   '/js/data.js',
   '/js/firebase-config.js',
   '/js/a11y.js',

@@ -36,7 +36,7 @@ The six **main processes** are the simple diagrams to present; the other process
 | Change the purchase limits (detailed 7) | UT-R03, UT-R11 | IT-04 | MT-02 |
 | Delete and restore (detailed 9) | | IT-05 | |
 | Sign in and the first page (detailed 10) | UT-N01–03, UT-T01–08 | IT-06, IT-07, IT-11, IT-12 | MT-01 |
-| Add a team member (detailed 11) | | | MT-07 |
+| Add a team member, remove and restore access (detailed 11) | UT-A01–07 | IT-13 | MT-07, MT-09 |
 | Customer and product lists (detailed 12) | UT-X01, UT-D18 | IT-08 | |
 
 ## Exception flows
@@ -74,6 +74,7 @@ All run as different signed-in roles in one browser, so what one role does is wh
 | IT-07 | Phone and largest text | Sales, text size Largest, 390 px wide screen. | No sideways scrolling; no task row is cut off. |
 | IT-08 | Safe text | Sales saves a bill for a customer named `<img src=x onerror="window.__pwn=1">` with an item `<b>bold</b>`, then lists and opens it. | The name is shown as typed; no image or bold tag is created; the script never runs. |
 | IT-09 | Exception flows (main 1, 3, 6) | 1. Sales: New Document with an empty item name and quantity 0 → Save. 2. Fix the item but set the due date before the document date → Save. 3. Jobs & Costs: make a job of 3 × ฿33.33, then add a cost of ฿0. 4. Manager: Monthly Report for January 2020. | 1. Not saved; the browser points at the empty name; with the browser check off, the app marks the row and says "Check the items". 2. Not saved; "The due date can't be before the document date." 3. The job's VAT is ฿7.00 (total ฿106.99); the ฿0 cost is refused. 4. "No approved documents in this month". |
+| IT-13 | Remove and restore access (detailed 11) | 1. Director: Team & Roles → Remove access for a Sales user → Undo. 2. Remove access while that user has the app open. 3. They sign in again. 4. Restore access; they sign in. Uses an in-memory stand-in for Firebase. | 1. Role cleared, with who and when; Undo puts the old role back; the Director has no button for themselves. 2. They are sent to the sign-in page with "no access" and the copy of the data on the device is gone. 3. Refused. 4. Let in with the old role. |
 
 ## Manual system test cases
 
@@ -89,5 +90,6 @@ These need the real Firebase project, a mail program or a printer. Fill in **Res
 | MT-06 | Offline | Load the app, turn the network off, reload. | The app still opens from the cache. | Not run yet |
 | MT-07 | Add a team member (detailed 11) | Admin → Team & Roles → create a Technician; sign in as that user. Manager → Team & Roles → check the role list. | The new user can sign in and lands on Bills & Invoices, filtered to Pending; a Manager can choose only Sales or Technician. | Not run yet |
 | MT-08 | Accessibility | Aa → Colour-blind safe, then Black and white; text size Largest. | Every status keeps a symbol (✓ ! ✕ ✎); nothing is cut off. | Not run yet |
+| MT-09 | Remove access with the real database (detailed 11) | After publishing `database.rules.json`: sign in as a test Sales user on a phone; as Director remove their access; then try to sign in again; then restore. | The phone goes to the sign-in page within a few seconds; signing in says the account has no access; after Restore they can sign in again. | Not run yet |
 
 The older checklists in `WORKFLOW-GUIDE.md` (Tests 1–8) cover the same features step by step.

@@ -368,3 +368,54 @@ test('IT-12 Front page: visitors see it first, QR links and signed-in users skip
   await app.goto(app.base + 'welcome.html', `return location.pathname.endsWith('index.html')`);
   assert.match(await app.ev(`return location.pathname`), /index\.html$/);
 });
+
+// A tiny in-memory Firebase, for the pages that need one (Team & Roles, sign-in). Kept in localStorage.__db.
+const FAKE_DB = (uid) => `
+  const read=()=>JSON.parse(localStorage.getItem('__db')||'{}'), subs=[];
+  const at=(o,p)=>p.split('/').reduce((v,k)=>v==null?null:(v[k]??null),o), snap=v=>({val:()=>v});
+  const save=d=>{localStorage.setItem('__db',JSON.stringify(d));subs.forEach(([p,f])=>f(snap(at(read(),p))));};
+  const fakeDb={ref:p=>({once:async()=>snap(at(read(),p)),on:(_,f)=>{subs.push([p,f]);f(snap(at(read(),p)));},
+    set:async v=>{const d=read(),k=p.split('/'),l=k.pop();let n=d;for(const x of k)n=n[x]??={};if(v===null)delete n[l];else n[l]=v;save(d);},
+    update:async c=>{const d=read();let n=d;for(const x of p.split('/'))n=n[x]??={};for(const[k,v]of Object.entries(c))v===null?delete n[k]:n[k]=v;save(d);}})};
+  const fakeUser={uid:'${uid}',email:'x@example.com'};
+  const fakeAuth={currentUser:fakeUser,onAuthStateChanged:f=>{setTimeout(()=>f(fakeUser));return()=>{};},signOut:async()=>{sessionStorage.setItem('__out','1');},
+    signInWithEmailAndPassword:async()=>({user:fakeUser})};`;
+
+test('IT-13 Remove access: the person is signed out, cannot sign in, and can be restored (detailed 11)', async () => {
+  const people = { 'u-admin': { name: 'Owner Admin', email: 'owner@example.com', role: 'admin', createdAt: '2026-09-01T00:00:00Z' },
+    'u-sales': { name: 'Somying Sales', email: 'sales@example.com', role: 'sales', createdAt: '2026-09-02T00:00:00Z' } };
+  const sales = () => app.ev(`return JSON.parse(localStorage.getItem('__db')).users['u-sales']`);
+  await app.as('admin');
+  await app.ev(`localStorage.setItem('__db', ${JSON.stringify(JSON.stringify({ users: people }))});${FAKE_DB('u-admin')} database=fakeDb; auth=fakeAuth;`);
+  await app.ev(`adminTab='team'`); await app.view('users'); await sleep(300);
+  const buttons = () => app.ev(`return [...document.querySelectorAll('#au_table button')].map(b => b.textContent.trim())`);
+  assert.deepEqual(await buttons(), ['Remove access'], 'only the other person has the button');
+
+  await app.press('adminRemoveAccess'); await app.confirm(); await sleep(250);
+  assert.deepEqual([(await sales()).role, (await sales()).removedRole, (await sales()).removedBy], [undefined, 'sales', 'owner@example.com']);
+  assert.deepEqual(await buttons(), ['Restore access']);
+  await app.ev(`document.querySelector('.island-action').click()`); await sleep(250);
+  assert.deepEqual([(await sales()).role, (await sales()).removedAt], ['sales', undefined], 'Undo restores the old role');
+  noErrors();
+
+  // Somying is using the app when access is removed.
+  await app.as('sales');
+  assert.equal(await app.ev(`return !!localStorage.getItem('quotations')`), true, 'a copy of the data is on the device');
+  await app.ev(`${FAKE_DB('u-sales')} database=fakeDb; auth=fakeAuth; isFirebaseEnabled=true; watchMyAccess(); await new Promise(r=>setTimeout(r,100));
+    const r=database.ref('users/u-sales'); r.update(removedRecord({ role: 'sales' }, 'owner@example.com'));`).catch(() => {});   // the page leaves while this runs
+  assert.ok(await app.waitFor(`return location.pathname.endsWith('login.html') && document.readyState === 'complete'`, 5000), 'sent to the sign-in page');
+  assert.match(await app.ev(`return document.getElementById('errorMsg').textContent`), /no access/);
+  assert.equal(await app.ev(`return localStorage.getItem('quotations') === null && !sessionStorage.getItem('userRole')`), true, 'nothing left on the device');
+
+  // Signing in again: refused without a role, let in after Restore.
+  const signIn = async user => {
+    await app.ev(`localStorage.setItem('__db', ${JSON.stringify(JSON.stringify({ users: { 'u-sales': user } }))});${FAKE_DB('u-sales')} db=fakeDb; auth=fakeAuth; firebaseReady=true;
+      document.getElementById('email').value='sales@example.com'; document.getElementById('password').value='secret1'; document.getElementById('loginForm').requestSubmit();`);
+    await sleep(700);
+    return app.ev(`return location.pathname.split('/').pop() + '|' + (sessionStorage.getItem('userRole') || '')`);
+  };
+  assert.equal(await signIn({ name: 'Somying', removedRole: 'sales', removedAt: '2026-12-10T00:00:00Z' }), 'login.html|');
+  assert.match(await app.ev(`return document.getElementById('errorMsg').textContent`), /no access/);
+  assert.equal(await signIn({ name: 'Somying', role: 'sales' }), 'index.html|sales');
+  await app.ev(`localStorage.removeItem('__db')`);
+});

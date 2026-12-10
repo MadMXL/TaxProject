@@ -149,6 +149,10 @@ const LANG = {
     pricePerUnit:'Price per Unit (THB)',
     supplierCol:'Supplier', priceUnitCol:'Price / unit', dateCol:'Date', fromPOCol:'From PO',
     materialsTracked:'material(s) tracked', saveVs:'saved vs most expensive',
+    removeAccess:'Remove access', restoreAccess:'Restore access', noAccess:'No access', chooseRole:'Choose a role…', accessCol:'Access',
+    removeAccessTitle:'Remove access for {who}?', removeAccessMsg:'They are signed out at once and can no longer open SmartLedger. Documents they made are kept. You can restore access at any time.',
+    accessRemoved:'Access removed: {who}', accessRestored:'Access restored: {who}', accessFailed:'Access was not changed', accessRemovedBy:'Removed {d} by {who}',
+    accessYou:'You', accessDirectorOnly:'The Director removed access for this email. Only the Director can restore it.',
     userMgmt:'User Management', allUsers:'All users',
     loadingUsers:'Loading users…', noUsers:'No users yet.',
     notConnected:'Firebase not connected.', loading:'Loading…',
@@ -321,6 +325,10 @@ const LANG = {
     pricePerUnit:'ราคาต่อหน่วย (บาท)',
     supplierCol:'ผู้ขาย', priceUnitCol:'ราคา / หน่วย', dateCol:'วันที่', fromPOCol:'จาก PO',
     materialsTracked:'วัสดุที่บันทึก', saveVs:'ประหยัดกว่าราคาสูงสุด',
+    removeAccess:'ยกเลิกสิทธิ์', restoreAccess:'คืนสิทธิ์', noAccess:'ไม่มีสิทธิ์', chooseRole:'เลือกสิทธิ์…', accessCol:'การเข้าใช้งาน',
+    removeAccessTitle:'ยกเลิกสิทธิ์เข้าใช้งานของ {who}?', removeAccessMsg:'ผู้ใช้จะถูกออกจากระบบทันทีและเปิด SmartLedger ไม่ได้อีก เอกสารที่สร้างไว้ยังอยู่ครบ และคืนสิทธิ์ได้ทุกเมื่อ',
+    accessRemoved:'ยกเลิกสิทธิ์แล้ว: {who}', accessRestored:'คืนสิทธิ์แล้ว: {who}', accessFailed:'ไม่ได้เปลี่ยนสิทธิ์', accessRemovedBy:'ยกเลิกเมื่อ {d} โดย {who}',
+    accessYou:'คุณ', accessDirectorOnly:'ผู้อำนวยการยกเลิกสิทธิ์ของอีเมลนี้ไว้ มีเพียงผู้อำนวยการที่คืนสิทธิ์ได้',
     userMgmt:'จัดการผู้ใช้งาน', allUsers:'ผู้ใช้ทั้งหมด',
     loadingUsers:'กำลังโหลด…', noUsers:'ยังไม่มีผู้ใช้',
     notConnected:'ไม่ได้เชื่อมต่อ Firebase', loading:'กำลังโหลด…',
@@ -1622,29 +1630,19 @@ function adminLoadUsers() {
     Promise.all([database.ref('users').once('value'), photos]).then(([snap, faces]) => {
       const data = snap.val();
       if (!data) { container.innerHTML = `<p class="muted" style="font-size:var(--t-meta);">${L('noUsers')}</p>`; return; }
-      const rolePill = { admin:'pill-rejected', manager:'pill-open', sales:'pill-approved', technician:'pill-draft' };
-      const rows = Object.entries(data).map(([uid, u]) => `
-        <tr>
-          <td class="cell-strong"><span class="with-thumb">${avatar(u.name || u.email, faces[uid])}<span>${esc(u.name) || '—'}</span></span></td>
-          <td class="muted">${esc(u.email) || '—'}</td>
-          <td><span class="pill pill-plain ${rolePill[u.role] || 'pill-neutral'}">${esc(u.role) || '—'}</span></td>
-          <td class="muted">${u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '—'}</td>
-          <td>
-            <select class="select" style="width:auto;padding:5px 8px;font-size:var(--t-micro);" data-uid="${esc(uid)}" data-role="${esc(u.role)}" onchange="adminSaveRole(this.dataset.uid,this.dataset.role,this)">
-              <option value="sales" ${u.role === 'sales' ? 'selected' : ''}>Sales</option>
-              <option value="technician" ${u.role === 'technician' ? 'selected' : ''}>Technician</option>
-              ${!isManager ? `<option value="manager" ${u.role === 'manager' ? 'selected' : ''}>Manager</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Director</option>` : ''}
-            </select>
-          </td>
-        </tr>`).join('');
-      container.innerHTML = `<div class="table-wrap"><table class="table" style="min-width:620px;">
-        <thead><tr><th>Name</th><th>${L('email')}</th><th>Role</th><th>Created</th><th>Change role</th></tr></thead>
+      const me = auth.currentUser && auth.currentUser.uid;
+      // People with access first; removed ones stay listed at the end so the Director can put them back.
+      const rows = Object.entries(data)
+        .sort(([, a], [, b]) => hasAccess(b) - hasAccess(a))
+        .map(([uid, u]) => userRow(uid, u || {}, { me, isManager, photo: faces[uid] })).join('');
+      container.innerHTML = `<div class="table-wrap"><table class="table" style="min-width:${isManager ? 620 : 760}px;">
+        <thead><tr><th>Name</th><th>${L('email')}</th><th>Role</th><th>Created</th><th>Change role</th>${isManager ? '' : `<th>${L('accessCol')}</th>`}</tr></thead>
         <tbody>${rows}</tbody></table></div>`;
 
       const rc = document.getElementById('au_rolecounts');
       if (rc) {
         const k = { total: 0, sales: 0, technician: 0, manager: 0, admin: 0 };
-        Object.values(data).forEach(u => { k.total++; if (k[u.role] != null) k[u.role]++; });
+        Object.values(data).filter(hasAccess).forEach(u => { k.total++; k[u.role]++; });
         const th = getLang() === 'th';
         rc.innerHTML = `
           <div class="rc"><div class="n">${k.total}</div><div class="l">${th ? 'สมาชิก' : 'Members'}</div></div>
@@ -1659,6 +1657,62 @@ function adminLoadUsers() {
   }
 }
 
+// One person in the team table. Only the Director sees Remove / Restore access, and never for themselves.
+function userRow(uid, u, { me, isManager, photo } = {}) {
+  const rolePill = { admin:'pill-rejected', manager:'pill-open', sales:'pill-approved', technician:'pill-draft' };
+  const active = hasAccess(u), removed = !active && !!u.removedAt;
+  const ids = `data-uid="${esc(uid)}" data-who="${esc(u.name || u.email || uid)}"`;
+  const opt = (v, label) => `<option value="${v}" ${u.role === v ? 'selected' : ''}>${label}</option>`;
+  const note = removed ? Lf('accessRemovedBy', { d: new Date(u.removedAt).toLocaleDateString(), who: u.removedBy || '—' }) : '';
+  const roleSelect = `<select class="select" style="width:auto;padding:5px 8px;font-size:var(--t-micro);" data-uid="${esc(uid)}" data-role="${esc(u.role)}" onchange="adminSaveRole(this.dataset.uid,this.dataset.role,this)">
+              ${active ? '' : `<option value="" selected disabled>${L('chooseRole')}</option>`}
+              ${opt('sales', 'Sales')}${opt('technician', 'Technician')}${isManager ? '' : opt('manager', 'Manager') + opt('admin', 'Director')}
+            </select>`;
+  const access = uid === me ? `<span class="muted">${L('accessYou')}</span>`
+    : active ? `<button class="act act-danger" ${ids} onclick="adminRemoveAccess(this.dataset.uid,this.dataset.who)">${L('removeAccess')}</button>`
+    : removed ? `<button class="act act-primary" ${ids} onclick="adminRestoreAccess(this.dataset.uid,this.dataset.who)">${L('restoreAccess')}</button>` : '—';
+  return `
+        <tr>
+          <td class="cell-strong"><span class="with-thumb">${avatar(u.name || u.email, photo)}<span>${esc(u.name) || '—'}</span></span></td>
+          <td class="muted">${esc(u.email) || '—'}</td>
+          <td><span class="pill pill-plain ${(active && rolePill[u.role]) || 'pill-neutral'}">${active ? getRoleLabel(u.role) : L('noAccess')}</span></td>
+          <td class="muted">${u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '—'}</td>
+          <td>${removed ? `<span class="muted">${esc(note)}</span>` : roleSelect}</td>
+          ${isManager ? '' : `<td style="white-space:nowrap;">${access}</td>`}
+        </tr>`;
+}
+
+// Read the record just before writing, so a change made meanwhile on another device is not lost.
+async function changeAccess(uid, build) {
+  const ref = database.ref('users/' + uid);
+  const record = (await ref.once('value')).val();
+  const change = record && build(record);
+  if (change) await ref.update(change);
+}
+
+async function adminRemoveAccess(uid, who) {
+  if (sessionStorage.getItem('userRole') !== 'admin' || (auth.currentUser && auth.currentUser.uid === uid)) return;
+  if (!(await confirmDialog({ title: Lf('removeAccessTitle', { who }), message: L('removeAccessMsg'), confirmLabel: L('removeAccess'), danger: true }))) return;
+  try {
+    await changeAccess(uid, r => hasAccess(r) && removedRecord(r, sessionStorage.getItem('userEmail')));
+    showNotification('✅ ' + Lf('accessRemoved', { who }), { action: { label: L('undo'), onClick: () => adminRestoreAccess(uid, who) } });
+  } catch (err) {
+    showNotification('❌ ' + L('accessFailed'), { detail: err.message });
+  }
+  adminLoadUsers();
+}
+
+async function adminRestoreAccess(uid, who) {
+  if (sessionStorage.getItem('userRole') !== 'admin') return;
+  try {
+    await changeAccess(uid, r => !hasAccess(r) && restoredRecord(r));
+    showNotification('✅ ' + Lf('accessRestored', { who }));
+  } catch (err) {
+    showNotification('❌ ' + L('accessFailed'), { detail: err.message });
+  }
+  adminLoadUsers();
+}
+
 function adminSaveRole(uid, currentRole, sel) {
   const newRole = sel.value;
   const isManager = sessionStorage.getItem('userRole') === 'manager';
@@ -1667,7 +1721,7 @@ function adminSaveRole(uid, currentRole, sel) {
     sel.value = currentRole; return;
   }
   database.ref('users/' + uid + '/role').set(newRole)
-    .then(() => showNotification('Role updated to ' + newRole))
+    .then(() => showNotification('Role updated to ' + getRoleLabel(newRole)))
     .catch(err => showNotification('❌ Could not update role', { detail: err.message }));
 }
 
@@ -1698,8 +1752,10 @@ async function adminCreateUser() {
       } else throw e;
     }
     await secAuth.signOut();
+    const before = (await database.ref('users/' + uid).once('value')).val();
+    if (before && before.removedAt && sessionStorage.getItem('userRole') !== 'admin') throw new Error(L('accessDirectorOnly'));
     await database.ref('users/' + uid).set({ name, email, role, createdAt: new Date().toISOString() });
-    okEl.textContent = 'User "' + name + '" created as ' + role + '.';
+    okEl.textContent = 'User "' + name + '" created as ' + getRoleLabel(role) + '.';
     okEl.classList.remove('hidden');
     document.getElementById('au_name').value = '';
     document.getElementById('au_email').value = '';
