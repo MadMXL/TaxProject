@@ -161,6 +161,15 @@ const SYNCED_ARRAYS = [
   ['purchaseRequests', d => purchaseRequests = d],
 ];
 
+// True once the live documents have arrived (or there are none yet). Until then the page
+// holds its built-in or stored copy, which must not be written over the live one.
+let docsLoaded = false;
+function noteLoaded(path, data) {
+  if (path === 'quotations' && (data === null || Array.isArray(data))) docsLoaded = true;
+}
+// For saves nobody asked for: leaving the page, or the connection coming back.
+function syncLoadedDocs() { if (docsLoaded) syncToFirebase(); }
+
 function loadFromFirebase() {
   if (!isFirebaseEnabled) return Promise.resolve();
   const loads = SYNCED_ARRAYS.map(([path, setter]) =>
@@ -170,6 +179,7 @@ function loadFromFirebase() {
         setter(data);
         localStorage.setItem(path, JSON.stringify(data));
       }
+      noteLoaded(path, data);
     }).catch(e => console.warn('load error', path, e))
   );
   loads.push(
@@ -191,6 +201,7 @@ function setupRealtimeSync() {
         scrubSeedRecords();   // a copy written by an old build still shows only sample values
         debouncedRender();
       }
+      noteLoaded(path, data);
     });
   });
   database.ref('companyInfo').on('value', (snap) => {
@@ -215,4 +226,4 @@ function watchMyAccess() {
   });
 }
 
-window.addEventListener('online', () => { if (isFirebaseEnabled) syncToFirebase(); });
+window.addEventListener('online', () => { if (isFirebaseEnabled) syncLoadedDocs(); });

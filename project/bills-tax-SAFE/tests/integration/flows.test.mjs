@@ -419,3 +419,25 @@ test('IT-13 Remove access: the person is signed out, cannot sign in, and can be 
   assert.equal(await signIn({ name: 'Somying', role: 'sales' }), 'index.html|sales');
   await app.ev(`localStorage.removeItem('__db')`);
 });
+
+test('IT-14 Leaving or reconnecting before the live documents have loaded does not overwrite them', async () => {
+  await app.as('sales');
+  const live = [{ id: 'DOC-LIVE-1', docType: 'bill', status: 'draft', customer: 'Live customer', date: '2026-12-10', items: [], subtotal: 0, tax: 0, total: 0 }];
+  const stored = () => app.ev(`return JSON.parse(localStorage.getItem('__db')).quotations.map(q => q.id + ' ' + q.customer)`);
+  const fire = type => app.ev(`window.dispatchEvent(new Event('${type}')); await new Promise(r => setTimeout(r, 50));`);
+  // As on a slow connection: signed in, Firebase on, the page still holds its own copy of the documents.
+  await app.ev(`localStorage.setItem('__db', ${JSON.stringify(JSON.stringify({ quotations: live }))});${FAKE_DB('u-sales')}
+    database=fakeDb; auth=fakeAuth; isFirebaseEnabled=true; docsLoaded=false;`);
+  assert.ok(await app.ev(`return quotations.length > 1 && !quotations.some(q => q.id === 'DOC-LIVE-1')`));
+  await fire('beforeunload');
+  assert.deepEqual(await stored(), ['DOC-LIVE-1 Live customer'], 'closing the page early');
+  await fire('online');
+  assert.deepEqual(await stored(), ['DOC-LIVE-1 Live customer'], 'reconnecting early');
+
+  // Once they have loaded, leaving saves as before.
+  await app.ev(`await loadFromFirebase(); quotations[0].customer = 'Edited';`);
+  await fire('beforeunload');
+  assert.deepEqual(await stored(), ['DOC-LIVE-1 Edited']);
+  noErrors();
+  await app.ev(`isFirebaseEnabled=false; localStorage.removeItem('__db'); localStorage.removeItem('quotations');`);
+});

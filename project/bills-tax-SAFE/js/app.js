@@ -81,7 +81,7 @@ function loadFromLocalStorage() {
 window.addEventListener('beforeunload', (e) => {
     if (accessBlocked) return;   // access removed: keep nothing, send nothing
     saveToLocalStorage();
-    syncToFirebase();
+    syncLoadedDocs();   // never before the live documents have loaded (firebase-config.js)
     // Browser's own "Leave site?" prompt for an unsaved document form
     if (currentView === 'new' && docFormDirty) { e.preventDefault(); e.returnValue = ''; }
 });
